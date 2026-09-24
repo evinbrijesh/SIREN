@@ -20,7 +20,7 @@ All existing labels live under `data/processed/`. The truth tier is recorded in 
 
 | Tier | Definition | Existing files | Confidence |
 |---|---|---|---|
-| **gold** | Verified NDWI shoreline inside a manually-edited lake region, cloud-masked, sampled to SAR grid | `imja_gold_label_20250903.tif` (SAR 2025-08-29) <br> `imja_gold_label_20250905.tif` (SAR 2025-09-10) <br> `imja_gold_label_20250925.tif` (SAR 2025-09-22) <br> `imja_gold_label_20250819.tif` (SAR 2025-08-17; ~60% cloud-unlabelled) <br> `imja_gold_label_20260725.tif` (SAR 2026-07-26; NDWI thr 0.10 — haze) <br> `imja_gold_label_20250811.tif` (SAR 2026-08-11, asc) <br> `imja_gold_label_20260824.tif` (SAR 2026-08-19) <br> `imja_gold_label_20260908.tif` (SAR 2026-09-12) <br> `imja_gold_label_20260918.tif` (SAR 2026-09-16, asc) <br> + shoulder/winter labels (2025-11-12/22, 2026-01-01/21) | Highest — used for operational gate |
+| **gold** | Verified NDWI shoreline inside a manually-edited lake region, cloud-masked, sampled to SAR grid | `imja_gold_label_20250528.tif` (SAR 2025-05-25) <br> `imja_gold_label_20250610.tif` (SAR 2025-06-06) <br> `imja_gold_label_20250625.tif` (SAR 2025-06-18, +7d marginal) <br> `imja_gold_label_20250707.tif` (SAR 2025-07-12 & 06-30, +7d marginal) <br> `imja_gold_label_20250819.tif` (SAR 2025-08-17; ~60% cloud-unlabelled) <br> `imja_gold_label_20250903.tif` (SAR 2025-08-29) <br> `imja_gold_label_20250905.tif` (SAR 2025-09-10) <br> `imja_gold_label_20250925.tif` (SAR 2025-09-22) <br> `imja_gold_label_20260725.tif` (SAR 2026-07-26; NDWI thr 0.10 — haze) <br> `imja_gold_label_20250811.tif` (SAR 2026-08-11, asc) <br> `imja_gold_label_20260824.tif` (SAR 2026-08-19) <br> `imja_gold_label_20260908.tif` (SAR 2026-09-12) <br> `imja_gold_label_20260918.tif` (SAR 2026-09-16, asc) <br> + shoulder/winter labels (2025-11-12/22, 2026-01-01/21) | Highest — used for operational gate |
 | **auto** | NDWI > 0.15 inside inventory polygon +200 m buffer, SCL-clear only; **not hand-verified** | `imja_autolabel_20260811.tif` (serves 2026-08-07) | Tier 2 — supports training/development only |
 | **scl_merged** | Merged SCL water class from one or more S2 scenes per SAR date, sampled to SAR grid | `s2_water_label_for_20251121.tif`, `s2_water_label_for_20260726.tif`, etc. | Tier 2–3 — useful for coverage but not precise shoreline |
 | **inventory** | 2022–2024 median inventory polygon, rasterized on SAR grid | derived on demand from `data/datasets/glacial_lake_2022-2024` | Weak positive; known ~19% wider than date-specific shoreline |
@@ -48,7 +48,7 @@ The full machine-readable manifest is at `data/processed/gold_label_candidates/s
 
 ## 2. What is missing
 
-The operational gate can now be attempted (≥2 gold-complete in-scope pairs exist — five as of 2026-09-24). What remains missing is **breadth**: more independent scenes strengthen both the gate and the scene-level conformal calibration (which wants ≥5–8 distinct t1 scenes; at 5 as of 2026-09-24).
+The operational gate can now be attempted (**9 gold-complete in-scope pairs** as of 2026-09-24). What remains missing is **breadth**: more independent scenes strengthen both the gate and the scene-level conformal calibration (**10 distinct t1 scenes** as of 2026-09-24).
 
 | Pair | SAR dates | Condition | Label status | Priority |
 |---|---|---|---|---|
@@ -56,7 +56,7 @@ The operational gate can now be attempted (≥2 gold-complete in-scope pairs exi
 | `shoulder` / `winter` | 2025-11 / 2026-01 | Frozen season — **out of operational scope** (probes only) | gold labels exist | done |
 | `monsoon_asc` | 2026-08-11 / 2026-09-16 | Ascending — **out of scope** | gold labels exist | done |
 | `early_desc` | 2026-07-02 / 2026-07-14 | Adapter training pair — never eval | auto only | P2 |
-| **new 2025 early/mid-monsoon pairs** | 2025-05-25 → 2025-08-05 chain (orbit 121) | In-scope descending; S2 label scenes: 06-10 (0.3%), 07-07 (1.4%), 06-25 (25%), 07-30 (47%) | **SAR + S2 downloads in progress 2026-09-24** | **P0** |
+| **new 2025 early/mid-monsoon pairs** | `monsoon_2025_desc4`–`desc10` (2025-05-25 → 2025-08-17 chain, orbit 121) | In-scope descending; desc4–desc7 gold-complete, desc8/9 unlabelled (S2 >85% cloud on covering row), desc10 conformal-only | **downloaded + labelled 2026-09-24** | done |
 
 **Rule:** a pair used to *train* the adapter cannot be used to *evaluate* the operational gate. `early_desc` (2026-07-02/14) is the training pair; any gold labels on it are useful for diagnosing overfit but do not count as held-out evidence.
 

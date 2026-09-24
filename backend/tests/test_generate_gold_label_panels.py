@@ -22,11 +22,12 @@ def test_missing_gold_dates_includes_eval_pairs_without_gold() -> None:
     # unfrozen_desc2's t1 is still auto-only; a date shared by several
     # pairs is claimed by the first-registered one.
     assert missing.get("20260807") == "unfrozen_desc2"
-    # Newly-registered 2025 early/mid-monsoon pairs need labels — the
-    # first missing date of the chain belongs to monsoon_2025_desc4
-    # (t0 05-25; t1 06-06 got its gold on 2026-09-24).
-    assert missing.get("20250525") == "monsoon_2025_desc4"
-    assert "20250606" not in missing
+    # Newly-registered 2025 early/mid-monsoon pairs got their labels the
+    # same day — the first still-missing date is desc8's t1 (07-24; no
+    # usable S2 in the window).
+    assert missing.get("20250724") == "monsoon_2025_desc8"
+    for d in ("20250525", "20250606", "20250618", "20250630", "20250712"):
+        assert d not in missing
 
 
 def test_scene_candidates_for_known_dates() -> None:

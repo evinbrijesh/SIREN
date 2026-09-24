@@ -1,5 +1,29 @@
 {
   "labels_by_date": {
+    "20250525": {
+      "sar_date": "20250525",
+      "tier": "gold",
+      "path": "/home/e0kt/Documents/01_projects/2026/hackathons/hack_26/project/data/processed/imja_gold_label_20250528.tif",
+      "exists": true,
+      "sidecar": {
+        "sar_date_served": "20250525",
+        "pair": "monsoon_2025_desc4",
+        "s2_scene": "S2A_MSIL2A_20250528T045241_N0511_R076_T45RVL_20250528T080601.zip",
+        "s2_acquisition_date": "20250528",
+        "offset_days": 3,
+        "tier": "gold",
+        "method": "NDWI>0.15 on SCL-valid pixels inside inventory polygon +200m buffer; boundary verified against RGB/NDWI/SCL panel; east-lobe floating ice floes included where NDWI-positive; AI-assisted annotation \u2014 requires human QA before operational certification",
+        "analyst": "devin-automated-cleanup",
+        "annotated_at": "2026-09-24",
+        "ndwi_threshold": 0.15,
+        "edit_count": 0,
+        "notes": "84% SCL-valid over ROI; lake liquid, 1.56 km2 labelled \u2014 largest extent of the label set (late-May high water)."
+      },
+      "cloud_marginal": false,
+      "offset_days": 3,
+      "analyst": "devin-automated-cleanup",
+      "annotated_at": "2026-09-24"
+    },
     "20250606": {
       "sar_date": "20250606",
       "tier": "gold",
@@ -733,7 +757,30 @@
         "eval",
         "qualitative"
       ],
-      "t0_label": null,
+      "t0_label": {
+        "sar_date": "20250525",
+        "tier": "gold",
+        "path": "/home/e0kt/Documents/01_projects/2026/hackathons/hack_26/project/data/processed/imja_gold_label_20250528.tif",
+        "exists": true,
+        "sidecar": {
+          "sar_date_served": "20250525",
+          "pair": "monsoon_2025_desc4",
+          "s2_scene": "S2A_MSIL2A_20250528T045241_N0511_R076_T45RVL_20250528T080601.zip",
+          "s2_acquisition_date": "20250528",
+          "offset_days": 3,
+          "tier": "gold",
+          "method": "NDWI>0.15 on SCL-valid pixels inside inventory polygon +200m buffer; boundary verified against RGB/NDWI/SCL panel; east-lobe floating ice floes included where NDWI-positive; AI-assisted annotation \u2014 requires human QA before operational certification",
+          "analyst": "devin-automated-cleanup",
+          "annotated_at": "2026-09-24",
+          "ndwi_threshold": 0.15,
+          "edit_count": 0,
+          "notes": "84% SCL-valid over ROI; lake liquid, 1.56 km2 labelled \u2014 largest extent of the label set (late-May high water)."
+        },
+        "cloud_marginal": false,
+        "offset_days": 3,
+        "analyst": "devin-automated-cleanup",
+        "annotated_at": "2026-09-24"
+      },
       "t1_label": {
         "sar_date": "20250606",
         "tier": "gold",
@@ -1213,6 +1260,7 @@
       "unfrozen_desc",
       "monsoon_2025_desc3",
       "unfrozen_desc3",
+      "monsoon_2025_desc4",
       "monsoon_2025_desc5",
       "monsoon_2025_desc6",
       "monsoon_2025_desc7",
@@ -1230,7 +1278,6 @@
       }
     ],
     "missing_pairs": [
-      "monsoon_2025_desc4",
       "monsoon_2025_desc8",
       "monsoon_2025_desc9",
       "monsoon_2025_desc10",

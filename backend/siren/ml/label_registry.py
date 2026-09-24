@@ -31,6 +31,7 @@ CHECKPOINTS_DIR = REPO_ROOT / "models" / "checkpoints"
 # AI-assisted preliminary gold labels (shoulder/winter/monsoon_asc) that
 # still require human QA before operational certification.
 GOLD_LABELS: dict[str, Path] = {
+    "20250525": PROCESSED_DIR / "imja_gold_label_20250528.tif",
     "20250606": PROCESSED_DIR / "imja_gold_label_20250610.tif",
     "20250618": PROCESSED_DIR / "imja_gold_label_20250625.tif",
     "20250630": PROCESSED_DIR / "imja_gold_label_20250707.tif",
