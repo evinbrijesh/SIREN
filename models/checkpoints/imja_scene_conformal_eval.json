@@ -5,14 +5,14 @@
   "dropout_rate": 0.1,
   "n_samples": 20,
   "confidence_level": 0.9,
-  "conformal_quantile_pooled": 0.696695,
-  "pooled_coverage_on_calibration": 0.9005,
+  "conformal_quantile_pooled": 0.733881,
+  "pooled_coverage_on_calibration": 0.9004,
   "per_scene": [
     {
       "pair": "monsoon_2025_desc",
       "t1": "20250910",
       "n_labelled_px": 243,
-      "q_star_from_other_scenes": 0.698996,
+      "q_star_from_other_scenes": 0.735658,
       "empirical_coverage": 0.9012,
       "coverage_error": 0.0012
     },
@@ -20,15 +20,15 @@
       "pair": "monsoon_2025_desc2",
       "t1": "20250922",
       "n_labelled_px": 223,
-      "q_star_from_other_scenes": 0.683468,
-      "empirical_coverage": 0.8744,
-      "coverage_error": 0.0256
+      "q_star_from_other_scenes": 0.73022,
+      "empirical_coverage": 0.8834,
+      "coverage_error": 0.0166
     },
     {
       "pair": "unfrozen_desc",
       "t1": "20260912",
       "n_labelled_px": 684,
-      "q_star_from_other_scenes": 0.764706,
+      "q_star_from_other_scenes": 0.766273,
       "empirical_coverage": 0.9313,
       "coverage_error": 0.0313
     },
@@ -36,21 +36,61 @@
       "pair": "monsoon_2025_desc3",
       "t1": "20250829",
       "n_labelled_px": 239,
-      "q_star_from_other_scenes": 0.629137,
-      "empirical_coverage": 0.7782,
-      "coverage_error": 0.1218
+      "q_star_from_other_scenes": 0.693519,
+      "empirical_coverage": 0.8075,
+      "coverage_error": 0.0925
     },
     {
       "pair": "unfrozen_desc3",
       "t1": "20260819",
       "n_labelled_px": 631,
-      "q_star_from_other_scenes": 0.736105,
-      "empirical_coverage": 0.916,
-      "coverage_error": 0.016
+      "q_star_from_other_scenes": 0.754134,
+      "empirical_coverage": 0.9176,
+      "coverage_error": 0.0176
+    },
+    {
+      "pair": "monsoon_2025_desc4",
+      "t1": "20250606",
+      "n_labelled_px": 210,
+      "q_star_from_other_scenes": 0.726442,
+      "empirical_coverage": 0.8714,
+      "coverage_error": 0.0286
+    },
+    {
+      "pair": "monsoon_2025_desc5",
+      "t1": "20250618",
+      "n_labelled_px": 194,
+      "q_star_from_other_scenes": 0.715612,
+      "empirical_coverage": 0.8299,
+      "coverage_error": 0.0701
+    },
+    {
+      "pair": "monsoon_2025_desc6",
+      "t1": "20250630",
+      "n_labelled_px": 215,
+      "q_star_from_other_scenes": 0.751229,
+      "empirical_coverage": 0.9302,
+      "coverage_error": 0.0302
+    },
+    {
+      "pair": "monsoon_2025_desc7",
+      "t1": "20250712",
+      "n_labelled_px": 212,
+      "q_star_from_other_scenes": 0.743535,
+      "empirical_coverage": 0.9198,
+      "coverage_error": 0.0198
+    },
+    {
+      "pair": "monsoon_2025_desc10",
+      "t1": "20250817",
+      "n_labelled_px": 90,
+      "q_star_from_other_scenes": 0.731021,
+      "empirical_coverage": 0.8889,
+      "coverage_error": 0.0111
     }
   ],
-  "n_scenes": 5,
-  "min_scene_coverage": 0.7782,
+  "n_scenes": 10,
+  "min_scene_coverage": 0.8075,
   "max_scene_coverage": 0.9313,
   "gate_passed": false,
   "gate_criterion": "per-scene LOSO coverage within \u00b10.05 of nominal 0.9 on \u22653 held-out Imja-area scenes (DL_PRIMARY_ROADMAP Level 2.2)",
@@ -58,8 +98,8 @@
   "label_semantics": "gold S2-SCL/analyst water masks sampled to the SAR grid; coverage is vs those labels on labelled pixels only",
   "caveats": [
     "Labelled pixels within a scene are spatially correlated \u2014 effective sample size \u226a pixel count; per-scene coverage is the honest unit.",
-    "5 scenes is still a small calibration set \u2014 coverage dispersion across a larger scene set is unmeasured."
+    "10 scenes is still a small calibration set \u2014 coverage dispersion across a larger scene set is unmeasured."
   ],
   "seed": 42,
-  "elapsed_seconds": 1731.8
+  "elapsed_seconds": 2904.9
 }

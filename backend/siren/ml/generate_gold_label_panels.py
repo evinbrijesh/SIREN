@@ -146,7 +146,23 @@ def generate_panel(
         logger.warning("no S2 scene found for SAR date %s", sar_date)
         return None
 
-    scene = scenes[0]
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    # Try candidate scenes in order — a tile may not cover the ROI
+    # (zero-area window) or may be unreadable; fall through to the next.
+    scene = None
+    roi = None
+    for cand in scenes:
+        try:
+            roi = extract_roi(cand)
+            scene = cand
+            break
+        except Exception as exc:
+            logger.warning("ROI extraction failed for %s: %s", cand, exc)
+    if roi is None or scene is None:
+        logger.warning("no usable S2 scene for SAR date %s", sar_date)
+        return None
+
     scene_date = _parse_scene_date(scene) or "unknown"
     offset_days = None
     try:
@@ -156,16 +172,8 @@ def generate_panel(
         offset_days = abs((sd - dd).days)
     except Exception:
         pass
-
-    out_dir.mkdir(parents=True, exist_ok=True)
     out_tif = out_dir / f"imja_gold_label_{scene_date}.tif"
     out_png = out_dir / f"imja_gold_label_{scene_date}_panel.png"
-
-    try:
-        roi = extract_roi(scene)
-    except Exception as exc:
-        logger.warning("ROI extraction failed for %s: %s", scene, exc)
-        return None
 
     label = auto_candidate_label(roi)
     render_panel(roi, label, out_png, title=f"{sar_date} ({pair_name}) {scene.name}")

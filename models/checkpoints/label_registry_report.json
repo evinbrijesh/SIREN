@@ -1,5 +1,109 @@
 {
   "labels_by_date": {
+    "20250606": {
+      "sar_date": "20250606",
+      "tier": "gold",
+      "path": "/home/e0kt/Documents/01_projects/2026/hackathons/hack_26/project/data/processed/imja_gold_label_20250610.tif",
+      "exists": true,
+      "sidecar": {
+        "sar_date_served": "20250606",
+        "pair": "monsoon_2025_desc4",
+        "s2_scene": "S2B_MSIL2A_20250610T044659_N0511_R076_T45RVL_20250610T070750.zip",
+        "s2_acquisition_date": "20250610",
+        "offset_days": 4,
+        "tier": "gold",
+        "method": "NDWI>0.15 on SCL-valid pixels inside inventory polygon +200m buffer; boundary verified against RGB/NDWI/SCL panel; 512-px thin-cloud patch inside the lake honestly unlabelled; AI-assisted annotation \u2014 requires human QA before operational certification",
+        "analyst": "devin-automated-cleanup",
+        "annotated_at": "2026-09-24",
+        "ndwi_threshold": 0.15,
+        "edit_count": 0,
+        "notes": "66% SCL-valid over ROI; lake fully liquid, turquoise."
+      },
+      "cloud_marginal": false,
+      "offset_days": 4,
+      "analyst": "devin-automated-cleanup",
+      "annotated_at": "2026-09-24"
+    },
+    "20250618": {
+      "sar_date": "20250618",
+      "tier": "gold",
+      "path": "/home/e0kt/Documents/01_projects/2026/hackathons/hack_26/project/data/processed/imja_gold_label_20250625.tif",
+      "exists": true,
+      "sidecar": {
+        "sar_date_served": "20250618",
+        "pair": "monsoon_2025_desc6",
+        "s2_scene": "S2C_MSIL2A_20250625T044721_N0511_R076_T45RVL_20250625T094301.zip",
+        "s2_acquisition_date": "20250625",
+        "offset_days": 7,
+        "tier": "gold",
+        "temporal_offset_marginal": true,
+        "cloud_marginal": true,
+        "method": "NDWI>0.15 on SCL-valid pixels inside inventory polygon +200m buffer; boundary verified against RGB/NDWI/SCL panel; thin-cloud patches over west end + centre honestly unlabelled; AI-assisted annotation \u2014 requires human QA before operational certification",
+        "analyst": "devin-automated-cleanup",
+        "annotated_at": "2026-09-24",
+        "ndwi_threshold": 0.15,
+        "edit_count": 0,
+        "notes": "Tile cloud 74.5% but ROI 75% SCL-valid; lake fully liquid. +7d offset \u2014 flagged temporal_offset_marginal."
+      },
+      "cloud_marginal": true,
+      "offset_days": 7,
+      "analyst": "devin-automated-cleanup",
+      "annotated_at": "2026-09-24"
+    },
+    "20250630": {
+      "sar_date": "20250630",
+      "tier": "gold",
+      "path": "/home/e0kt/Documents/01_projects/2026/hackathons/hack_26/project/data/processed/imja_gold_label_20250707.tif",
+      "exists": true,
+      "sidecar": {
+        "sar_date_served": "20250712",
+        "also_serves": [
+          "20250630"
+        ],
+        "pair": "monsoon_2025_desc7",
+        "s2_scene": "S2A_MSIL2A_20250707T045241_N0511_R076_T45RVL_20250707T074417.zip",
+        "s2_acquisition_date": "20250707",
+        "offset_days": 5,
+        "tier": "gold",
+        "method": "NDWI>0.15 on SCL-valid pixels inside inventory polygon +200m buffer; boundary verified against RGB/NDWI/SCL panel; two thin-cloud patches (SCL 8) over the lake honestly left unlabelled; AI-assisted annotation \u2014 requires human QA before operational certification",
+        "analyst": "devin-automated-cleanup",
+        "annotated_at": "2026-09-24",
+        "ndwi_threshold": 0.15,
+        "edit_count": 0,
+        "notes": "Clear scene (89% SCL-valid over ROI). Lake fully liquid. Also serves SAR 20250630 at +7d (temporal_offset_marginal)."
+      },
+      "cloud_marginal": false,
+      "offset_days": 5,
+      "analyst": "devin-automated-cleanup",
+      "annotated_at": "2026-09-24"
+    },
+    "20250712": {
+      "sar_date": "20250712",
+      "tier": "gold",
+      "path": "/home/e0kt/Documents/01_projects/2026/hackathons/hack_26/project/data/processed/imja_gold_label_20250707.tif",
+      "exists": true,
+      "sidecar": {
+        "sar_date_served": "20250712",
+        "also_serves": [
+          "20250630"
+        ],
+        "pair": "monsoon_2025_desc7",
+        "s2_scene": "S2A_MSIL2A_20250707T045241_N0511_R076_T45RVL_20250707T074417.zip",
+        "s2_acquisition_date": "20250707",
+        "offset_days": 5,
+        "tier": "gold",
+        "method": "NDWI>0.15 on SCL-valid pixels inside inventory polygon +200m buffer; boundary verified against RGB/NDWI/SCL panel; two thin-cloud patches (SCL 8) over the lake honestly left unlabelled; AI-assisted annotation \u2014 requires human QA before operational certification",
+        "analyst": "devin-automated-cleanup",
+        "annotated_at": "2026-09-24",
+        "ndwi_threshold": 0.15,
+        "edit_count": 0,
+        "notes": "Clear scene (89% SCL-valid over ROI). Lake fully liquid. Also serves SAR 20250630 at +7d (temporal_offset_marginal)."
+      },
+      "cloud_marginal": false,
+      "offset_days": 5,
+      "analyst": "devin-automated-cleanup",
+      "annotated_at": "2026-09-24"
+    },
     "20250817": {
       "sar_date": "20250817",
       "tier": "gold",
@@ -621,6 +725,307 @@
         "annotated_at": null
       }
     },
+    "monsoon_2025_desc4": {
+      "t0": "20250525",
+      "t1": "20250606",
+      "priority": 1,
+      "allowed_uses": [
+        "eval",
+        "qualitative"
+      ],
+      "t0_label": null,
+      "t1_label": {
+        "sar_date": "20250606",
+        "tier": "gold",
+        "path": "/home/e0kt/Documents/01_projects/2026/hackathons/hack_26/project/data/processed/imja_gold_label_20250610.tif",
+        "exists": true,
+        "sidecar": {
+          "sar_date_served": "20250606",
+          "pair": "monsoon_2025_desc4",
+          "s2_scene": "S2B_MSIL2A_20250610T044659_N0511_R076_T45RVL_20250610T070750.zip",
+          "s2_acquisition_date": "20250610",
+          "offset_days": 4,
+          "tier": "gold",
+          "method": "NDWI>0.15 on SCL-valid pixels inside inventory polygon +200m buffer; boundary verified against RGB/NDWI/SCL panel; 512-px thin-cloud patch inside the lake honestly unlabelled; AI-assisted annotation \u2014 requires human QA before operational certification",
+          "analyst": "devin-automated-cleanup",
+          "annotated_at": "2026-09-24",
+          "ndwi_threshold": 0.15,
+          "edit_count": 0,
+          "notes": "66% SCL-valid over ROI; lake fully liquid, turquoise."
+        },
+        "cloud_marginal": false,
+        "offset_days": 4,
+        "analyst": "devin-automated-cleanup",
+        "annotated_at": "2026-09-24"
+      }
+    },
+    "monsoon_2025_desc5": {
+      "t0": "20250606",
+      "t1": "20250618",
+      "priority": 1,
+      "allowed_uses": [
+        "eval",
+        "qualitative"
+      ],
+      "t0_label": {
+        "sar_date": "20250606",
+        "tier": "gold",
+        "path": "/home/e0kt/Documents/01_projects/2026/hackathons/hack_26/project/data/processed/imja_gold_label_20250610.tif",
+        "exists": true,
+        "sidecar": {
+          "sar_date_served": "20250606",
+          "pair": "monsoon_2025_desc4",
+          "s2_scene": "S2B_MSIL2A_20250610T044659_N0511_R076_T45RVL_20250610T070750.zip",
+          "s2_acquisition_date": "20250610",
+          "offset_days": 4,
+          "tier": "gold",
+          "method": "NDWI>0.15 on SCL-valid pixels inside inventory polygon +200m buffer; boundary verified against RGB/NDWI/SCL panel; 512-px thin-cloud patch inside the lake honestly unlabelled; AI-assisted annotation \u2014 requires human QA before operational certification",
+          "analyst": "devin-automated-cleanup",
+          "annotated_at": "2026-09-24",
+          "ndwi_threshold": 0.15,
+          "edit_count": 0,
+          "notes": "66% SCL-valid over ROI; lake fully liquid, turquoise."
+        },
+        "cloud_marginal": false,
+        "offset_days": 4,
+        "analyst": "devin-automated-cleanup",
+        "annotated_at": "2026-09-24"
+      },
+      "t1_label": {
+        "sar_date": "20250618",
+        "tier": "gold",
+        "path": "/home/e0kt/Documents/01_projects/2026/hackathons/hack_26/project/data/processed/imja_gold_label_20250625.tif",
+        "exists": true,
+        "sidecar": {
+          "sar_date_served": "20250618",
+          "pair": "monsoon_2025_desc6",
+          "s2_scene": "S2C_MSIL2A_20250625T044721_N0511_R076_T45RVL_20250625T094301.zip",
+          "s2_acquisition_date": "20250625",
+          "offset_days": 7,
+          "tier": "gold",
+          "temporal_offset_marginal": true,
+          "cloud_marginal": true,
+          "method": "NDWI>0.15 on SCL-valid pixels inside inventory polygon +200m buffer; boundary verified against RGB/NDWI/SCL panel; thin-cloud patches over west end + centre honestly unlabelled; AI-assisted annotation \u2014 requires human QA before operational certification",
+          "analyst": "devin-automated-cleanup",
+          "annotated_at": "2026-09-24",
+          "ndwi_threshold": 0.15,
+          "edit_count": 0,
+          "notes": "Tile cloud 74.5% but ROI 75% SCL-valid; lake fully liquid. +7d offset \u2014 flagged temporal_offset_marginal."
+        },
+        "cloud_marginal": true,
+        "offset_days": 7,
+        "analyst": "devin-automated-cleanup",
+        "annotated_at": "2026-09-24"
+      }
+    },
+    "monsoon_2025_desc6": {
+      "t0": "20250618",
+      "t1": "20250630",
+      "priority": 1,
+      "allowed_uses": [
+        "eval",
+        "qualitative"
+      ],
+      "t0_label": {
+        "sar_date": "20250618",
+        "tier": "gold",
+        "path": "/home/e0kt/Documents/01_projects/2026/hackathons/hack_26/project/data/processed/imja_gold_label_20250625.tif",
+        "exists": true,
+        "sidecar": {
+          "sar_date_served": "20250618",
+          "pair": "monsoon_2025_desc6",
+          "s2_scene": "S2C_MSIL2A_20250625T044721_N0511_R076_T45RVL_20250625T094301.zip",
+          "s2_acquisition_date": "20250625",
+          "offset_days": 7,
+          "tier": "gold",
+          "temporal_offset_marginal": true,
+          "cloud_marginal": true,
+          "method": "NDWI>0.15 on SCL-valid pixels inside inventory polygon +200m buffer; boundary verified against RGB/NDWI/SCL panel; thin-cloud patches over west end + centre honestly unlabelled; AI-assisted annotation \u2014 requires human QA before operational certification",
+          "analyst": "devin-automated-cleanup",
+          "annotated_at": "2026-09-24",
+          "ndwi_threshold": 0.15,
+          "edit_count": 0,
+          "notes": "Tile cloud 74.5% but ROI 75% SCL-valid; lake fully liquid. +7d offset \u2014 flagged temporal_offset_marginal."
+        },
+        "cloud_marginal": true,
+        "offset_days": 7,
+        "analyst": "devin-automated-cleanup",
+        "annotated_at": "2026-09-24"
+      },
+      "t1_label": {
+        "sar_date": "20250630",
+        "tier": "gold",
+        "path": "/home/e0kt/Documents/01_projects/2026/hackathons/hack_26/project/data/processed/imja_gold_label_20250707.tif",
+        "exists": true,
+        "sidecar": {
+          "sar_date_served": "20250712",
+          "also_serves": [
+            "20250630"
+          ],
+          "pair": "monsoon_2025_desc7",
+          "s2_scene": "S2A_MSIL2A_20250707T045241_N0511_R076_T45RVL_20250707T074417.zip",
+          "s2_acquisition_date": "20250707",
+          "offset_days": 5,
+          "tier": "gold",
+          "method": "NDWI>0.15 on SCL-valid pixels inside inventory polygon +200m buffer; boundary verified against RGB/NDWI/SCL panel; two thin-cloud patches (SCL 8) over the lake honestly left unlabelled; AI-assisted annotation \u2014 requires human QA before operational certification",
+          "analyst": "devin-automated-cleanup",
+          "annotated_at": "2026-09-24",
+          "ndwi_threshold": 0.15,
+          "edit_count": 0,
+          "notes": "Clear scene (89% SCL-valid over ROI). Lake fully liquid. Also serves SAR 20250630 at +7d (temporal_offset_marginal)."
+        },
+        "cloud_marginal": false,
+        "offset_days": 5,
+        "analyst": "devin-automated-cleanup",
+        "annotated_at": "2026-09-24"
+      }
+    },
+    "monsoon_2025_desc7": {
+      "t0": "20250630",
+      "t1": "20250712",
+      "priority": 1,
+      "allowed_uses": [
+        "eval",
+        "qualitative"
+      ],
+      "t0_label": {
+        "sar_date": "20250630",
+        "tier": "gold",
+        "path": "/home/e0kt/Documents/01_projects/2026/hackathons/hack_26/project/data/processed/imja_gold_label_20250707.tif",
+        "exists": true,
+        "sidecar": {
+          "sar_date_served": "20250712",
+          "also_serves": [
+            "20250630"
+          ],
+          "pair": "monsoon_2025_desc7",
+          "s2_scene": "S2A_MSIL2A_20250707T045241_N0511_R076_T45RVL_20250707T074417.zip",
+          "s2_acquisition_date": "20250707",
+          "offset_days": 5,
+          "tier": "gold",
+          "method": "NDWI>0.15 on SCL-valid pixels inside inventory polygon +200m buffer; boundary verified against RGB/NDWI/SCL panel; two thin-cloud patches (SCL 8) over the lake honestly left unlabelled; AI-assisted annotation \u2014 requires human QA before operational certification",
+          "analyst": "devin-automated-cleanup",
+          "annotated_at": "2026-09-24",
+          "ndwi_threshold": 0.15,
+          "edit_count": 0,
+          "notes": "Clear scene (89% SCL-valid over ROI). Lake fully liquid. Also serves SAR 20250630 at +7d (temporal_offset_marginal)."
+        },
+        "cloud_marginal": false,
+        "offset_days": 5,
+        "analyst": "devin-automated-cleanup",
+        "annotated_at": "2026-09-24"
+      },
+      "t1_label": {
+        "sar_date": "20250712",
+        "tier": "gold",
+        "path": "/home/e0kt/Documents/01_projects/2026/hackathons/hack_26/project/data/processed/imja_gold_label_20250707.tif",
+        "exists": true,
+        "sidecar": {
+          "sar_date_served": "20250712",
+          "also_serves": [
+            "20250630"
+          ],
+          "pair": "monsoon_2025_desc7",
+          "s2_scene": "S2A_MSIL2A_20250707T045241_N0511_R076_T45RVL_20250707T074417.zip",
+          "s2_acquisition_date": "20250707",
+          "offset_days": 5,
+          "tier": "gold",
+          "method": "NDWI>0.15 on SCL-valid pixels inside inventory polygon +200m buffer; boundary verified against RGB/NDWI/SCL panel; two thin-cloud patches (SCL 8) over the lake honestly left unlabelled; AI-assisted annotation \u2014 requires human QA before operational certification",
+          "analyst": "devin-automated-cleanup",
+          "annotated_at": "2026-09-24",
+          "ndwi_threshold": 0.15,
+          "edit_count": 0,
+          "notes": "Clear scene (89% SCL-valid over ROI). Lake fully liquid. Also serves SAR 20250630 at +7d (temporal_offset_marginal)."
+        },
+        "cloud_marginal": false,
+        "offset_days": 5,
+        "analyst": "devin-automated-cleanup",
+        "annotated_at": "2026-09-24"
+      }
+    },
+    "monsoon_2025_desc8": {
+      "t0": "20250712",
+      "t1": "20250724",
+      "priority": 1,
+      "allowed_uses": [
+        "eval",
+        "qualitative"
+      ],
+      "t0_label": {
+        "sar_date": "20250712",
+        "tier": "gold",
+        "path": "/home/e0kt/Documents/01_projects/2026/hackathons/hack_26/project/data/processed/imja_gold_label_20250707.tif",
+        "exists": true,
+        "sidecar": {
+          "sar_date_served": "20250712",
+          "also_serves": [
+            "20250630"
+          ],
+          "pair": "monsoon_2025_desc7",
+          "s2_scene": "S2A_MSIL2A_20250707T045241_N0511_R076_T45RVL_20250707T074417.zip",
+          "s2_acquisition_date": "20250707",
+          "offset_days": 5,
+          "tier": "gold",
+          "method": "NDWI>0.15 on SCL-valid pixels inside inventory polygon +200m buffer; boundary verified against RGB/NDWI/SCL panel; two thin-cloud patches (SCL 8) over the lake honestly left unlabelled; AI-assisted annotation \u2014 requires human QA before operational certification",
+          "analyst": "devin-automated-cleanup",
+          "annotated_at": "2026-09-24",
+          "ndwi_threshold": 0.15,
+          "edit_count": 0,
+          "notes": "Clear scene (89% SCL-valid over ROI). Lake fully liquid. Also serves SAR 20250630 at +7d (temporal_offset_marginal)."
+        },
+        "cloud_marginal": false,
+        "offset_days": 5,
+        "analyst": "devin-automated-cleanup",
+        "annotated_at": "2026-09-24"
+      },
+      "t1_label": null
+    },
+    "monsoon_2025_desc9": {
+      "t0": "20250724",
+      "t1": "20250805",
+      "priority": 1,
+      "allowed_uses": [
+        "eval",
+        "qualitative"
+      ],
+      "t0_label": null,
+      "t1_label": null
+    },
+    "monsoon_2025_desc10": {
+      "t0": "20250805",
+      "t1": "20250817",
+      "priority": 1,
+      "allowed_uses": [
+        "eval",
+        "qualitative"
+      ],
+      "t0_label": null,
+      "t1_label": {
+        "sar_date": "20250817",
+        "tier": "gold",
+        "path": "/home/e0kt/Documents/01_projects/2026/hackathons/hack_26/project/data/processed/imja_gold_label_20250819.tif",
+        "exists": true,
+        "sidecar": {
+          "sar_date_served": "20250817",
+          "pair": "monsoon_2025_desc3",
+          "s2_scene": "S2B_MSIL2A_20250819T044659_N0511_R076_T45RVL_20250819T070626.zip",
+          "s2_acquisition_date": "20250819",
+          "offset_days": 2,
+          "tier": "gold",
+          "method": "NDWI>0.15 on SCL-valid pixels inside inventory polygon +200m buffer; analyst-verified against RGB/NDWI/SCL panel \u2014 west basin and hazy NE arm shoreline match; thick-cloud areas left unlabelled; AI-assisted annotation \u2014 requires human QA before operational certification",
+          "analyst": "devin-automated-cleanup",
+          "annotated_at": "2026-09-24",
+          "ndwi_threshold": 0.15,
+          "edit_count": 0,
+          "cloud_marginal": true,
+          "notes": "Serves SAR 20250817 (t0 of monsoon_2025_desc3). ~60% of the lake is under thick cloud -> unlabelled (255); labelled water covers the visible west basin + NE arm only. Alternative candidate imja_gold_label_20250816 (-1d) had thinner coverage (1176 water px) and was not promoted."
+        },
+        "cloud_marginal": true,
+        "offset_days": 2,
+        "analyst": "devin-automated-cleanup",
+        "annotated_at": "2026-09-24"
+      }
+    },
     "early_desc": {
       "t0": "20260702",
       "t1": "20260714",
@@ -808,6 +1213,9 @@
       "unfrozen_desc",
       "monsoon_2025_desc3",
       "unfrozen_desc3",
+      "monsoon_2025_desc5",
+      "monsoon_2025_desc6",
+      "monsoon_2025_desc7",
       "shoulder",
       "monsoon_asc",
       "winter"
@@ -822,6 +1230,10 @@
       }
     ],
     "missing_pairs": [
+      "monsoon_2025_desc4",
+      "monsoon_2025_desc8",
+      "monsoon_2025_desc9",
+      "monsoon_2025_desc10",
       "early_desc"
     ],
     "next_action": "Acquire gold labels for: unfrozen_desc2"

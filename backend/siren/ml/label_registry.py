@@ -31,6 +31,10 @@ CHECKPOINTS_DIR = REPO_ROOT / "models" / "checkpoints"
 # AI-assisted preliminary gold labels (shoulder/winter/monsoon_asc) that
 # still require human QA before operational certification.
 GOLD_LABELS: dict[str, Path] = {
+    "20250606": PROCESSED_DIR / "imja_gold_label_20250610.tif",
+    "20250618": PROCESSED_DIR / "imja_gold_label_20250625.tif",
+    "20250630": PROCESSED_DIR / "imja_gold_label_20250707.tif",
+    "20250712": PROCESSED_DIR / "imja_gold_label_20250707.tif",
     "20250817": PROCESSED_DIR / "imja_gold_label_20250819.tif",
     "20250829": PROCESSED_DIR / "imja_gold_label_20250903.tif",
     "20250910": PROCESSED_DIR / "imja_gold_label_20250905.tif",
@@ -144,6 +148,96 @@ PAIRS: dict[str, dict[str, Any]] = {
             "07-26 was a multidate-adapter training t1; it enters here "
             "only as the pre-image channel while the eval target "
             "(08-19 state) was held out."
+        ),
+    },
+    "monsoon_2025_desc4": {
+        "t0": "20250525",
+        "t1": "20250606",
+        "season": "unfrozen",
+        "allowed_uses": ["eval", "qualitative"],
+        "priority": 1,
+        "notes": (
+            "Early-monsoon 2025 pair (SAR downloaded 2026-09-24). t1 "
+            "label candidate from S2 2025-06-10 (tile cloud 0.3%). "
+            "Early-June surface state unverified — the label QA decides "
+            "whether the lake was liquid."
+        ),
+    },
+    "monsoon_2025_desc5": {
+        "t0": "20250606",
+        "t1": "20250618",
+        "season": "unfrozen",
+        "allowed_uses": ["eval", "qualitative"],
+        "priority": 1,
+        "notes": (
+            "Mid-June 2025 pair (SAR downloaded 2026-09-24). t1 label "
+            "candidate from S2 2025-06-25 (+7d, tile cloud 25% — "
+            "marginal; QA decides)."
+        ),
+    },
+    "monsoon_2025_desc6": {
+        "t0": "20250618",
+        "t1": "20250630",
+        "season": "unfrozen",
+        "allowed_uses": ["eval", "qualitative"],
+        "priority": 1,
+        "notes": (
+            "Late-June 2025 pair (SAR downloaded 2026-09-24). t1 label "
+            "candidate from S2 2025-07-07 (+7d, tile cloud 1.4%)."
+        ),
+    },
+    "monsoon_2025_desc7": {
+        "t0": "20250630",
+        "t1": "20250712",
+        "season": "unfrozen",
+        "allowed_uses": ["eval", "qualitative"],
+        "priority": 1,
+        "notes": (
+            "Early-July 2025 pair (SAR downloaded 2026-09-24). t1 label "
+            "candidate from S2 2025-07-07 (-5d, tile cloud 1.4%); the "
+            "same scene can serve t0 of this pair — candidate for a "
+            "second fully-new gold-complete pair."
+        ),
+    },
+    "monsoon_2025_desc8": {
+        "t0": "20250712",
+        "t1": "20250724",
+        "season": "unfrozen",
+        "allowed_uses": ["eval", "qualitative"],
+        "priority": 1,
+        "notes": (
+            "Late-July 2025 pair (SAR downloaded 2026-09-24). Best S2 "
+            "for t1 is 2025-07-30 (+6d, tile cloud 47%) — AOI-local "
+            "cloud decides; QA may reject."
+        ),
+    },
+    "monsoon_2025_desc9": {
+        "t0": "20250724",
+        "t1": "20250805",
+        "season": "unfrozen",
+        "allowed_uses": ["eval", "qualitative"],
+        "priority": 1,
+        "notes": (
+            "Early-August 2025 pair (SAR downloaded 2026-09-24). Best "
+            "S2 for t1 is 2025-07-30 (-6d, 47%) or 08-04 (-1d, 60%) — "
+            "marginal; QA decides."
+        ),
+    },
+    "monsoon_2025_desc10": {
+        "t0": "20250805",
+        "t1": "20250817",
+        "season": "unfrozen",
+        "allowed_uses": ["eval", "qualitative"],
+        "priority": 1,
+        "notes": (
+            "Mid-August 2025 pair closing the gap to the existing "
+            "archive (t1=08-17 already gold via S2 08-19). t0=08-05 "
+            "label prospects poor (nearest S2 >45% cloud) — likely "
+            "conformal-only unless a label is found. NOTE: the 08-05 "
+            "GRD product is framed ~185 rows lower along-track (Imja at "
+            "row 1140 vs 955); the calibrated cache was re-registered "
+            "2026-09-24 by shifting data/GCPs −185 rows onto the common "
+            "1674x2553 grid — its bottom ~185 rows are NaN (no coverage)."
         ),
     },
     "early_desc": {

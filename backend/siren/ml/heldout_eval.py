@@ -117,6 +117,42 @@ IMJA_LON, IMJA_LAT = 86.9282, 27.8983
 # SCL_CLEAR classes are valid non-water; everything else (cloud/shadow/
 # nodata) is masked out of the IoU.
 S2_LABEL_SCENES = {
+    # New 2025 monsoon scenes (downloaded 2026-09-24). NOTE: the Imja
+    # ROI sits in the northern MGRS row — only T45RVL/T45RWL tiles cover
+    # it; M-row tiles are listed for the merged AOI raster but are
+    # skipped by ROI extraction (zero-area window).
+    # monsoon_2025_desc4 t1: 4-day-offset scene (+4d, tile cloud 0.3%/38.3%)
+    "20250606": [RAW_DIR
+    / "S2B_MSIL2A_20250610T044659_N0511_R076_T45RVL_20250610T070750.zip",
+                 RAW_DIR
+    / "S2B_MSIL2A_20250610T044659_N0511_R076_T45RWL_20250610T070750.zip"],
+    # monsoon_2025_desc5 t1: 7-day-offset scene (+7d, 67-75% — marginal)
+    "20250618": [RAW_DIR
+    / "S2C_MSIL2A_20250625T044721_N0511_R076_T45RVL_20250625T094301.zip",
+                 RAW_DIR
+    / "S2C_MSIL2A_20250625T044721_N0511_R076_T45RWL_20250625T094301.zip"],
+    # monsoon_2025_desc6 t1 / desc7 t0: +7d / -5d (1.4-49.5%)
+    "20250630": [RAW_DIR
+    / "S2A_MSIL2A_20250707T045241_N0511_R076_T45RVL_20250707T074417.zip",
+                 RAW_DIR
+    / "S2A_MSIL2A_20250707T045241_N0511_R076_T45RWL_20250707T074417.zip",
+                 RAW_DIR
+    / "S2A_MSIL2A_20250707T045241_N0511_R076_T45RWM_20250707T074417.zip",
+                 RAW_DIR
+    / "S2A_MSIL2A_20250707T045241_N0511_R076_T45RVM_20250707T074417.zip"],
+    "20250712": [RAW_DIR
+    / "S2A_MSIL2A_20250707T045241_N0511_R076_T45RVL_20250707T074417.zip",
+                 RAW_DIR
+    / "S2A_MSIL2A_20250707T045241_N0511_R076_T45RWL_20250707T074417.zip",
+                 RAW_DIR
+    / "S2A_MSIL2A_20250707T045241_N0511_R076_T45RWM_20250707T074417.zip",
+                 RAW_DIR
+    / "S2A_MSIL2A_20250707T045241_N0511_R076_T45RVM_20250707T074417.zip"],
+    # monsoon_2025_desc8/9: only 07-30 available (>45% — likely too cloudy)
+    "20250724": [RAW_DIR
+    / "S2B_MSIL2A_20250730T044659_N0511_R076_T45RWM_20250730T071913.zip"],
+    "20250805": [RAW_DIR
+    / "S2B_MSIL2A_20250730T044659_N0511_R076_T45RWM_20250730T071913.zip"],
     # shoulder t0: nearest clear scene (AOI clear frac ~0.99)
     "20251109": [RAW_DIR
     / "S2C_MSIL2A_20251112T045051_N0511_R076_T45RVL_20251112T083114.zip"],
