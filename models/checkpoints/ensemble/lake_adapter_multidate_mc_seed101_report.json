@@ -1,0 +1,105 @@
+{
+ "experiment": "high-altitude decoder fine-tune on Himalayan lake chips",
+ "labels": {
+  "positives": "weak_positive: median-outlined inventory polygons (2022\u20132024)",
+  "negatives": "all non-polygon pixels incl. glacier/moraine/slope",
+  "chips": 2130,
+  "train_chips": 1712,
+  "val_chips": 418,
+  "pos_pixel_frac": 0.0054
+ },
+ "training": {
+  "epochs": 20,
+  "lr": 5e-05,
+  "frozen_tensors": 28,
+  "trainable_params": 6720897,
+  "total_params": 7938177,
+  "pos_weight": 15.0,
+  "loss_history": [
+   1.4509,
+   1.2665,
+   1.2369,
+   1.2175,
+   1.2025,
+   1.1893,
+   1.1685,
+   1.1506,
+   1.1338,
+   1.1114,
+   1.0979,
+   1.0781,
+   1.0654,
+   1.0459,
+   1.0329,
+   1.0372,
+   1.0202,
+   1.0146,
+   1.0003,
+   0.9937
+  ],
+  "stratified": false,
+  "loss_weight": null,
+  "boundary_alpha": 0.0,
+  "boundary_band_px": 2,
+  "dropout": 0.1,
+  "bag": true,
+  "area_bins_km2": [
+   0.05,
+   0.5
+  ]
+ },
+ "val_weaklabel_metrics": {
+  "iou": 0.0291,
+  "precision": 0.0325,
+  "recall": 0.2172,
+  "f1": 0.0565,
+  "tp": 2951,
+  "fp": 87903,
+  "fn": 10636,
+  "tn": 3750798
+ },
+ "val_metrics_by_area_bin": {
+  "micro": {
+   "chips": 229,
+   "iou": 0.0203,
+   "precision": 0.0225,
+   "recall": 0.1763,
+   "f1": 0.0398,
+   "tp": 954,
+   "fp": 41517,
+   "fn": 4457,
+   "tn": 2063536
+  },
+  "medium": {
+   "chips": 174,
+   "iou": 0.0224,
+   "precision": 0.0251,
+   "recall": 0.1704,
+   "f1": 0.0437,
+   "tp": 1070,
+   "fp": 41573,
+   "fn": 5208,
+   "tn": 1555733
+  },
+  "large": {
+   "chips": 15,
+   "iou": 0.1381,
+   "precision": 0.1615,
+   "recall": 0.4884,
+   "f1": 0.2427,
+   "tp": 927,
+   "fp": 4813,
+   "fn": 971,
+   "tn": 131529
+  }
+ },
+ "full_scene_before": null,
+ "full_scene_after": null,
+ "checkpoint_out": "/home/e0kt/Documents/01_projects/2026/hackathons/hack_26/project/models/checkpoints/ensemble/water_resunet_6ch_himalayan_adapter_multidate_mc_seed101.pt",
+ "limitations": [
+  "Weak polygon labels \u2014 shoreline errors of ~1 px at 90 m pitch; median-outlined inventory, not per-pixel scene-date water.",
+  "Single monsoon-season pair \u2014 frozen/winter lakes untrained.",
+  "Polygon-overlap gains are partly circular (labels derive from the same inventory); honest metrics are glacier/steep false-positive rates on the full scene.",
+  "Shadow-only \u2014 not wired into runtime pending ADR-013 gate on held-out real data."
+ ]
+}

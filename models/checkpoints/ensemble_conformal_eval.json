@@ -1,0 +1,102 @@
+{
+  "method": "split_conformal_deep_ensemble_whole_scene_loso",
+  "checkpoints": [
+    "water_resunet_6ch_himalayan_adapter_multidate_mc_seed101.pt",
+    "water_resunet_6ch_himalayan_adapter_multidate_mc_seed202.pt",
+    "water_resunet_6ch_himalayan_adapter_multidate_mc_seed303.pt",
+    "water_resunet_6ch_himalayan_adapter_multidate_mc_seed404.pt"
+  ],
+  "n_members": 4,
+  "member_training": "lake_adapter_finetune --bag --seed <k> \u2014 bootstrap-resampled chips per member, identical recipe otherwise (dropout=0.1 native, 20 epochs, frozen encoder)",
+  "member_forward": "deterministic eval-mode pass per member",
+  "confidence_level": 0.9,
+  "fixed_width": {
+    "conformal_quantile_pooled": 0.627843,
+    "pooled_coverage_on_calibration": 0.9009,
+    "per_scene": [
+      {
+        "q_star_from_other_scenes": 0.60347,
+        "empirical_coverage": 0.8724,
+        "coverage_error": 0.0276,
+        "pair": "monsoon_2025_desc",
+        "t1": "20250910",
+        "n_labelled_px": 243,
+        "mean_sigma_labelled": 0.0605
+      },
+      {
+        "q_star_from_other_scenes": 0.533123,
+        "empirical_coverage": 0.7937,
+        "coverage_error": 0.1063,
+        "pair": "monsoon_2025_desc2",
+        "t1": "20250922",
+        "n_labelled_px": 223,
+        "mean_sigma_labelled": 0.0768
+      },
+      {
+        "q_star_from_other_scenes": 0.715546,
+        "empirical_coverage": 0.9327,
+        "coverage_error": 0.0327,
+        "pair": "unfrozen_desc",
+        "t1": "20260912",
+        "n_labelled_px": 684,
+        "mean_sigma_labelled": 0.045
+      }
+    ],
+    "gate_passed": false
+  },
+  "sigma_normalized": {
+    "conformal_quantile_pooled": 3.395872,
+    "pooled_coverage_on_calibration": 0.9009,
+    "per_scene": [
+      {
+        "q_star_from_other_scenes": 3.191148,
+        "empirical_coverage": 0.8601,
+        "coverage_error": 0.0399,
+        "pair": "monsoon_2025_desc",
+        "t1": "20250910"
+      },
+      {
+        "q_star_from_other_scenes": 2.841352,
+        "empirical_coverage": 0.7534,
+        "coverage_error": 0.1466,
+        "pair": "monsoon_2025_desc2",
+        "t1": "20250922"
+      },
+      {
+        "q_star_from_other_scenes": 5.337647,
+        "empirical_coverage": 0.9474,
+        "coverage_error": 0.0474,
+        "pair": "unfrozen_desc",
+        "t1": "20260912"
+      }
+    ],
+    "gate_passed": false,
+    "note": "adaptive score |p\u0304\u2212y|/(\u03c3+\u03b5); descriptive \u2014 the Level 2.2 gate criterion was declared for the fixed-width variant"
+  },
+  "n_scenes": 3,
+  "min_scene_coverage": 0.7937,
+  "max_scene_coverage": 0.9327,
+  "mean_member_sigma_labelled": 0.0608,
+  "ensemble_degenerate": false,
+  "gate_passed": false,
+  "gate_criterion": "per-scene LOSO coverage within \u00b10.05 of nominal 0.9 on \u22653 held-out Imja-area scenes (DL_PRIMARY_ROADMAP Level 2.2, fixed-width variant \u2014 identical protocol to the MC-dropout evaluation)",
+  "mc_dropout_comparison": {
+    "report": "imja_scene_conformal_eval.json",
+    "per_scene_coverage": [
+      0.8807,
+      0.8161,
+      0.9313
+    ],
+    "q_star_pooled": 0.639319,
+    "gate_passed": false
+  },
+  "split": "leave-one-scene-out \u2014 no scene contributes pixels to its own conformal quantile",
+  "label_semantics": "gold S2-SCL/analyst water masks sampled to the SAR grid; coverage is vs those labels on labelled pixels only",
+  "caveats": [
+    "Members share the frozen Kuro Siwo encoder and identical decoder init \u2014 diversity comes from bagging + seed, so member correlation is expected to be higher than a from-scratch ensemble.",
+    "Labelled pixels are spatially correlated \u2014 per-scene coverage is the honest unit.",
+    "No conformal sidecar written \u2014 an ensemble is not a single checkpoint; runtime wiring would need engine plumbing for a member set."
+  ],
+  "seed": 42,
+  "elapsed_seconds": 108.6
+}

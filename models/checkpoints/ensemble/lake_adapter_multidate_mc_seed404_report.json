@@ -1,0 +1,105 @@
+{
+ "experiment": "high-altitude decoder fine-tune on Himalayan lake chips",
+ "labels": {
+  "positives": "weak_positive: median-outlined inventory polygons (2022\u20132024)",
+  "negatives": "all non-polygon pixels incl. glacier/moraine/slope",
+  "chips": 2130,
+  "train_chips": 1712,
+  "val_chips": 418,
+  "pos_pixel_frac": 0.0054
+ },
+ "training": {
+  "epochs": 20,
+  "lr": 5e-05,
+  "frozen_tensors": 28,
+  "trainable_params": 6720897,
+  "total_params": 7938177,
+  "pos_weight": 15.0,
+  "loss_history": [
+   1.4332,
+   1.2576,
+   1.2331,
+   1.2092,
+   1.1961,
+   1.1711,
+   1.1502,
+   1.1276,
+   1.1005,
+   1.0768,
+   1.0572,
+   1.0408,
+   1.0332,
+   1.0191,
+   1.0136,
+   0.9999,
+   0.995,
+   0.9872,
+   0.9766,
+   0.9715
+  ],
+  "stratified": false,
+  "loss_weight": null,
+  "boundary_alpha": 0.0,
+  "boundary_band_px": 2,
+  "dropout": 0.1,
+  "bag": true,
+  "area_bins_km2": [
+   0.05,
+   0.5
+  ]
+ },
+ "val_weaklabel_metrics": {
+  "iou": 0.0365,
+  "precision": 0.0467,
+  "recall": 0.1426,
+  "f1": 0.0704,
+  "tp": 1937,
+  "fp": 39534,
+  "fn": 11650,
+  "tn": 3799167
+ },
+ "val_metrics_by_area_bin": {
+  "micro": {
+   "chips": 229,
+   "iou": 0.0214,
+   "precision": 0.0271,
+   "recall": 0.0924,
+   "f1": 0.042,
+   "tp": 500,
+   "fp": 17920,
+   "fn": 4911,
+   "tn": 2087133
+  },
+  "medium": {
+   "chips": 174,
+   "iou": 0.0242,
+   "precision": 0.0314,
+   "recall": 0.0957,
+   "f1": 0.0473,
+   "tp": 601,
+   "fp": 18557,
+   "fn": 5677,
+   "tn": 1578749
+  },
+  "large": {
+   "chips": 15,
+   "iou": 0.1687,
+   "precision": 0.2147,
+   "recall": 0.4405,
+   "f1": 0.2887,
+   "tp": 836,
+   "fp": 3057,
+   "fn": 1062,
+   "tn": 133285
+  }
+ },
+ "full_scene_before": null,
+ "full_scene_after": null,
+ "checkpoint_out": "../models/checkpoints/ensemble/water_resunet_6ch_himalayan_adapter_multidate_mc_seed404.pt",
+ "limitations": [
+  "Weak polygon labels \u2014 shoreline errors of ~1 px at 90 m pitch; median-outlined inventory, not per-pixel scene-date water.",
+  "Single monsoon-season pair \u2014 frozen/winter lakes untrained.",
+  "Polygon-overlap gains are partly circular (labels derive from the same inventory); honest metrics are glacier/steep false-positive rates on the full scene.",
+  "Shadow-only \u2014 not wired into runtime pending ADR-013 gate on held-out real data."
+ ]
+}

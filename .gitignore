@@ -41,6 +41,10 @@ models/checkpoints/water_resunet_kuro_siwo_full/*.pt
 # `python -m siren.ml.train_bathymetry --pretrain-synthetic`) ---
 models/checkpoints/bathymetry_unet_synth_pretrain.pt
 
+# --- Deep-ensemble member weights (Level 2.2 alternative; reproducible via
+# `lake_adapter_finetune --bag --seed <k>`; reports stay tracked) ---
+models/checkpoints/ensemble/*.pt
+
 # --- Redundant design archives (extracted dirs are committed) ---
 docs/*.zip
 .~lock.*

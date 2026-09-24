@@ -127,6 +127,7 @@ def run_finetune(
     boundary_alpha: float = 0.0,
     boundary_band: int = 2,
     dropout: float = 0.0,
+    bag: bool = False,
     out_ckpt: Path | str = OUT_CKPT,
     report_out: Path | str = REPORT_OUT,
 ) -> dict:
@@ -199,6 +200,17 @@ def run_finetune(
     bins = _area_bins(manifest)
     train_idx = np.where(tr)[0]
     rng = np.random.default_rng(seed)
+    if bag:
+        # Deep-ensemble bagging: this member trains on one fixed
+        # bootstrap resample of the training chips for all epochs.
+        # Members differ by seed AND resample — the frozen encoder +
+        # identical decoder init mean seed-only "ensembles" would share
+        # nearly all their trajectory diversity.
+        train_idx = rng.choice(train_idx, size=len(train_idx), replace=True)
+        logger.info(
+            "bagging: member trains on a bootstrap resample of %d chips "
+            "(%d unique)", len(train_idx), len(np.unique(train_idx)),
+        )
     if stratified:
         counts = {
             AREA_BIN_NAMES[b]: int((bins[train_idx] == b).sum())
@@ -342,6 +354,7 @@ def run_finetune(
             "boundary_alpha": boundary_alpha,
             "boundary_band_px": boundary_band,
             "dropout": dropout,
+            "bag": bag,
             "area_bins_km2": list(AREA_BINS_KM2),
         },
         "val_weaklabel_metrics": val_metrics,
@@ -408,6 +421,10 @@ def main() -> None:
                     help="Dropout2d rate during training — >0 produces a "
                          "natively MC-Dropout-compatible checkpoint (E1 "
                          "gate requires dropout active in training)")
+    ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--bag", action="store_true",
+                    help="deep-ensemble bagging: train this member on one "
+                         "fixed bootstrap resample of the training chips")
     ap.add_argument("--out-ckpt", default=str(OUT_CKPT))
     ap.add_argument("--report-out", default=str(REPORT_OUT))
     ap.add_argument("--no-eval", action="store_true", help="skip full-scene eval")
@@ -416,10 +433,11 @@ def main() -> None:
     report = run_finetune(
         chips_dir=args.chips, epochs=args.epochs, lr=args.lr,
         batch_size=args.batch_size, pos_weight_cap=args.pos_weight_cap,
+        seed=args.seed,
         evaluate=not args.no_eval,
         stratified=args.stratified, loss_weight=args.loss_weight,
         boundary_alpha=args.boundary_alpha, boundary_band=args.boundary_band,
-        dropout=args.dropout,
+        dropout=args.dropout, bag=args.bag,
         out_ckpt=args.out_ckpt, report_out=args.report_out,
     )
     print(json.dumps(report, indent=1))
