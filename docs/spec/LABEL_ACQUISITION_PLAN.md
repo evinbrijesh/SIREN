@@ -210,14 +210,14 @@ The evaluation produces `models/checkpoints/imja_operational_gate_eval.json` wit
 
 ## 7. Execution order
 
-1. **This week (P0):** download the clear STAC candidates for `shoulder` and `winter` and generate gold labels:
-   - `python -m siren.ml.stac_label_candidates --pairs shoulder,winter --max-cloud 30`
-   - set `CDSE_USERNAME`/`CDSE_PASSWORD` and run the download commands in the printed manifest, or run `python -m siren.ingest.cdse` per scene
-   - run `python -m siren.ml.generate_gold_label_panels --pairs shoulder,winter`
-   - manually edit the two shoulder + two winter candidate labels and rename their sidecar tier to `gold`
-2. **Next (P1):** download the marginal `monsoon_asc` t1 candidate (2026-09-18, 34.8% cloud) and label it if the lake is visible through the cloud.
-3. **Deprioritized:** `unfrozen_desc2` has no clear S2 scenes in CDSE and should not block the gate.
-4. Run `python -m siren.ml.operational_gate_eval`. If ≥2 pairs pass IoU ≥0.60, precision ≥0.84, and glacier-FP <5% at a shared threshold, update `PROMOTED_COMPONENTS` to mark `sar_segmentation_expansion` as `operational_primary` and wire the pipeline to use the neural Δp mask for `water_area_change_percent`.
+**All P0 items done (2026-09-24).** The 2025 monsoon descending chain is labelled wherever usable S2 exists: `monsoon_2025_desc`–`desc7` gold-complete, `desc10` conformal-only, `desc8`/`desc9` unlabelled.
+
+Remaining, in order:
+
+1. **P1 — last two unlabelled dates:** SAR 2025-07-24 and 2025-08-05 lack labels because every S2 in their ±7d windows shows >45% tile-level cloud on the covering L-row (RVL). However, tile-level cloud has repeatedly overstated AOI cloudiness (06-25: 74.5% tile → 75% valid ROI). Deferred cheap fix: download the best RVL tiles anyway (07-20 68% / 07-30 87%; 08-04 ~60–70%) and check the ROI directly — could add up to 2 conformal scenes and gold-complete `desc8`/`desc9`.
+2. **P1 — second season:** the entire conformal set is one basin-year (2025–26 monsoons). A 2024 monsoon descending orbit-121 chain (Jun–Sep 2024) would roughly double the evidence and test inter-annual generalisation — the strongest remaining label-acquisition move.
+3. **P2 — diagnose the two failing pairs:** `unfrozen_desc` (P 0.734) and `unfrozen_desc3` (IoU 0.458 / P 0.516) are the only in-scope gate failures — both late-2026. Investigate whether it's a label-quality issue (the 08-24 gold is +5d offset) or genuine model over-prediction before spending more labels there.
+4. **P2 — conformal gate decision:** at n=10 the strict all-scenes-±5% criterion fails on 2 scenes under *both* dropout and ensemble (different scenes per method). Options: (a) revise the criterion (e.g. allow ≤1 outlier at n≥8, or pooled-coverage-with-floor), (b) mechanistically fix the heterogeneous scenes, (c) accept advisory-only uncertainty. This is a spec-level decision — see DL_PRIMARY_ROADMAP §5.1.
 
 ## 9. Preliminary evaluation results (2026-09-21)
 
