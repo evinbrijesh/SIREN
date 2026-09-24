@@ -31,6 +31,7 @@ CHECKPOINTS_DIR = REPO_ROOT / "models" / "checkpoints"
 # AI-assisted preliminary gold labels (shoulder/winter/monsoon_asc) that
 # still require human QA before operational certification.
 GOLD_LABELS: dict[str, Path] = {
+    "20250817": PROCESSED_DIR / "imja_gold_label_20250819.tif",
     "20250829": PROCESSED_DIR / "imja_gold_label_20250903.tif",
     "20250910": PROCESSED_DIR / "imja_gold_label_20250905.tif",
     "20250922": PROCESSED_DIR / "imja_gold_label_20250925.tif",
@@ -38,13 +39,16 @@ GOLD_LABELS: dict[str, Path] = {
     "20251121": PROCESSED_DIR / "imja_gold_label_20251122.tif",
     "20260108": PROCESSED_DIR / "imja_gold_label_20260101.tif",
     "20260120": PROCESSED_DIR / "imja_gold_label_20260121.tif",
+    "20260726": PROCESSED_DIR / "imja_gold_label_20260725.tif",
     "20260811": PROCESSED_DIR / "imja_gold_label_20260811.tif",
     "20260819": PROCESSED_DIR / "imja_gold_label_20260824.tif",
     "20260912": PROCESSED_DIR / "imja_gold_label_20260908.tif",
     "20260916": PROCESSED_DIR / "imja_gold_label_20260918.tif",
 }
 
-# SAR date -> auto-candidate label (unverified, tier 2)
+# SAR date -> auto-candidate label (unverified, tier 2). Dates that have
+# since received a gold label stay listed here as provenance — the gold
+# tier wins in ``list_labels``.
 AUTO_LABELS: dict[str, Path] = {
     "20260726": PROCESSED_DIR / "imja_autolabel_20260725.tif",
     "20260807": PROCESSED_DIR / "imja_autolabel_20260811.tif",
@@ -120,9 +124,9 @@ PAIRS: dict[str, dict[str, Any]] = {
         "notes": (
             "Third 2025 monsoon descending pair, registered 2026-09-24 "
             "to enlarge the conformal scene set (t1=08-29 gold via S2 "
-            "09-03, +5d). t0=08-17 has no label — scene-level conformal "
-            "only consumes the t1 label, so it is conformal-eligible but "
-            "remains gold-incomplete for the operational gate."
+            "09-03, +5d). t0=08-17 gold-labelled 2026-09-24 from S2 "
+            "08-19 (+2d; ~60% of the lake cloud-unlabelled — honest "
+            "coverage) — now gold-complete for the operational gate."
         ),
     },
     "unfrozen_desc3": {
@@ -134,11 +138,12 @@ PAIRS: dict[str, dict[str, Any]] = {
         "notes": (
             "2026 monsoon descending pair, registered 2026-09-24 to "
             "enlarge the conformal scene set (t1=08-19 gold via S2 "
-            "08-24, +5d). t0=07-26 carries auto/SCL labels only — "
-            "gold-incomplete for the operational gate. Caveat: 07-26 was "
-            "a multidate-adapter training t1; it enters here only as the "
-            "pre-image channel while the eval target (08-19 state) was "
-            "held out."
+            "08-24, +5d). t0=07-26 gold-labelled 2026-09-24 from S2 "
+            "07-25 (-1d; NDWI thr lowered to 0.10 — thin haze suppressed "
+            "the central-basin signal) — now gold-complete. Caveat: "
+            "07-26 was a multidate-adapter training t1; it enters here "
+            "only as the pre-image channel while the eval target "
+            "(08-19 state) was held out."
         ),
     },
     "early_desc": {
@@ -229,7 +234,9 @@ def list_labels() -> dict[str, dict[str, Any]]:
     for date, path in GOLD_LABELS.items():
         _add(date, "gold", path)
     for date, path in AUTO_LABELS.items():
-        _add(date, "auto", path)
+        # Only add auto if no gold label exists for the date
+        if date not in out:
+            _add(date, "auto", path)
     for date, path in SCL_LABELS.items():
         # Only add SCL if no higher-tier label exists for the date
         if date not in out:

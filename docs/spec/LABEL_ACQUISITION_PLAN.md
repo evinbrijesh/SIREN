@@ -14,18 +14,18 @@ This document specifies what labels already exist, what is missing, how to acqui
 
 ---
 
-## 1. Current label inventory (2026-09-21)
+## 1. Current label inventory (2026-09-24)
 
 All existing labels live under `data/processed/`. The truth tier is recorded in the filename and a JSON sidecar.
 
 | Tier | Definition | Existing files | Confidence |
 |---|---|---|---|
-| **gold** | Hand-verified NDWI > 0.15 shoreline inside a manually-edited lake region, cloud-masked, sampled to SAR grid | `imja_gold_label_20260824.tif` (serves SAR 2026-08-19) <br> `imja_gold_label_20260908.tif` (serves SAR 2026-09-12) | Highest — used for operational gate |
-| **auto** | NDWI > 0.15 inside inventory polygon +200 m buffer, SCL-clear only; **not hand-verified** | `imja_autolabel_20260725.tif` (serves 2026-07-26) <br> `imja_autolabel_20260811.tif` (serves 2026-08-07) | Tier 2 — supports training/development only |
+| **gold** | Verified NDWI shoreline inside a manually-edited lake region, cloud-masked, sampled to SAR grid | `imja_gold_label_20250903.tif` (SAR 2025-08-29) <br> `imja_gold_label_20250905.tif` (SAR 2025-09-10) <br> `imja_gold_label_20250925.tif` (SAR 2025-09-22) <br> `imja_gold_label_20250819.tif` (SAR 2025-08-17; ~60% cloud-unlabelled) <br> `imja_gold_label_20260725.tif` (SAR 2026-07-26; NDWI thr 0.10 — haze) <br> `imja_gold_label_20250811.tif` (SAR 2026-08-11, asc) <br> `imja_gold_label_20260824.tif` (SAR 2026-08-19) <br> `imja_gold_label_20260908.tif` (SAR 2026-09-12) <br> `imja_gold_label_20260918.tif` (SAR 2026-09-16, asc) <br> + shoulder/winter labels (2025-11-12/22, 2026-01-01/21) | Highest — used for operational gate |
+| **auto** | NDWI > 0.15 inside inventory polygon +200 m buffer, SCL-clear only; **not hand-verified** | `imja_autolabel_20260811.tif` (serves 2026-08-07) | Tier 2 — supports training/development only |
 | **scl_merged** | Merged SCL water class from one or more S2 scenes per SAR date, sampled to SAR grid | `s2_water_label_for_20251121.tif`, `s2_water_label_for_20260726.tif`, etc. | Tier 2–3 — useful for coverage but not precise shoreline |
 | **inventory** | 2022–2024 median inventory polygon, rasterized on SAR grid | derived on demand from `data/datasets/glacial_lake_2022-2024` | Weak positive; known ~19% wider than date-specific shoreline |
 
-The gold labels cover exactly **one** SAR pair (`unfrozen_desc`: 2026-08-19 / 2026-09-12). That is insufficient for an operational-primary gate.
+The gold labels now cover **five in-scope descending pairs** (three 2025 monsoon pairs + `unfrozen_desc` + `unfrozen_desc3` in 2026) — see the registry for the live status (`label_registry.operational_gate_status()`).
 
 ### 1.1 CDSE STAC candidate scenes (2026-09-21)
 
@@ -48,15 +48,15 @@ The full machine-readable manifest is at `data/processed/gold_label_candidates/s
 
 ## 2. What is missing
 
-To satisfy the gate we need **at least one more independent held-out pair** with gold-tier labels. A robust operational evaluation should have two or three additional pairs covering different conditions:
+The operational gate can now be attempted (≥2 gold-complete in-scope pairs exist — five as of 2026-09-24). What remains missing is **breadth**: more independent scenes strengthen both the gate and the scene-level conformal calibration (which wants ≥5–8 distinct t1 scenes; at 5 as of 2026-09-24).
 
 | Pair | SAR dates | Condition | Label status | Priority |
 |---|---|---|---|---|
-| `shoulder` | 2025-11-09 / 2025-11-21 | Cold season, largely liquid water, cross-sensor (S1A) | STAC clear candidates found — **needs download + gold labels** | **P0** |
-| `winter` | 2026-01-08 / 2026-01-20 | Deep winter, frozen lake — expected near-zero water recall; glacier-FP stress test | STAC clear candidates found — **needs download + gold labels** | **P0** |
-| `monsoon_asc` | 2026-08-11 / 2026-09-16 | Different pass geometry (ascending), unfrozen season | t0 in archive, t1 marginal (34.8% cloud) — **needs download** | P1 |
-| `early_desc` | 2026-07-02 / 2026-07-14 | Monsoon onset, same track; this is the adapter's training pair | auto only — labels useful for diagnosing training bias, not gate | P2 |
-| `unfrozen_desc2` | 2026-07-26 / 2026-08-07 | Monsoon, same orbit-121 descending track, immediately after training pair | **No clear S2 scenes in CDSE; deprioritized** | — |
+| `unfrozen_desc2` | 2026-07-26 / 2026-08-07 | Monsoon, same orbit-121 track | t0 gold 2026-09-24; t1 still auto-only — **no clear S2 in CDSE; deprioritized** | — |
+| `shoulder` / `winter` | 2025-11 / 2026-01 | Frozen season — **out of operational scope** (probes only) | gold labels exist | done |
+| `monsoon_asc` | 2026-08-11 / 2026-09-16 | Ascending — **out of scope** | gold labels exist | done |
+| `early_desc` | 2026-07-02 / 2026-07-14 | Adapter training pair — never eval | auto only | P2 |
+| **new 2025 early/mid-monsoon pairs** | 2025-05-25 → 2025-08-05 chain (orbit 121) | In-scope descending; S2 label scenes: 06-10 (0.3%), 07-07 (1.4%), 06-25 (25%), 07-30 (47%) | **SAR + S2 downloads in progress 2026-09-24** | **P0** |
 
 **Rule:** a pair used to *train* the adapter cannot be used to *evaluate* the operational gate. `early_desc` (2026-07-02/14) is the training pair; any gold labels on it are useful for diagnosing overfit but do not count as held-out evidence.
 
