@@ -111,6 +111,36 @@ PAIRS: dict[str, dict[str, Any]] = {
             "gold labels needed to detect overfit. Auto labels exist."
         ),
     },
+    "monsoon_2025_desc3": {
+        "t0": "20250817",
+        "t1": "20250829",
+        "season": "unfrozen",
+        "allowed_uses": ["eval", "qualitative"],
+        "priority": 1,
+        "notes": (
+            "Third 2025 monsoon descending pair, registered 2026-09-24 "
+            "to enlarge the conformal scene set (t1=08-29 gold via S2 "
+            "09-03, +5d). t0=08-17 has no label — scene-level conformal "
+            "only consumes the t1 label, so it is conformal-eligible but "
+            "remains gold-incomplete for the operational gate."
+        ),
+    },
+    "unfrozen_desc3": {
+        "t0": "20260726",
+        "t1": "20260819",
+        "season": "unfrozen",
+        "allowed_uses": ["eval", "qualitative"],
+        "priority": 1,
+        "notes": (
+            "2026 monsoon descending pair, registered 2026-09-24 to "
+            "enlarge the conformal scene set (t1=08-19 gold via S2 "
+            "08-24, +5d). t0=07-26 carries auto/SCL labels only — "
+            "gold-incomplete for the operational gate. Caveat: 07-26 was "
+            "a multidate-adapter training t1; it enters here only as the "
+            "pre-image channel while the eval target (08-19 state) was "
+            "held out."
+        ),
+    },
     "early_desc": {
         "t0": "20260702",
         "t1": "20260714",

@@ -50,6 +50,7 @@ import rasterio
 logger = logging.getLogger(__name__)
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
+PROCESSED_DIR = REPO_ROOT / "data" / "processed"
 REPORT_OUT = (
     REPO_ROOT / "models" / "checkpoints" / "imja_scene_conformal_eval.json"
 )
@@ -58,15 +59,35 @@ MIN_SCENES = 3
 
 
 def _in_scope_gold_pairs() -> list[dict]:
-    """Eval-eligible pairs that are gold-complete AND inside the
-    declared operational scope (monsoon + descending + unfrozen)."""
-    from siren.ml.label_registry import eval_eligible_pairs
+    """Eval pairs that are t1-gold AND inside the declared operational
+    scope (monsoon + descending + unfrozen).
+
+    Label requirement is intentionally weaker than the operational
+    gate's ``gold_complete``: this eval conformal-calibrates the
+    *post-image* state map — the conformal score is |p_t1 − gold_t1| on
+    labelled pixels, so only the t1 label ever enters the computation.
+    A pair whose t0 lacks any label is therefore eligible here while
+    remaining gold-incomplete for the operational gate (which evaluates
+    extents at both dates). Pairs are still required to be
+    ``eval``-allowed and in scope; SAR caches must exist for both dates.
+    """
+    from siren.ml.label_registry import PAIRS, list_labels
     from siren.ml.operational_gate_eval import _pair_in_scope
 
+    labels = list_labels()
     out = []
-    for entry in eval_eligible_pairs("eval"):
-        if not entry["gold_complete"]:
+    for name, meta in sorted(PAIRS.items(), key=lambda kv: kv[1]["priority"]):
+        if "eval" not in meta.get("allowed_uses", []):
             continue
+        t1 = labels.get(meta["t1"])
+        t1_gold = t1 is not None and t1["exists"] and t1["tier"] == "gold"
+        if not t1_gold:
+            continue
+        tag = "asc" if name.endswith("_asc") else "desc"
+        if not (PROCESSED_DIR / f"imja_{tag}_{meta['t0']}_sar_vv_vh_db.tif").exists():
+            logger.info("pair %s: no calibrated t0 cache — skipped", name)
+            continue
+        entry = {"pair": name, **meta}
         in_scope, note = _pair_in_scope(entry)
         if in_scope:
             out.append(entry)
@@ -229,8 +250,9 @@ def run_scene_conformal(
             "Labelled pixels within a scene are spatially correlated — "
             "effective sample size ≪ pixel count; per-scene coverage is "
             "the honest unit.",
-            "3 scenes is the minimum the roadmap accepts — coverage "
-            "dispersion across a larger scene set is unmeasured.",
+            f"{len(scenes)} scenes is still a small calibration set — "
+            "coverage dispersion across a larger scene set is "
+            "unmeasured.",
         ],
         "seed": seed,
         "elapsed_seconds": round(time.time() - t_start, 1),

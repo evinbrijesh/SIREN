@@ -118,7 +118,9 @@ def _missing_gold_dates(pair_names: list[str] | None = None) -> dict[str, str]:
             date = meta[date_key]
             rec = labels.get(date)
             if rec is None or rec["tier"] != "gold" or not rec["exists"]:
-                missing[date] = name
+                # A date shared by several pairs is claimed by the first
+                # — one gold label completes it for all of them.
+                missing.setdefault(date, name)
     return missing
 
 

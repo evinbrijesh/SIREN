@@ -58,6 +58,30 @@ def test_operational_gate_status_reports_sufficient_gold() -> None:
     assert "winter" in status["gold_complete_pairs"]
 
 
+def test_scene_conformal_pairs_require_only_t1_gold() -> None:
+    """The scene-conformal eval calibrates the post-image state map —
+    only the t1 label enters the conformal score, so a pair with a gold
+    t1 and an unlabelled/lower-tier t0 is eligible here while staying
+    gold-incomplete for the operational gate."""
+    from siren.ml.calibrate_uncertainty_scenes import _in_scope_gold_pairs
+    from siren.ml.label_registry import eval_eligible_pairs
+
+    pairs = _in_scope_gold_pairs()
+    names = {p["pair"] for p in pairs}
+    # Registered 2026-09-24 to enlarge the scene set — both have gold t1.
+    assert "monsoon_2025_desc3" in names   # t0=20250817: no label at all
+    assert "unfrozen_desc3" in names       # t0=20260726: auto/scl only
+    # ...but both stay gold-incomplete for the operational gate.
+    gold_complete = {
+        p["pair"] for p in eval_eligible_pairs("eval") if p["gold_complete"]
+    }
+    assert "monsoon_2025_desc3" not in gold_complete
+    assert "unfrozen_desc3" not in gold_complete
+    # Distinct t1 scenes — no pseudo-replication of the same post-image.
+    t1s = [p["t1"] for p in pairs]
+    assert len(t1s) == len(set(t1s))
+
+
 def test_operational_gate_status_reports_insufficient_gold_when_empty() -> None:
     """If gold labels are empty, the gate cannot be attempted."""
     from unittest.mock import patch
