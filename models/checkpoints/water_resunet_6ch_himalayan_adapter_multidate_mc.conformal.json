@@ -1,6 +1,6 @@
 {
   "method": "split_conformal_mc_dropout_whole_scene_loso",
-  "conformal_quantile": 0.733881,
+  "conformal_quantile": 0.755807,
   "confidence_level": 0.9,
   "gate_passed": false,
   "calibration_domain": "imja_whole_scenes_gold_labels",

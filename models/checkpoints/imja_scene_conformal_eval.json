@@ -5,54 +5,54 @@
   "dropout_rate": 0.1,
   "n_samples": 20,
   "confidence_level": 0.9,
-  "conformal_quantile_pooled": 0.733881,
-  "pooled_coverage_on_calibration": 0.9004,
+  "conformal_quantile_pooled": 0.755807,
+  "pooled_coverage_on_calibration": 0.9006,
   "per_scene": [
     {
       "pair": "monsoon_2025_desc",
       "t1": "20250910",
       "n_labelled_px": 243,
-      "q_star_from_other_scenes": 0.735658,
-      "empirical_coverage": 0.9012,
-      "coverage_error": 0.0012
+      "q_star_from_other_scenes": 0.756755,
+      "empirical_coverage": 0.9053,
+      "coverage_error": 0.0053
     },
     {
       "pair": "monsoon_2025_desc2",
       "t1": "20250922",
       "n_labelled_px": 223,
-      "q_star_from_other_scenes": 0.73022,
-      "empirical_coverage": 0.8834,
-      "coverage_error": 0.0166
+      "q_star_from_other_scenes": 0.762738,
+      "empirical_coverage": 0.9148,
+      "coverage_error": 0.0148
     },
     {
       "pair": "unfrozen_desc",
       "t1": "20260912",
-      "n_labelled_px": 684,
-      "q_star_from_other_scenes": 0.766273,
-      "empirical_coverage": 0.9313,
-      "coverage_error": 0.0313
+      "n_labelled_px": 221,
+      "q_star_from_other_scenes": 0.778854,
+      "empirical_coverage": 0.9548,
+      "coverage_error": 0.0548
     },
     {
       "pair": "monsoon_2025_desc3",
       "t1": "20250829",
       "n_labelled_px": 239,
-      "q_star_from_other_scenes": 0.693519,
-      "empirical_coverage": 0.8075,
-      "coverage_error": 0.0925
+      "q_star_from_other_scenes": 0.720536,
+      "empirical_coverage": 0.8159,
+      "coverage_error": 0.0841
     },
     {
       "pair": "unfrozen_desc3",
       "t1": "20260819",
-      "n_labelled_px": 631,
-      "q_star_from_other_scenes": 0.754134,
-      "empirical_coverage": 0.9176,
-      "coverage_error": 0.0176
+      "n_labelled_px": 165,
+      "q_star_from_other_scenes": 0.766273,
+      "empirical_coverage": 0.9455,
+      "coverage_error": 0.0455
     },
     {
       "pair": "monsoon_2025_desc4",
       "t1": "20250606",
       "n_labelled_px": 210,
-      "q_star_from_other_scenes": 0.726442,
+      "q_star_from_other_scenes": 0.751229,
       "empirical_coverage": 0.8714,
       "coverage_error": 0.0286
     },
@@ -60,7 +60,7 @@
       "pair": "monsoon_2025_desc5",
       "t1": "20250618",
       "n_labelled_px": 194,
-      "q_star_from_other_scenes": 0.715612,
+      "q_star_from_other_scenes": 0.731199,
       "empirical_coverage": 0.8299,
       "coverage_error": 0.0701
     },
@@ -68,30 +68,30 @@
       "pair": "monsoon_2025_desc6",
       "t1": "20250630",
       "n_labelled_px": 215,
-      "q_star_from_other_scenes": 0.751229,
-      "empirical_coverage": 0.9302,
-      "coverage_error": 0.0302
+      "q_star_from_other_scenes": 0.766273,
+      "empirical_coverage": 0.9349,
+      "coverage_error": 0.0349
     },
     {
       "pair": "monsoon_2025_desc7",
       "t1": "20250712",
       "n_labelled_px": 212,
-      "q_star_from_other_scenes": 0.743535,
-      "empirical_coverage": 0.9198,
-      "coverage_error": 0.0198
+      "q_star_from_other_scenes": 0.765297,
+      "empirical_coverage": 0.9245,
+      "coverage_error": 0.0245
     },
     {
       "pair": "monsoon_2025_desc10",
       "t1": "20250817",
       "n_labelled_px": 90,
-      "q_star_from_other_scenes": 0.731021,
+      "q_star_from_other_scenes": 0.754365,
       "empirical_coverage": 0.8889,
       "coverage_error": 0.0111
     }
   ],
   "n_scenes": 10,
-  "min_scene_coverage": 0.8075,
-  "max_scene_coverage": 0.9313,
+  "min_scene_coverage": 0.8159,
+  "max_scene_coverage": 0.9548,
   "gate_passed": false,
   "gate_criterion": "per-scene LOSO coverage within \u00b10.05 of nominal 0.9 on \u22653 held-out Imja-area scenes (DL_PRIMARY_ROADMAP Level 2.2)",
   "split": "leave-one-scene-out \u2014 no scene contributes pixels to its own conformal quantile",
@@ -101,5 +101,5 @@
     "10 scenes is still a small calibration set \u2014 coverage dispersion across a larger scene set is unmeasured."
   ],
   "seed": 42,
-  "elapsed_seconds": 2904.9
+  "elapsed_seconds": 3840.8
 }
