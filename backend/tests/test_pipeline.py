@@ -185,8 +185,10 @@ def test_neural_expansion_carries_conformal_interval() -> None:
     cs = run["change_stats_json"]
     if cs.get("expansion_pct_source") != "neural_primary":
         pytest.skip("neural expansion not primary (no checkpoint/SAR data)")
-    if cs.get("uncertainty_conformal_quantile") is None:
-        pytest.skip("no conformal sidecar for the promoted checkpoint")
+    if not cs.get("uncertainty_conformal_gate_passed_one_sided"):
+        pytest.skip(
+            "deployment floor unverified — interval correctly suppressed"
+        )
     lo, hi = cs["expansion_pct_ci90"]
     assert lo <= cs["expansion_pct_neural"] <= hi
     assert cs["expansion_trend_uncertain"] is (lo <= 0.0)

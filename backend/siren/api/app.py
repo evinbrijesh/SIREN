@@ -288,6 +288,9 @@ def create_app(db_path: str | Path | None = None) -> FastAPI:
             "uncertainty_conformal_gate_passed": stats.get(
                 "uncertainty_conformal_gate_passed", False
             ),
+            "uncertainty_conformal_gate_passed_one_sided": stats.get(
+                "uncertainty_conformal_gate_passed_one_sided", False
+            ),
             "uncertainty_conformal_score_normalization": stats.get(
                 "uncertainty_conformal_score_normalization"
             ),

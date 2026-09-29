@@ -184,12 +184,14 @@ def run_sigma_conformal(
     norm_in = sum(m["sigma_normalized_in_band"] for m in scene_meta)
     gate_norm = norm_in == len(scene_meta)
 
-    # One-sided verdict: for an uncertainty product, under-coverage
-    # (interval too narrow) is the dangerous direction; over-coverage is
-    # conservative. Passes iff no scene under-covers beyond the tolerance
-    # and pooled coverage reaches the nominal floor.
+    # One-sided deployment floor (PRD §9.7.4, ratified 2026-09-29): for an
+    # uncertainty product, under-coverage (interval too narrow) is the
+    # dangerous direction; over-coverage is conservative. Passes iff no
+    # scene under-covers beyond the tolerance, pooled coverage reaches the
+    # nominal floor, and the scene set meets the minimum-size requirement.
     one_sided = (
-        all(
+        len(scene_meta) >= MIN_SCENES
+        and all(
             m["sigma_normalized"]["empirical_coverage"]
             >= confidence_level - GATE_COVERAGE_TOL
             for m in scene_meta
@@ -236,8 +238,10 @@ def run_sigma_conformal(
         ),
         "gate_criterion_one_sided": (
             f"per-scene LOSO coverage ≥ {confidence_level - GATE_COVERAGE_TOL} "
-            f"on all scenes AND pooled ≥ {confidence_level - GATE_COVERAGE_TOL} "
-            "— over-coverage reported but not gated (benign direction)"
+            f"on all scenes (n≥{MIN_SCENES}) AND pooled ≥ "
+            f"{confidence_level - GATE_COVERAGE_TOL} — over-coverage "
+            "reported but not gated (benign direction); PRD §9.7.4 "
+            "deployment floor"
         ),
         "note": (
             "σ-normalized scores are dimensionless (error / MC σ); the "

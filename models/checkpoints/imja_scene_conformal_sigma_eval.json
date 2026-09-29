@@ -331,9 +331,9 @@
   "gate_passed_sigma_normalized": false,
   "gate_passed_one_sided": true,
   "gate_criterion": "per-scene LOSO coverage within \u00b10.05 of nominal 0.9 on all 17 scenes",
-  "gate_criterion_one_sided": "per-scene LOSO coverage \u2265 0.85 on all scenes AND pooled \u2265 0.85 \u2014 over-coverage reported but not gated (benign direction)",
+  "gate_criterion_one_sided": "per-scene LOSO coverage \u2265 0.85 on all scenes (n\u22653) AND pooled \u2265 0.85 \u2014 over-coverage reported but not gated (benign direction); PRD \u00a79.7.4 deployment floor",
   "note": "\u03c3-normalized scores are dimensionless (error / MC \u03c3); the deployable interval is q*_norm \u00d7 \u03c3(x,y) per pixel. MC-dropout \u03c3 is weaker than deep-ensemble \u03c3 as a difficulty signal \u2014 compare mean_sigma_labelled against coverage outliers before drawing conclusions.",
   "seed": 42,
   "device": "cuda",
-  "elapsed_seconds": 448.1
+  "elapsed_seconds": 289.9
 }

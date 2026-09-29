@@ -121,8 +121,13 @@ def _conformal_half_widths(
     passes disagree, tighter where the model is confident (fixed the
     under-coverage direction in the n=17 LOSO eval, 2026-09-29). A
     fixed-width sidecar returns the scalar pooled quantile for both dates.
-    Returns None when the checkpoint ships no calibration.
+    Returns None when the checkpoint ships no calibration — or when the
+    ratified one-sided deployment floor (PRD §9.7.4: every scene and the
+    pooled coverage ≥ nominal−tol) is unverified. An interval whose
+    under-coverage has not been ruled out is misleading, not advisory.
     """
+    if not unc.get("conformal_gate_passed_one_sided"):
+        return None
     q_sig = unc.get("conformal_quantile_sigma")
     if unc.get("conformal_score_normalization") == "sigma" and q_sig is not None:
         eps = float(unc.get("sigma_eps", 1e-3))
@@ -645,6 +650,18 @@ def _try_ml_evidence_layer(
                     "uncertainty_conformal_gate_passed": unc.get(
                         "conformal_gate_passed", False
                     ),
+                    # Ratified one-sided deployment floor (PRD §9.7.4):
+                    # recorded unconditionally so a suppressed interval is
+                    # explainable — False here means no ci90 was emitted.
+                    "uncertainty_conformal_gate_passed_one_sided": unc.get(
+                        "conformal_gate_passed_one_sided", False
+                    ),
+                    "uncertainty_conformal_score_normalization": unc.get(
+                        "conformal_score_normalization", "fixed_width"
+                    ),
+                    "uncertainty_conformal_quantile_sigma": unc.get(
+                        "conformal_quantile_sigma"
+                    ),
                 }
                 # Level 2.4 — conformal interval on the neural expansion
                 # measurement. With a calibrated q* the per-pixel water
@@ -677,13 +694,6 @@ def _try_ml_evidence_layer(
                             & lake_vic
                         ).sum()
                     )
-                    uncertainty_stats["uncertainty_conformal_score_normalization"] = (
-                        unc.get("conformal_score_normalization", "fixed_width")
-                    )
-                    if unc.get("conformal_quantile_sigma") is not None:
-                        uncertainty_stats["uncertainty_conformal_quantile_sigma"] = (
-                            unc["conformal_quantile_sigma"]
-                        )
                     uncertainty_stats["ml_expansion_vicinity_ci90_px"] = [
                         lo_px, hi_px,
                     ]
@@ -987,6 +997,7 @@ def run_pipeline(
             "uncertainty_max_std", "uncertainty_map_uri",
             "uncertainty_conformal_quantile",
             "uncertainty_conformal_gate_passed",
+            "uncertainty_conformal_gate_passed_one_sided",
             "uncertainty_conformal_score_normalization",
             "uncertainty_conformal_quantile_sigma",
             "ml_shadow_px_raw", "ml_shadow_px_gated",

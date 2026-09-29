@@ -219,6 +219,16 @@ def run_scene_conformal(
     gate_passed = all(
         abs(c - confidence_level) <= GATE_COVERAGE_TOL for c in coverages
     )
+    # One-sided deployment floor for the fixed-width interval (PRD
+    # §9.7.4, ratified 2026-09-29): no scene under-covers beyond the
+    # tolerance and pooled coverage reaches the nominal floor. When the
+    # deployed method is σ-normalized the sidecar carries the sigma
+    # eval's verdict instead — the floor describes the deployed interval.
+    one_sided = (
+        len(scenes) >= MIN_SCENES
+        and all(c >= confidence_level - GATE_COVERAGE_TOL for c in coverages)
+        and pooled_cov >= confidence_level - GATE_COVERAGE_TOL
+    )
 
     report = {
         "method": "split_conformal_mc_dropout_whole_scene_loso",
@@ -234,6 +244,14 @@ def run_scene_conformal(
         "min_scene_coverage": round(min(coverages), 4),
         "max_scene_coverage": round(max(coverages), 4),
         "gate_passed": gate_passed,
+        "gate_passed_one_sided": one_sided,
+        "gate_criterion_one_sided": (
+            f"per-scene LOSO coverage ≥ {confidence_level - GATE_COVERAGE_TOL} "
+            f"on all scenes (n≥{MIN_SCENES}) AND pooled ≥ "
+            f"{confidence_level - GATE_COVERAGE_TOL} — over-coverage "
+            "reported but not gated (benign direction); PRD §9.7.4 "
+            "deployment floor"
+        ),
         "gate_criterion": (
             f"per-scene LOSO coverage within ±{GATE_COVERAGE_TOL} of "
             f"nominal {confidence_level} on ≥{MIN_SCENES} held-out "
@@ -281,6 +299,7 @@ def run_scene_conformal(
         "conformal_quantile": round(q_star_pooled, 6),
         "confidence_level": confidence_level,
         "gate_passed": gate_passed,
+        "gate_passed_one_sided": one_sided,
         "calibration_domain": "imja_whole_scenes_gold_labels",
         "n_cal_scenes": len(scenes),
         "n_samples": n_samples,

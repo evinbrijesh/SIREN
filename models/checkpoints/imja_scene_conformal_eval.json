@@ -149,6 +149,8 @@
   "min_scene_coverage": 0.7869,
   "max_scene_coverage": 0.9541,
   "gate_passed": false,
+  "gate_passed_one_sided": false,
+  "gate_criterion_one_sided": "per-scene LOSO coverage \u2265 0.85 on all scenes (n\u22653) AND pooled \u2265 0.85 \u2014 over-coverage reported but not gated (benign direction); PRD \u00a79.7.4 deployment floor",
   "gate_criterion": "per-scene LOSO coverage within \u00b10.05 of nominal 0.9 on \u22653 held-out Imja-area scenes (DL_PRIMARY_ROADMAP Level 2.2)",
   "split": "leave-one-scene-out \u2014 no scene contributes pixels to its own conformal quantile",
   "label_semantics": "gold S2-SCL/analyst water masks sampled to the SAR grid; coverage is vs those labels on labelled pixels only",
@@ -158,5 +160,5 @@
   ],
   "seed": 42,
   "device": "cuda",
-  "elapsed_seconds": 451.1
+  "elapsed_seconds": 293.8
 }

@@ -341,6 +341,7 @@ def test_engine_loads_per_checkpoint_conformal_sidecar(tmp_path) -> None:
     torch.save(model.state_dict(), str(wpath))
     (tmp_path / "mc_model.conformal.json").write_text(json.dumps({
         "conformal_quantile": 0.42, "gate_passed": True,
+        "gate_passed_one_sided": True,
     }))
     (tmp_path / "conformal_calibration.json").write_text(json.dumps({
         "conformal_quantile": 0.99, "gate_passed": False,
@@ -350,6 +351,7 @@ def test_engine_loads_per_checkpoint_conformal_sidecar(tmp_path) -> None:
     assert engine.is_ready is True
     assert engine.conformal_quantile == 0.42
     assert engine.conformal_gate_passed is True
+    assert engine.conformal_gate_passed_one_sided is True
     assert engine.has_dropout_layers() is True
 
 
@@ -371,6 +373,8 @@ def test_engine_dir_level_conformal_fallback(tmp_path) -> None:
     engine = ChangeDetectionEngine(weights_path=wpath)
     assert engine.conformal_quantile == 0.31
     assert engine.conformal_gate_passed is False
+    # No floor verdict on a legacy sidecar -> floor unverified.
+    assert engine.conformal_gate_passed_one_sided is False
 
 
 def test_engine_dropout_native_mc_produces_real_variance(tmp_path) -> None:

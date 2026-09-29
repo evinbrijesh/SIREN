@@ -286,6 +286,7 @@ def test_conformal_half_widths_fixed_width() -> None:
     unc = {
         "conformal_quantile": 0.7,
         "conformal_score_normalization": "fixed_width",
+        "conformal_gate_passed_one_sided": True,
         "variance_t1": np.ones((4, 4), dtype=np.float32),
         "variance_t0": np.ones((4, 4), dtype=np.float32),
     }
@@ -304,6 +305,7 @@ def test_conformal_half_widths_sigma_normalized() -> None:
         "conformal_quantile_sigma": 2.0,
         "sigma_eps": 0.01,
         "conformal_score_normalization": "sigma",
+        "conformal_gate_passed_one_sided": True,
         "variance_t1": var1,
         "variance_t0": np.zeros((2, 2), dtype=np.float32),
     }
@@ -323,6 +325,7 @@ def test_conformal_half_widths_sigma_missing_quantile_falls_back() -> None:
     unc = {
         "conformal_quantile": 0.5,
         "conformal_score_normalization": "sigma",
+        "conformal_gate_passed_one_sided": True,
         "variance_t1": np.ones((2, 2), dtype=np.float32),
         "variance_t0": np.ones((2, 2), dtype=np.float32),
     }
@@ -334,3 +337,32 @@ def test_conformal_half_widths_none_when_uncalibrated() -> None:
     from siren.pipeline import _conformal_half_widths
 
     assert _conformal_half_widths({}) is None
+
+
+def test_conformal_half_widths_floor_failed_suppresses_interval() -> None:
+    """Deployment floor unverified (one-sided verdict absent/false) -> no
+    interval, even with a quantile present. An interval whose dangerous
+    direction was never ruled out is misleading, not advisory."""
+    from siren.pipeline import _conformal_half_widths
+
+    var = np.ones((2, 2), dtype=np.float32)
+    for floor in (False, None):
+        unc = {
+            "conformal_quantile": 0.7,
+            "conformal_quantile_sigma": 2.0,
+            "conformal_score_normalization": "sigma",
+            "conformal_gate_passed_one_sided": floor,
+            "variance_t1": var,
+            "variance_t0": var,
+        }
+        assert _conformal_half_widths(unc) is None
+    # Symmetric-gate failure alone does NOT suppress — the floor is the
+    # deployment criterion, the symmetric gate is the promotion bar.
+    unc = {
+        "conformal_quantile": 0.7,
+        "conformal_gate_passed": False,
+        "conformal_gate_passed_one_sided": True,
+        "variance_t1": var,
+        "variance_t0": var,
+    }
+    assert _conformal_half_widths(unc) == (0.7, 0.7)

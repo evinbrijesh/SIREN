@@ -177,6 +177,13 @@ class ChangeDetectionEngine:
         self.conformal_score_normalization: str = "fixed_width"
         self.conformal_quantile_sigma: float | None = None
         self.sigma_eps: float = 1e-3
+        # One-sided deployment floor (PRD §9.7.4, ratified 2026-09-29):
+        # every evaluated scene ≥ nominal−tol AND pooled ≥ nominal−tol.
+        # Under-coverage is the dangerous direction for an uncertainty
+        # bound, so the runtime only emits the conformal interval when
+        # this floor is verified on held-out scenes — absent sidecar
+        # field defaults to False (floor unverified → no interval).
+        self.conformal_gate_passed_one_sided: bool = False
 
         try:
             import torch  # noqa: F401
@@ -319,11 +326,15 @@ class ChangeDetectionEngine:
                         "conformal_quantile_sigma"
                     )
                     self.sigma_eps = float(cal.get("sigma_eps", 1e-3))
+                    self.conformal_gate_passed_one_sided = bool(
+                        cal.get("gate_passed_one_sided", False)
+                    )
                     logger.info(
                         f"Conformal calibration loaded: q*={self.conformal_quantile} "
                         f"(gate_passed={self.conformal_gate_passed}, "
                         f"normalization={self.conformal_score_normalization}, "
-                        f"q*_sigma={self.conformal_quantile_sigma})"
+                        f"q*_sigma={self.conformal_quantile_sigma}, "
+                        f"one_sided_floor={self.conformal_gate_passed_one_sided})"
                     )
                 except Exception as exc:  # noqa: BLE001 — advisory
                     logger.warning(f"Could not read conformal sidecar: {exc}")
@@ -731,6 +742,9 @@ class ChangeDetectionEngine:
             "confidence_level": confidence_level,
             "conformal_quantile": conformal_quantile,
             "conformal_gate_passed": self.conformal_gate_passed,
+            "conformal_gate_passed_one_sided": (
+                self.conformal_gate_passed_one_sided
+            ),
             "conformal_score_normalization": self.conformal_score_normalization,
             "conformal_quantile_sigma": self.conformal_quantile_sigma,
             "sigma_eps": self.sigma_eps,
