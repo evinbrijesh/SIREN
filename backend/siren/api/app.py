@@ -288,6 +288,12 @@ def create_app(db_path: str | Path | None = None) -> FastAPI:
             "uncertainty_conformal_gate_passed": stats.get(
                 "uncertainty_conformal_gate_passed", False
             ),
+            "uncertainty_conformal_score_normalization": stats.get(
+                "uncertainty_conformal_score_normalization"
+            ),
+            "uncertainty_conformal_quantile_sigma": stats.get(
+                "uncertainty_conformal_quantile_sigma"
+            ),
             # Level 2.4 — conformal interval on the neural expansion
             # measurement + the scene-level "uncertain expansion" flag.
             "expansion_pct_ci90": stats.get("expansion_pct_ci90"),

@@ -184,6 +184,19 @@ def run_sigma_conformal(
     norm_in = sum(m["sigma_normalized_in_band"] for m in scene_meta)
     gate_norm = norm_in == len(scene_meta)
 
+    # One-sided verdict: for an uncertainty product, under-coverage
+    # (interval too narrow) is the dangerous direction; over-coverage is
+    # conservative. Passes iff no scene under-covers beyond the tolerance
+    # and pooled coverage reaches the nominal floor.
+    one_sided = (
+        all(
+            m["sigma_normalized"]["empirical_coverage"]
+            >= confidence_level - GATE_COVERAGE_TOL
+            for m in scene_meta
+        )
+        and cov_norm >= confidence_level - GATE_COVERAGE_TOL
+    )
+
     report = {
         "method": "split_conformal_mc_dropout_sigma_normalized_loso",
         "checkpoint": checkpoint.name,
@@ -216,9 +229,15 @@ def run_sigma_conformal(
             ),
         },
         "gate_passed_sigma_normalized": gate_norm,
+        "gate_passed_one_sided": one_sided,
         "gate_criterion": (
             f"per-scene LOSO coverage within ±{GATE_COVERAGE_TOL} of "
             f"nominal {confidence_level} on all {len(scene_meta)} scenes"
+        ),
+        "gate_criterion_one_sided": (
+            f"per-scene LOSO coverage ≥ {confidence_level - GATE_COVERAGE_TOL} "
+            f"on all scenes AND pooled ≥ {confidence_level - GATE_COVERAGE_TOL} "
+            "— over-coverage reported but not gated (benign direction)"
         ),
         "note": (
             "σ-normalized scores are dimensionless (error / MC σ); the "
@@ -235,6 +254,30 @@ def run_sigma_conformal(
     out = out_path or REPORT_OUT
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2) + "\n")
+
+    # Per-checkpoint conformal sidecar — <stem>.conformal.json, the file
+    # ChangeDetectionEngine prefers. This script owns it: the deployed
+    # interval is σ-normalized (score_normalization="sigma"); the
+    # fixed-width pooled q* is kept as the fallback quantile.
+    sidecar = checkpoint.with_suffix(".conformal.json")
+    sidecar.write_text(json.dumps({
+        "method": (
+            "split_conformal_mc_dropout_whole_scene_loso_sigma_normalized"
+        ),
+        "score_normalization": "sigma",
+        "conformal_quantile_sigma": round(q_norm, 6),
+        "sigma_eps": SIGMA_EPS,
+        "conformal_quantile": round(q_raw, 6),
+        "confidence_level": confidence_level,
+        "gate_passed": gate_norm,
+        "gate_passed_fixed_width": raw_in == len(scene_meta),
+        "gate_passed_one_sided": one_sided,
+        "calibration_domain": "imja_whole_scenes_gold_labels",
+        "n_cal_scenes": len(scene_meta),
+        "n_samples": n_samples,
+        "dropout_rate": dropout,
+        "report": out.name,
+    }, indent=2) + "\n")
     logger.info(
         "σ-normalized conformal: %d/%d in band (fixed-width %d/%d) — %s",
         norm_in, len(scene_meta), raw_in, len(scene_meta), out,

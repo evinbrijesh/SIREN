@@ -273,3 +273,64 @@ def test_mc_dropout_with_kuro_siwo_checkpoint():
     assert result.mean.max() <= 1.0
     # With real weights + dropout, there should be some uncertainty
     assert result.variance.max() >= 0.0
+
+
+# --------------------------------------------------------------------------- #
+# σ-normalized conformal half-widths (Level 2.2 — deployed 2026-09-29)
+# --------------------------------------------------------------------------- #
+
+def test_conformal_half_widths_fixed_width() -> None:
+    """A fixed-width sidecar returns the scalar pooled quantile for both dates."""
+    from siren.pipeline import _conformal_half_widths
+
+    unc = {
+        "conformal_quantile": 0.7,
+        "conformal_score_normalization": "fixed_width",
+        "variance_t1": np.ones((4, 4), dtype=np.float32),
+        "variance_t0": np.ones((4, 4), dtype=np.float32),
+    }
+    hw1, hw0 = _conformal_half_widths(unc)
+    assert hw1 == 0.7 and hw0 == 0.7
+
+
+def test_conformal_half_widths_sigma_normalized() -> None:
+    """A σ-normalized sidecar scales q* per pixel by sqrt(var)+eps —
+    uncertain pixels get wider intervals, confident ones tighter."""
+    from siren.pipeline import _conformal_half_widths
+
+    var1 = np.array([[0.0, 0.09], [0.16, 0.25]], dtype=np.float32)
+    unc = {
+        "conformal_quantile": 0.7,  # fallback — must NOT be used
+        "conformal_quantile_sigma": 2.0,
+        "sigma_eps": 0.01,
+        "conformal_score_normalization": "sigma",
+        "variance_t1": var1,
+        "variance_t0": np.zeros((2, 2), dtype=np.float32),
+    }
+    hw1, hw0 = _conformal_half_widths(unc)
+    # hw = q* * (sqrt(var) + eps): 2.0*(0.00+0.01)=0.02, 2.0*(0.30+0.01)=0.62, ...
+    assert np.allclose(hw1, [[0.02, 0.62], [0.82, 1.02]])
+    assert np.allclose(hw0, 0.02)
+    # Monotone in σ — the adaptive-interval contract.
+    assert np.all(np.diff(hw1.ravel()) >= 0)
+
+
+def test_conformal_half_widths_sigma_missing_quantile_falls_back() -> None:
+    """score_normalization=sigma without a σ quantile falls back to
+    fixed-width rather than crashing (forward-compat)."""
+    from siren.pipeline import _conformal_half_widths
+
+    unc = {
+        "conformal_quantile": 0.5,
+        "conformal_score_normalization": "sigma",
+        "variance_t1": np.ones((2, 2), dtype=np.float32),
+        "variance_t0": np.ones((2, 2), dtype=np.float32),
+    }
+    assert _conformal_half_widths(unc) == (0.5, 0.5)
+
+
+def test_conformal_half_widths_none_when_uncalibrated() -> None:
+    """No sidecar fields at all -> no interval (uncalibrated)."""
+    from siren.pipeline import _conformal_half_widths
+
+    assert _conformal_half_widths({}) is None

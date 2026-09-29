@@ -170,6 +170,13 @@ class ChangeDetectionEngine:
         # conformal_calibration.json next to the checkpoint when present.
         self.conformal_quantile: float | None = None
         self.conformal_gate_passed = False
+        # σ-normalized conformal (Level 2.2 mechanistic fix, 2026-09-29):
+        # when the sidecar declares score_normalization="sigma", the
+        # deployed per-pixel interval is p̂ ± q*_sigma·(σ+eps) instead of
+        # the fixed-width p̂ ± q*. See ml/calibrate_uncertainty_scenes_sigma.
+        self.conformal_score_normalization: str = "fixed_width"
+        self.conformal_quantile_sigma: float | None = None
+        self.sigma_eps: float = 1e-3
 
         try:
             import torch  # noqa: F401
@@ -305,9 +312,18 @@ class ChangeDetectionEngine:
                     cal = json.loads(cal_path.read_text())
                     self.conformal_quantile = cal.get("conformal_quantile")
                     self.conformal_gate_passed = bool(cal.get("gate_passed", False))
+                    self.conformal_score_normalization = cal.get(
+                        "score_normalization", "fixed_width"
+                    )
+                    self.conformal_quantile_sigma = cal.get(
+                        "conformal_quantile_sigma"
+                    )
+                    self.sigma_eps = float(cal.get("sigma_eps", 1e-3))
                     logger.info(
                         f"Conformal calibration loaded: q*={self.conformal_quantile} "
-                        f"(gate_passed={self.conformal_gate_passed})"
+                        f"(gate_passed={self.conformal_gate_passed}, "
+                        f"normalization={self.conformal_score_normalization}, "
+                        f"q*_sigma={self.conformal_quantile_sigma})"
                     )
                 except Exception as exc:  # noqa: BLE001 — advisory
                     logger.warning(f"Could not read conformal sidecar: {exc}")
@@ -715,6 +731,9 @@ class ChangeDetectionEngine:
             "confidence_level": confidence_level,
             "conformal_quantile": conformal_quantile,
             "conformal_gate_passed": self.conformal_gate_passed,
+            "conformal_score_normalization": self.conformal_score_normalization,
+            "conformal_quantile_sigma": self.conformal_quantile_sigma,
+            "sigma_eps": self.sigma_eps,
             "method": f"mc_dropout_t{n_samples}",
             "has_dropout": has_dropout,
         }

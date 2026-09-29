@@ -111,6 +111,30 @@ DEMO_SCENARIO_OVERRIDES: dict[str, dict[str, Any]] = {
 MEAN_SLOPE_DEG = 31.0
 
 
+def _conformal_half_widths(
+    unc: dict[str, Any],
+) -> tuple[np.ndarray | float, np.ndarray | float] | None:
+    """Per-pixel conformal half-widths for the (t1, t0) water-prob maps.
+
+    A sidecar declaring ``score_normalization="sigma"`` deploys the
+    σ-normalized interval p̂ ± q*_sigma·(σ(x,y)+eps) — wider where the MC
+    passes disagree, tighter where the model is confident (fixed the
+    under-coverage direction in the n=17 LOSO eval, 2026-09-29). A
+    fixed-width sidecar returns the scalar pooled quantile for both dates.
+    Returns None when the checkpoint ships no calibration.
+    """
+    q_sig = unc.get("conformal_quantile_sigma")
+    if unc.get("conformal_score_normalization") == "sigma" and q_sig is not None:
+        eps = float(unc.get("sigma_eps", 1e-3))
+        s1 = np.sqrt(np.maximum(unc["variance_t1"], 0.0))
+        s0 = np.sqrt(np.maximum(unc["variance_t0"], 0.0))
+        return float(q_sig) * (s1 + eps), float(q_sig) * (s0 + eps)
+    q = unc.get("conformal_quantile")
+    if q is None:
+        return None
+    return float(q), float(q)
+
+
 def _change_polygon_from_mask(mask_path: str) -> dict:
     """Extract the largest polygon from a binary mask GeoTIFF as GeoJSON.
 
@@ -630,28 +654,36 @@ def _try_ml_evidence_layer(
                 # the upper bound counts pixels that could be expansion.
                 # Restricted to the monitorable-lake vicinity like the
                 # load-bearing measurement it bounds.
-                q_star = unc.get("conformal_quantile")
+                hw = _conformal_half_widths(unc)
                 if (
-                    q_star is not None
+                    hw is not None
                     and lake_vic is not None and lake_vic.any()
                     and px_area_m2 is not None
                 ):
+                    hw1, hw0 = hw
                     tau_u = engine.default_threshold
                     p1, p0 = unc["water_prob_t1"], unc["water_prob_t0"]
                     lo_px = int(
                         (
-                            ((p1 - q_star) >= tau_u)
-                            & ((p0 + q_star) < tau_u)
+                            ((p1 - hw1) >= tau_u)
+                            & ((p0 + hw0) < tau_u)
                             & lake_vic
                         ).sum()
                     )
                     hi_px = int(
                         (
-                            ((p1 + q_star) >= tau_u)
-                            & ((p0 - q_star) < tau_u)
+                            ((p1 + hw1) >= tau_u)
+                            & ((p0 - hw0) < tau_u)
                             & lake_vic
                         ).sum()
                     )
+                    uncertainty_stats["uncertainty_conformal_score_normalization"] = (
+                        unc.get("conformal_score_normalization", "fixed_width")
+                    )
+                    if unc.get("conformal_quantile_sigma") is not None:
+                        uncertainty_stats["uncertainty_conformal_quantile_sigma"] = (
+                            unc["conformal_quantile_sigma"]
+                        )
                     uncertainty_stats["ml_expansion_vicinity_ci90_px"] = [
                         lo_px, hi_px,
                     ]
@@ -955,6 +987,8 @@ def run_pipeline(
             "uncertainty_max_std", "uncertainty_map_uri",
             "uncertainty_conformal_quantile",
             "uncertainty_conformal_gate_passed",
+            "uncertainty_conformal_score_normalization",
+            "uncertainty_conformal_quantile_sigma",
             "ml_shadow_px_raw", "ml_shadow_px_gated",
             "ml_shadow_px_outside_aoi", "ml_shadow_px_steep",
             "ml_shadow_px_glacier", "ml_terrain_gate",

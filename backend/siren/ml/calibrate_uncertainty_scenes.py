@@ -265,9 +265,18 @@ def run_scene_conformal(
     out.write_text(json.dumps(report, indent=2) + "\n")
 
     # Per-checkpoint conformal sidecar — <stem>.conformal.json, which the
-    # engine prefers over a directory-level file.
+    # engine prefers over a directory-level file. A fixed-width rerun only
+    # recalibrates the fallback quantile: if the deployed interval is
+    # σ-normalized (calibrate_uncertainty_scenes_sigma.py owns the sidecar
+    # then), its fields must survive this write.
     sidecar = checkpoint.with_suffix(".conformal.json")
-    sidecar.write_text(json.dumps({
+    prev: dict = {}
+    if sidecar.exists():
+        try:
+            prev = json.loads(sidecar.read_text())
+        except Exception:  # noqa: BLE001 — corrupt sidecar is replaced
+            prev = {}
+    payload: dict = {
         "method": "split_conformal_mc_dropout_whole_scene_loso",
         "conformal_quantile": round(q_star_pooled, 6),
         "confidence_level": confidence_level,
@@ -277,7 +286,19 @@ def run_scene_conformal(
         "n_samples": n_samples,
         "dropout_rate": dropout,
         "report": out.name,
-    }, indent=2) + "\n")
+    }
+    if prev.get("score_normalization") == "sigma":
+        payload.update({
+            "method": prev.get("method", payload["method"]),
+            "score_normalization": "sigma",
+            "conformal_quantile_sigma": prev.get("conformal_quantile_sigma"),
+            "sigma_eps": prev.get("sigma_eps", 1e-3),
+            "gate_passed_sigma_normalized": prev.get(
+                "gate_passed_sigma_normalized"
+            ),
+            "gate_passed_one_sided": prev.get("gate_passed_one_sided"),
+        })
+    sidecar.write_text(json.dumps(payload, indent=2) + "\n")
     logger.info(
         "Scene conformal %s: pooled q*=%.4f, per-scene coverage %s — "
         "sidecar %s",
