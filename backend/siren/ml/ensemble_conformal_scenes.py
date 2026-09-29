@@ -96,6 +96,7 @@ def run_ensemble_conformal(
     confidence_level: float = 0.90,
     seed: int = 42,
     out_path: Path | None = None,
+    device: str = "cpu",
 ) -> dict:
     """LOSO conformal on in-scope gold scenes, ensemble mean + σ."""
     from siren.ml.calibrate_uncertainty_scenes import (
@@ -118,7 +119,9 @@ def run_ensemble_conformal(
 
     engines = []
     for ckpt in checkpoints:
-        eng = ChangeDetectionEngine(weights_path=Path(ckpt), dropout=0.10)
+        eng = ChangeDetectionEngine(
+            weights_path=Path(ckpt), dropout=0.10, device=device
+        )
         if not eng.is_ready:
             raise RuntimeError(f"member checkpoint {ckpt} failed to load")
         eng.model.eval()  # pure ensemble: deterministic member forwards
@@ -189,6 +192,16 @@ def run_ensemble_conformal(
         for c in coverages_norm
     )
 
+    # One-sided deployment floor per variant (PRD §9.7.4, ratified
+    # 2026-09-29): no scene under-covers beyond tolerance AND pooled
+    # coverage reaches the floor, on ≥MIN_SCENES scenes.
+    def _one_sided(covs: list[float], pooled: float) -> bool:
+        return (
+            len(scenes) >= MIN_SCENES
+            and all(c >= confidence_level - GATE_COVERAGE_TOL for c in covs)
+            and pooled >= confidence_level - GATE_COVERAGE_TOL
+        )
+
     # Member disagreement sanity: mean σ on labelled px across scenes —
     # a degenerate ensemble (identical members) shows σ≈0 here.
     mean_sigma = float(np.mean([s["mean_sigma_labelled"] for s in scenes]))
@@ -225,15 +238,18 @@ def run_ensemble_conformal(
             "pooled_coverage_on_calibration": round(pooled_cov, 4),
             "per_scene": per_scene,
             "gate_passed": gate_passed,
+            "gate_passed_one_sided": _one_sided(coverages, pooled_cov),
         },
         "sigma_normalized": {
             "conformal_quantile_pooled": round(q_pooled_norm, 6),
             "pooled_coverage_on_calibration": round(pooled_cov_norm, 4),
             "per_scene": per_scene_norm,
             "gate_passed": gate_norm,
+            "gate_passed_one_sided": _one_sided(coverages_norm, pooled_cov_norm),
             "note": (
-                "adaptive score |p̄−y|/(σ+ε); descriptive — the Level 2.2 "
-                "gate criterion was declared for the fixed-width variant"
+                "adaptive score |p̄−y|/(σ+ε) — the deployed interval "
+                "method (σ-normalized sidecar); evaluated under both "
+                "tiers of the amended §9.7.4 gate"
             ),
         },
         "n_scenes": len(scenes),
@@ -270,6 +286,7 @@ def run_ensemble_conformal(
             "plumbing for a member set.",
         ],
         "seed": seed,
+        "device": device,
         "elapsed_seconds": round(time.time() - t_start, 1),
     }
 
@@ -292,6 +309,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="ensemble member checkpoints")
     ap.add_argument("--confidence-level", type=float, default=0.90)
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--device", default="cpu",
+                    help="torch device (cpu|cuda) — recorded in the report")
     ap.add_argument("--out", type=Path, default=REPORT_OUT)
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
@@ -301,6 +320,7 @@ def main(argv: list[str] | None = None) -> int:
         confidence_level=args.confidence_level,
         seed=args.seed,
         out_path=args.out,
+        device=args.device,
     )
     print(json.dumps({
         "gate_passed": report.get("gate_passed"),
