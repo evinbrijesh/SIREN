@@ -22,11 +22,17 @@ def test_missing_gold_dates_includes_eval_pairs_without_gold() -> None:
     # unfrozen_desc2's t1 is still auto-only; a date shared by several
     # pairs is claimed by the first-registered one.
     assert missing.get("20260807") == "unfrozen_desc2"
-    # Newly-registered 2025 early/mid-monsoon pairs got their labels the
-    # same day — the first still-missing date is desc8's t1 (07-24; no
-    # usable S2 in the window).
-    assert missing.get("20250724") == "monsoon_2025_desc8"
-    for d in ("20250525", "20250606", "20250618", "20250630", "20250712"):
+    # The 2025 early/mid-monsoon chain is fully gold since 2026-09-28
+    # (07-30 RVL serves both 07-24 and 08-05).
+    for d in ("20250525", "20250606", "20250618", "20250630", "20250712",
+              "20250724", "20250805"):
+        assert d not in missing
+    # The first still-missing 2024 date is desc2's t1 (06-23; all S2
+    # in the ±7d window >90% tile cloud).
+    assert missing.get("20240623") == "monsoon_2024_desc2"
+    # And the labelled 2024 dates are covered.
+    for d in ("20240530", "20240611", "20240717", "20240729", "20240903",
+              "20240915", "20240927"):
         assert d not in missing
 
 

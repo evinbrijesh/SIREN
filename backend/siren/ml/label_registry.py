@@ -36,6 +36,8 @@ GOLD_LABELS: dict[str, Path] = {
     "20250618": PROCESSED_DIR / "imja_gold_label_20250625.tif",
     "20250630": PROCESSED_DIR / "imja_gold_label_20250707.tif",
     "20250712": PROCESSED_DIR / "imja_gold_label_20250707.tif",
+    "20250724": PROCESSED_DIR / "imja_gold_label_20250730.tif",
+    "20250805": PROCESSED_DIR / "imja_gold_label_20250730.tif",
     "20250817": PROCESSED_DIR / "imja_gold_label_20250819.tif",
     "20250829": PROCESSED_DIR / "imja_gold_label_20250903.tif",
     "20250910": PROCESSED_DIR / "imja_gold_label_20250905.tif",
@@ -49,6 +51,16 @@ GOLD_LABELS: dict[str, Path] = {
     "20260819": PROCESSED_DIR / "imja_gold_label_20260824.tif",
     "20260912": PROCESSED_DIR / "imja_gold_label_20260908.tif",
     "20260916": PROCESSED_DIR / "imja_gold_label_20260918.tif",
+    # --- 2024 monsoon chain (inter-annual evidence; S2 labels QA'd
+    # 2026-09-29 — see PAIRS notes; early-season dates were still
+    # ice-covered so their labels are ice-gated) ---
+    "20240530": PROCESSED_DIR / "imja_gold_label_20240526.tif",
+    "20240611": PROCESSED_DIR / "imja_gold_label_20240610.tif",
+    "20240717": PROCESSED_DIR / "imja_gold_label_20240715.tif",
+    "20240729": PROCESSED_DIR / "imja_gold_label_20240730.tif",
+    "20240903": PROCESSED_DIR / "imja_gold_label_20240908.tif",
+    "20240915": PROCESSED_DIR / "imja_gold_label_20240913.tif",
+    "20240927": PROCESSED_DIR / "imja_gold_label_20240923.tif",
 }
 
 # SAR date -> auto-candidate label (unverified, tier 2). Dates that have
@@ -207,9 +219,12 @@ PAIRS: dict[str, dict[str, Any]] = {
         "allowed_uses": ["eval", "qualitative"],
         "priority": 1,
         "notes": (
-            "Late-July 2025 pair (SAR downloaded 2026-09-24). Best S2 "
-            "for t1 is 2025-07-30 (+6d, tile cloud 47%) — AOI-local "
-            "cloud decides; QA may reject."
+            "Late-July 2025 pair (SAR downloaded 2026-09-24). t1 "
+            "GOLD via the shared S2 2025-07-30 RVL label (+6d): "
+            "28.5% ROI-labelled over the visible lake band. Closer "
+            "candidates QA'd and rejected 2026-09-28 — S2 07-20 RVL "
+            "1.9% ROI-labelled, S2C 07-25 RVL 4.2% with 0 water px "
+            "(78-79% SCL 9 cirrus/cloud over the ROI both days)."
         ),
     },
     "monsoon_2025_desc9": {
@@ -219,9 +234,10 @@ PAIRS: dict[str, dict[str, Any]] = {
         "allowed_uses": ["eval", "qualitative"],
         "priority": 1,
         "notes": (
-            "Early-August 2025 pair (SAR downloaded 2026-09-24). Best "
-            "S2 for t1 is 2025-07-30 (-6d, 47%) or 08-04 (-1d, 60%) — "
-            "marginal; QA decides."
+            "Early-August 2025 pair (SAR downloaded 2026-09-24). t1 "
+            "GOLD via S2 2025-07-30 RVL (-6d): 28.5% ROI-labelled, "
+            "9002 water px all inside inventory+150m; S2C 08-04 ROI "
+            "98.2% cloud — rejected."
         ),
     },
     "monsoon_2025_desc10": {
@@ -250,6 +266,147 @@ PAIRS: dict[str, dict[str, Any]] = {
         "notes": (
             "Adapter training pair — disallowed for operational gate "
             "evaluation. Gold labels useful for diagnosing training bias."
+        ),
+    },
+    # --- 2024 monsoon season (second basin-year; inter-annual evidence) ---
+    # Consecutive orbit-121 descending chain downloaded 2026-09-28/29. The
+    # whole 2025–26 conformal/gate evidence is one basin-year; this chain
+    # tests whether the promoted checkpoint's calibration generalises
+    # across seasons. IMPORTANT INTER-ANNUAL FINDING (S2 SCL QA
+    # 2026-09-29): the 2024 melt ran later than 2025 — the inventory
+    # polygon was 86% snow/ice on 2024-06-10 and 25% on 05-26 (2025 was
+    # liquid by 05-28). desc/desc2 carry frozen-shoulder surfaces and are
+    # probes, not gate scenes.
+    "monsoon_2024_desc": {
+        "t0": "20240530",
+        "t1": "20240611",
+        "season": "frozen_shoulder",
+        "allowed_uses": ["eval", "qualitative"],
+        "priority": 1,
+        "notes": (
+            "Early-June 2024 pair — FROZEN surface. t0 gold via S2 "
+            "2024-05-26 RVL (-4d, ice-gated: 10.8% ROI, 881 water px); "
+            "t1 gold via S2 2024-06-10 RVL (-1d, ice-gated: 86% SCL-11 "
+            "snow/ice inside the inventory polygon -> ~0 liquid water). "
+            "Both dates outside the liquid-water scope; diagnostic "
+            "probe only."
+        ),
+    },
+    "monsoon_2024_desc2": {
+        "t0": "20240611",
+        "t1": "20240623",
+        "season": "frozen_shoulder",
+        "allowed_uses": ["eval", "qualitative"],
+        "priority": 1,
+        "notes": (
+            "Mid-June 2024 pair. t0 frozen label exists (S2 06-10). "
+            "t1=06-23 likely still ice-covered (13d after the 86%-ice "
+            "observation) and unlabelled — all S2 ±7d windows >90% "
+            "tile cloud."
+        ),
+    },
+    "monsoon_2024_desc3": {
+        "t0": "20240623",
+        "t1": "20240705",
+        "season": "unfrozen",
+        "allowed_uses": ["eval", "qualitative"],
+        "priority": 1,
+        "notes": (
+            "Early-July 2024 pair. Surface state at t1 unverified — "
+            "between the confirmed-frozen 06-10 scene and confirmed-"
+            "liquid 07-15; all S2 ±7d windows ≥97% tile cloud so no "
+            "label can be built."
+        ),
+    },
+    "monsoon_2024_desc4": {
+        "t0": "20240705",
+        "t1": "20240717",
+        "season": "unfrozen",
+        "allowed_uses": ["eval", "qualitative"],
+        "priority": 1,
+        "notes": (
+            "Mid-July 2024 pair. t1 GOLD via S2 2024-07-15 RVL (-2d): "
+            "liquid surface (SCL in-polygon 39% water / 0.9% ice), "
+            "17.3% ROI labelled, 6658 water px all inside "
+            "inventory+150m. t0=07-05 unlabelled — conformal-only."
+        ),
+    },
+    "monsoon_2024_desc5": {
+        "t0": "20240717",
+        "t1": "20240729",
+        "season": "unfrozen",
+        "allowed_uses": ["eval", "qualitative"],
+        "priority": 1,
+        "notes": (
+            "Late-July 2024 pair. t1 GOLD via S2 2024-07-30 RVL (+1d): "
+            "liquid, thin coverage (10.3% ROI — west-end + east-tip "
+            "slivers), 2313 water px inside inventory+150m. With the "
+            "07-15 t0 label this pair is gold-complete."
+        ),
+    },
+    "monsoon_2024_desc6": {
+        "t0": "20240729",
+        "t1": "20240810",
+        "season": "unfrozen",
+        "allowed_uses": ["eval", "qualitative"],
+        "priority": 1,
+        "notes": (
+            "Early-August 2024 pair. t0 labelled (S2 07-30); t1=08-10 "
+            "unlabelled — S2 08-09 (91%) / 08-04 (86%) / 08-14 (96%)."
+        ),
+    },
+    "monsoon_2024_desc7": {
+        "t0": "20240810",
+        "t1": "20240822",
+        "season": "unfrozen",
+        "allowed_uses": ["eval", "qualitative"],
+        "priority": 1,
+        "notes": (
+            "Late-August 2024 pair. t1 unlabellable — S2 2024-08-24 "
+            "RVL checked directly 2026-09-29: 92.8% SCL-9 over the ROI, "
+            "0.1% labelled. Tile-cloud estimate (73%) understated ROI "
+            "cloud."
+        ),
+    },
+    "monsoon_2024_desc8": {
+        "t0": "20240822",
+        "t1": "20240903",
+        "season": "unfrozen",
+        "allowed_uses": ["eval", "qualitative"],
+        "priority": 1,
+        "notes": (
+            "Early-September 2024 pair. t1 GOLD via S2 2024-09-08 RVL "
+            "(+5d): clean scene, 38.6% ROI labelled, SCL in-polygon "
+            "85.6% water — unambiguous liquid; 14428 water px. "
+            "t0=08-22 unlabelled — conformal-only."
+        ),
+    },
+    "monsoon_2024_desc9": {
+        "t0": "20240903",
+        "t1": "20240915",
+        "season": "unfrozen",
+        "allowed_uses": ["eval", "qualitative"],
+        "priority": 1,
+        "notes": (
+            "Mid-September 2024 pair. t0 gold via S2 09-08 (+5d); t1 "
+            "GOLD via S2 09-13 RVL (-2d): liquid (SCL in-polygon 58% "
+            "water / 2.9% ice), 23.8% ROI labelled, 9639 water px all "
+            "inside inventory+150m. Backup on disk: S2 09-18 RVL "
+            "(+3d, 19% tile cloud) — unused. Gold-complete."
+        ),
+    },
+    "monsoon_2024_desc10": {
+        "t0": "20240915",
+        "t1": "20240927",
+        "season": "unfrozen",
+        "allowed_uses": ["eval", "qualitative"],
+        "priority": 1,
+        "notes": (
+            "Late-September 2024 pair. t0 gold via S2 09-13 (-2d); "
+            "t1 GOLD via S2 09-23 RVL (-4d): cleanest 2024 label — "
+            "SCL in-polygon 86.9% water / ~0% cloud, 40.3% ROI "
+            "labelled, 14881 water px all inside inventory+150m. "
+            "Gold-complete."
         ),
     },
     "shoulder": {

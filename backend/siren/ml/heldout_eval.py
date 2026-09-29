@@ -148,11 +148,15 @@ S2_LABEL_SCENES = {
     / "S2A_MSIL2A_20250707T045241_N0511_R076_T45RWM_20250707T074417.zip",
                  RAW_DIR
     / "S2A_MSIL2A_20250707T045241_N0511_R076_T45RVM_20250707T074417.zip"],
-    # monsoon_2025_desc8/9: only 07-30 available (>45% — likely too cloudy)
+    # monsoon_2025_desc8 t1 / desc9 t0: 07-30 RVL has 28.5% ROI-labelled
+    # (the RWM tile covers no ROI pixels — zero-area window). Closer
+    # candidates QA'd 2026-09-28 and rejected: 07-20 RVL 1.9%
+    # ROI-labelled, 07-25 RVL 4.2% (both ~79% SCL-9 over the ROI).
     "20250724": [RAW_DIR
-    / "S2B_MSIL2A_20250730T044659_N0511_R076_T45RWM_20250730T071913.zip"],
+    / "S2B_MSIL2A_20250730T044659_N0511_R076_T45RVL_20250730T071913.zip"],
+    # monsoon_2025_desc9 t1 / desc10 t0: GOLD via 07-30 RVL (offset -6d)
     "20250805": [RAW_DIR
-    / "S2B_MSIL2A_20250730T044659_N0511_R076_T45RWM_20250730T071913.zip"],
+    / "S2B_MSIL2A_20250730T044659_N0511_R076_T45RVL_20250730T071913.zip"],
     # shoulder t0: nearest clear scene (AOI clear frac ~0.99)
     "20251109": [RAW_DIR
     / "S2C_MSIL2A_20251112T045051_N0511_R076_T45RVL_20251112T083114.zip"],
@@ -196,6 +200,30 @@ S2_LABEL_SCENES = {
     / "S2C_MSIL2A_20260908T044701_N0512_R076_T45RVL_20260908T094920.SAFE.zip",
                  RAW_DIR
     / "S2C_MSIL2A_20260908T044701_N0512_R076_T45RWL_20260908T094920.zip"],
+    # --- 2024 monsoon chain (RVL covers the whole Imja ROI; RWL tiles
+    # have zero-area windows over it and are not listed). Ice-affected
+    # early-season labels are SCL6-gated — see GOLD_LABELS sidecars. ---
+    # monsoon_2024_desc t0: S2 05-26 (-4d); 25% SCL-11 in-polygon
+    "20240530": [RAW_DIR
+    / "S2B_MSIL2A_20240526T044659_N0510_R076_T45RVL_20240526T071834.zip"],
+    # monsoon_2024_desc t1 / desc2 t0: S2 06-10 (-1d); frozen (86% ice)
+    "20240611": [RAW_DIR
+    / "S2A_MSIL2A_20240610T044701_N0510_R076_T45RVL_20240610T090651.zip"],
+    # monsoon_2024_desc4 t1 / desc5 t0: S2 07-15 (-2d); liquid
+    "20240717": [RAW_DIR
+    / "S2B_MSIL2A_20240715T044659_N0510_R076_T45RVL_20240715T071118.zip"],
+    # monsoon_2024_desc5 t1 / desc6 t0: S2 07-30 (+1d); liquid, thin
+    "20240729": [RAW_DIR
+    / "S2A_MSIL2A_20240730T044701_N0511_R076_T45RVL_20240730T103447.zip"],
+    # monsoon_2024_desc8 t1 / desc9 t0: S2 09-08 (+5d); clean, liquid
+    "20240903": [RAW_DIR
+    / "S2A_MSIL2A_20240908T044701_N0511_R076_T45RVL_20240908T104548.zip"],
+    # monsoon_2024_desc9 t1 / desc10 t0: GOLD via S2 09-13 RVL (-2d)
+    "20240915": [RAW_DIR
+    / "S2B_MSIL2A_20240913T044659_N0511_R076_T45RVL_20240913T080156.zip"],
+    # monsoon_2024_desc10 t1: GOLD via S2 09-23 RVL (-4d); near-clean
+    "20240927": [RAW_DIR
+    / "S2B_MSIL2A_20240923T044659_N0511_R076_T45RVL_20240923T081000.zip"],
 }
 SCL_WATER = 6
 SCL_CLEAR = {4, 5, 6, 7, 11}

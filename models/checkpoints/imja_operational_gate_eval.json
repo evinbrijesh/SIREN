@@ -59,6 +59,13 @@
     "monsoon_2025_desc5",
     "monsoon_2025_desc6",
     "monsoon_2025_desc7",
+    "monsoon_2025_desc8",
+    "monsoon_2025_desc9",
+    "monsoon_2025_desc10",
+    "monsoon_2024_desc",
+    "monsoon_2024_desc5",
+    "monsoon_2024_desc9",
+    "monsoon_2024_desc10",
     "shoulder",
     "monsoon_asc",
     "winter"
@@ -1127,6 +1134,832 @@
       "scope_note": "in scope"
     },
     {
+      "pair": "monsoon_2025_desc8",
+      "t0": "20250712",
+      "t1": "20250724",
+      "season": "unfrozen",
+      "thresholds": {
+        "0.3": {
+          "extent": {
+            "iou": 0.7582,
+            "precision": 1.0,
+            "recall": 0.7912,
+            "pred_px_in_roi": 69,
+            "label_px_in_roi": 91
+          },
+          "change": {
+            "expansion_px": 5,
+            "tp_vs_label_change": 1,
+            "fp_vs_label_t1": 0,
+            "expansion_dp_px": 6,
+            "tp_dp_vs_label_change": 1,
+            "fp_dp_vs_label_t1": 1,
+            "label_change_px": 3
+          },
+          "glacier_fp": {
+            "glacier_pred_px": 0,
+            "total_pred_px": 384,
+            "glacier_fp_frac": 0.0,
+            "glacier_fp_frac_of_roi_pred": 0.0,
+            "roi_pred_water_frac": 0.3833
+          },
+          "gate_passed": true
+        },
+        "0.4": {
+          "extent": {
+            "iou": 0.7363,
+            "precision": 1.0,
+            "recall": 0.7692,
+            "pred_px_in_roi": 67,
+            "label_px_in_roi": 91
+          },
+          "change": {
+            "expansion_px": 6,
+            "tp_vs_label_change": 1,
+            "fp_vs_label_t1": 0,
+            "expansion_dp_px": 6,
+            "tp_dp_vs_label_change": 1,
+            "fp_dp_vs_label_t1": 1,
+            "label_change_px": 3
+          },
+          "glacier_fp": {
+            "glacier_pred_px": 0,
+            "total_pred_px": 353,
+            "glacier_fp_frac": 0.0,
+            "glacier_fp_frac_of_roi_pred": 0.0,
+            "roi_pred_water_frac": 0.3722
+          },
+          "gate_passed": true
+        },
+        "0.5": {
+          "extent": {
+            "iou": 0.6703,
+            "precision": 1.0,
+            "recall": 0.7033,
+            "pred_px_in_roi": 61,
+            "label_px_in_roi": 91
+          },
+          "change": {
+            "expansion_px": 4,
+            "tp_vs_label_change": 1,
+            "fp_vs_label_t1": 0,
+            "expansion_dp_px": 6,
+            "tp_dp_vs_label_change": 1,
+            "fp_dp_vs_label_t1": 1,
+            "label_change_px": 3
+          },
+          "glacier_fp": {
+            "glacier_pred_px": 0,
+            "total_pred_px": 319,
+            "glacier_fp_frac": 0.0,
+            "glacier_fp_frac_of_roi_pred": 0.0,
+            "roi_pred_water_frac": 0.3389
+          },
+          "gate_passed": true
+        },
+        "0.55": {
+          "extent": {
+            "iou": 0.6484,
+            "precision": 1.0,
+            "recall": 0.6813,
+            "pred_px_in_roi": 59,
+            "label_px_in_roi": 91
+          },
+          "change": {
+            "expansion_px": 5,
+            "tp_vs_label_change": 1,
+            "fp_vs_label_t1": 0,
+            "expansion_dp_px": 6,
+            "tp_dp_vs_label_change": 1,
+            "fp_dp_vs_label_t1": 1,
+            "label_change_px": 3
+          },
+          "glacier_fp": {
+            "glacier_pred_px": 0,
+            "total_pred_px": 308,
+            "glacier_fp_frac": 0.0,
+            "glacier_fp_frac_of_roi_pred": 0.0,
+            "roi_pred_water_frac": 0.3278
+          },
+          "gate_passed": true
+        }
+      },
+      "label_provenance": {
+        "t0": "/home/e0kt/Documents/01_projects/2026/hackathons/hack_26/project/data/processed/imja_gold_label_20250707.tif",
+        "t1": "/home/e0kt/Documents/01_projects/2026/hackathons/hack_26/project/data/processed/imja_gold_label_20250730.tif"
+      },
+      "in_operational_scope": true,
+      "scope_note": "in scope"
+    },
+    {
+      "pair": "monsoon_2025_desc9",
+      "t0": "20250724",
+      "t1": "20250805",
+      "season": "unfrozen",
+      "thresholds": {
+        "0.3": {
+          "extent": {
+            "iou": 0.7209,
+            "precision": 1.0,
+            "recall": 0.7442,
+            "pred_px_in_roi": 62,
+            "label_px_in_roi": 86
+          },
+          "change": {
+            "expansion_px": 1,
+            "tp_vs_label_change": 0,
+            "fp_vs_label_t1": 0,
+            "expansion_dp_px": 0,
+            "tp_dp_vs_label_change": 0,
+            "fp_dp_vs_label_t1": 0,
+            "label_change_px": 0
+          },
+          "glacier_fp": {
+            "glacier_pred_px": 0,
+            "total_pred_px": 413,
+            "glacier_fp_frac": 0.0,
+            "glacier_fp_frac_of_roi_pred": 0.0,
+            "roi_pred_water_frac": 0.3584
+          },
+          "gate_passed": true
+        },
+        "0.4": {
+          "extent": {
+            "iou": 0.686,
+            "precision": 1.0,
+            "recall": 0.7093,
+            "pred_px_in_roi": 59,
+            "label_px_in_roi": 86
+          },
+          "change": {
+            "expansion_px": 0,
+            "tp_vs_label_change": 0,
+            "fp_vs_label_t1": 0,
+            "expansion_dp_px": 0,
+            "tp_dp_vs_label_change": 0,
+            "fp_dp_vs_label_t1": 0,
+            "label_change_px": 0
+          },
+          "glacier_fp": {
+            "glacier_pred_px": 0,
+            "total_pred_px": 385,
+            "glacier_fp_frac": 0.0,
+            "glacier_fp_frac_of_roi_pred": 0.0,
+            "roi_pred_water_frac": 0.341
+          },
+          "gate_passed": true
+        },
+        "0.5": {
+          "extent": {
+            "iou": 0.6628,
+            "precision": 1.0,
+            "recall": 0.686,
+            "pred_px_in_roi": 57,
+            "label_px_in_roi": 86
+          },
+          "change": {
+            "expansion_px": 2,
+            "tp_vs_label_change": 0,
+            "fp_vs_label_t1": 0,
+            "expansion_dp_px": 0,
+            "tp_dp_vs_label_change": 0,
+            "fp_dp_vs_label_t1": 0,
+            "label_change_px": 0
+          },
+          "glacier_fp": {
+            "glacier_pred_px": 0,
+            "total_pred_px": 364,
+            "glacier_fp_frac": 0.0,
+            "glacier_fp_frac_of_roi_pred": 0.0,
+            "roi_pred_water_frac": 0.3295
+          },
+          "gate_passed": true
+        },
+        "0.55": {
+          "extent": {
+            "iou": 0.6395,
+            "precision": 1.0,
+            "recall": 0.6628,
+            "pred_px_in_roi": 55,
+            "label_px_in_roi": 86
+          },
+          "change": {
+            "expansion_px": 2,
+            "tp_vs_label_change": 0,
+            "fp_vs_label_t1": 0,
+            "expansion_dp_px": 0,
+            "tp_dp_vs_label_change": 0,
+            "fp_dp_vs_label_t1": 0,
+            "label_change_px": 0
+          },
+          "glacier_fp": {
+            "glacier_pred_px": 0,
+            "total_pred_px": 346,
+            "glacier_fp_frac": 0.0,
+            "glacier_fp_frac_of_roi_pred": 0.0,
+            "roi_pred_water_frac": 0.3179
+          },
+          "gate_passed": true
+        }
+      },
+      "label_provenance": {
+        "t0": "/home/e0kt/Documents/01_projects/2026/hackathons/hack_26/project/data/processed/imja_gold_label_20250730.tif",
+        "t1": "/home/e0kt/Documents/01_projects/2026/hackathons/hack_26/project/data/processed/imja_gold_label_20250730.tif"
+      },
+      "in_operational_scope": true,
+      "scope_note": "in scope"
+    },
+    {
+      "pair": "monsoon_2025_desc10",
+      "t0": "20250805",
+      "t1": "20250817",
+      "season": "unfrozen",
+      "thresholds": {
+        "0.3": {
+          "extent": {
+            "iou": 0.7414,
+            "precision": 1.0,
+            "recall": 0.7586,
+            "pred_px_in_roi": 43,
+            "label_px_in_roi": 58
+          },
+          "change": {
+            "expansion_px": 2,
+            "tp_vs_label_change": 0,
+            "fp_vs_label_t1": 0,
+            "expansion_dp_px": 0,
+            "tp_dp_vs_label_change": 0,
+            "fp_dp_vs_label_t1": 0,
+            "label_change_px": 0
+          },
+          "glacier_fp": {
+            "glacier_pred_px": 0,
+            "total_pred_px": 411,
+            "glacier_fp_frac": 0.0,
+            "glacier_fp_frac_of_roi_pred": 0.0,
+            "roi_pred_water_frac": 0.4778
+          },
+          "gate_passed": true
+        },
+        "0.4": {
+          "extent": {
+            "iou": 0.7069,
+            "precision": 1.0,
+            "recall": 0.7241,
+            "pred_px_in_roi": 41,
+            "label_px_in_roi": 58
+          },
+          "change": {
+            "expansion_px": 0,
+            "tp_vs_label_change": 0,
+            "fp_vs_label_t1": 0,
+            "expansion_dp_px": 0,
+            "tp_dp_vs_label_change": 0,
+            "fp_dp_vs_label_t1": 0,
+            "label_change_px": 0
+          },
+          "glacier_fp": {
+            "glacier_pred_px": 0,
+            "total_pred_px": 377,
+            "glacier_fp_frac": 0.0,
+            "glacier_fp_frac_of_roi_pred": 0.0,
+            "roi_pred_water_frac": 0.4556
+          },
+          "gate_passed": true
+        },
+        "0.5": {
+          "extent": {
+            "iou": 0.6724,
+            "precision": 1.0,
+            "recall": 0.6724,
+            "pred_px_in_roi": 39,
+            "label_px_in_roi": 58
+          },
+          "change": {
+            "expansion_px": 0,
+            "tp_vs_label_change": 0,
+            "fp_vs_label_t1": 0,
+            "expansion_dp_px": 0,
+            "tp_dp_vs_label_change": 0,
+            "fp_dp_vs_label_t1": 0,
+            "label_change_px": 0
+          },
+          "glacier_fp": {
+            "glacier_pred_px": 0,
+            "total_pred_px": 340,
+            "glacier_fp_frac": 0.0,
+            "glacier_fp_frac_of_roi_pred": 0.0,
+            "roi_pred_water_frac": 0.4333
+          },
+          "gate_passed": true
+        },
+        "0.55": {
+          "extent": {
+            "iou": 0.6724,
+            "precision": 1.0,
+            "recall": 0.6724,
+            "pred_px_in_roi": 39,
+            "label_px_in_roi": 58
+          },
+          "change": {
+            "expansion_px": 1,
+            "tp_vs_label_change": 0,
+            "fp_vs_label_t1": 0,
+            "expansion_dp_px": 0,
+            "tp_dp_vs_label_change": 0,
+            "fp_dp_vs_label_t1": 0,
+            "label_change_px": 0
+          },
+          "glacier_fp": {
+            "glacier_pred_px": 0,
+            "total_pred_px": 329,
+            "glacier_fp_frac": 0.0,
+            "glacier_fp_frac_of_roi_pred": 0.0,
+            "roi_pred_water_frac": 0.4333
+          },
+          "gate_passed": true
+        }
+      },
+      "label_provenance": {
+        "t0": "/home/e0kt/Documents/01_projects/2026/hackathons/hack_26/project/data/processed/imja_gold_label_20250730.tif",
+        "t1": "/home/e0kt/Documents/01_projects/2026/hackathons/hack_26/project/data/processed/imja_gold_label_20250819.tif"
+      },
+      "in_operational_scope": true,
+      "scope_note": "in scope"
+    },
+    {
+      "pair": "monsoon_2024_desc",
+      "t0": "20240530",
+      "t1": "20240611",
+      "season": "frozen_shoulder",
+      "thresholds": {
+        "0.3": {
+          "extent": {
+            "iou": 0.0,
+            "precision": 0.0,
+            "recall": null,
+            "pred_px_in_roi": 82,
+            "label_px_in_roi": 0
+          },
+          "change": {
+            "expansion_px": 3,
+            "tp_vs_label_change": 0,
+            "fp_vs_label_t1": 3,
+            "expansion_dp_px": 2,
+            "tp_dp_vs_label_change": 0,
+            "fp_dp_vs_label_t1": 2,
+            "label_change_px": 0
+          },
+          "glacier_fp": {
+            "glacier_pred_px": 0,
+            "total_pred_px": 277,
+            "glacier_fp_frac": 0.0,
+            "glacier_fp_frac_of_roi_pred": 0.0,
+            "roi_pred_water_frac": 0.3417
+          },
+          "gate_passed": false
+        },
+        "0.4": {
+          "extent": {
+            "iou": 0.0,
+            "precision": 0.0,
+            "recall": null,
+            "pred_px_in_roi": 75,
+            "label_px_in_roi": 0
+          },
+          "change": {
+            "expansion_px": 4,
+            "tp_vs_label_change": 0,
+            "fp_vs_label_t1": 4,
+            "expansion_dp_px": 2,
+            "tp_dp_vs_label_change": 0,
+            "fp_dp_vs_label_t1": 2,
+            "label_change_px": 0
+          },
+          "glacier_fp": {
+            "glacier_pred_px": 0,
+            "total_pred_px": 249,
+            "glacier_fp_frac": 0.0,
+            "glacier_fp_frac_of_roi_pred": 0.0,
+            "roi_pred_water_frac": 0.3125
+          },
+          "gate_passed": false
+        },
+        "0.5": {
+          "extent": {
+            "iou": 0.0,
+            "precision": 0.0,
+            "recall": null,
+            "pred_px_in_roi": 69,
+            "label_px_in_roi": 0
+          },
+          "change": {
+            "expansion_px": 3,
+            "tp_vs_label_change": 0,
+            "fp_vs_label_t1": 3,
+            "expansion_dp_px": 2,
+            "tp_dp_vs_label_change": 0,
+            "fp_dp_vs_label_t1": 2,
+            "label_change_px": 0
+          },
+          "glacier_fp": {
+            "glacier_pred_px": 0,
+            "total_pred_px": 223,
+            "glacier_fp_frac": 0.0,
+            "glacier_fp_frac_of_roi_pred": 0.0,
+            "roi_pred_water_frac": 0.2875
+          },
+          "gate_passed": false
+        },
+        "0.55": {
+          "extent": {
+            "iou": 0.0,
+            "precision": 0.0,
+            "recall": null,
+            "pred_px_in_roi": 67,
+            "label_px_in_roi": 0
+          },
+          "change": {
+            "expansion_px": 3,
+            "tp_vs_label_change": 0,
+            "fp_vs_label_t1": 3,
+            "expansion_dp_px": 2,
+            "tp_dp_vs_label_change": 0,
+            "fp_dp_vs_label_t1": 2,
+            "label_change_px": 0
+          },
+          "glacier_fp": {
+            "glacier_pred_px": 0,
+            "total_pred_px": 207,
+            "glacier_fp_frac": 0.0,
+            "glacier_fp_frac_of_roi_pred": 0.0,
+            "roi_pred_water_frac": 0.2792
+          },
+          "gate_passed": false
+        }
+      },
+      "label_provenance": {
+        "t0": "/home/e0kt/Documents/01_projects/2026/hackathons/hack_26/project/data/processed/imja_gold_label_20240526.tif",
+        "t1": "/home/e0kt/Documents/01_projects/2026/hackathons/hack_26/project/data/processed/imja_gold_label_20240610.tif"
+      },
+      "in_operational_scope": false,
+      "scope_note": "season=frozen_shoulder"
+    },
+    {
+      "pair": "monsoon_2024_desc5",
+      "t0": "20240717",
+      "t1": "20240729",
+      "season": "unfrozen",
+      "thresholds": {
+        "0.3": {
+          "extent": {
+            "iou": 0.1429,
+            "precision": 0.5,
+            "recall": 0.1667,
+            "pred_px_in_roi": 6,
+            "label_px_in_roi": 18
+          },
+          "change": {
+            "expansion_px": 0,
+            "tp_vs_label_change": 0,
+            "fp_vs_label_t1": 0,
+            "expansion_dp_px": 0,
+            "tp_dp_vs_label_change": 0,
+            "fp_dp_vs_label_t1": 0,
+            "label_change_px": 0
+          },
+          "glacier_fp": {
+            "glacier_pred_px": 0,
+            "total_pred_px": 317,
+            "glacier_fp_frac": 0.0,
+            "glacier_fp_frac_of_roi_pred": 0.0,
+            "roi_pred_water_frac": 0.0984
+          },
+          "gate_passed": false
+        },
+        "0.4": {
+          "extent": {
+            "iou": 0.0952,
+            "precision": 0.4,
+            "recall": 0.1111,
+            "pred_px_in_roi": 5,
+            "label_px_in_roi": 18
+          },
+          "change": {
+            "expansion_px": 0,
+            "tp_vs_label_change": 0,
+            "fp_vs_label_t1": 0,
+            "expansion_dp_px": 0,
+            "tp_dp_vs_label_change": 0,
+            "fp_dp_vs_label_t1": 0,
+            "label_change_px": 0
+          },
+          "glacier_fp": {
+            "glacier_pred_px": 0,
+            "total_pred_px": 275,
+            "glacier_fp_frac": 0.0,
+            "glacier_fp_frac_of_roi_pred": 0.0,
+            "roi_pred_water_frac": 0.082
+          },
+          "gate_passed": false
+        },
+        "0.5": {
+          "extent": {
+            "iou": 0.0952,
+            "precision": 0.4,
+            "recall": 0.1111,
+            "pred_px_in_roi": 5,
+            "label_px_in_roi": 18
+          },
+          "change": {
+            "expansion_px": 0,
+            "tp_vs_label_change": 0,
+            "fp_vs_label_t1": 0,
+            "expansion_dp_px": 0,
+            "tp_dp_vs_label_change": 0,
+            "fp_dp_vs_label_t1": 0,
+            "label_change_px": 0
+          },
+          "glacier_fp": {
+            "glacier_pred_px": 0,
+            "total_pred_px": 238,
+            "glacier_fp_frac": 0.0,
+            "glacier_fp_frac_of_roi_pred": 0.0,
+            "roi_pred_water_frac": 0.082
+          },
+          "gate_passed": false
+        },
+        "0.55": {
+          "extent": {
+            "iou": 0.0476,
+            "precision": 0.25,
+            "recall": 0.0556,
+            "pred_px_in_roi": 4,
+            "label_px_in_roi": 18
+          },
+          "change": {
+            "expansion_px": 0,
+            "tp_vs_label_change": 0,
+            "fp_vs_label_t1": 0,
+            "expansion_dp_px": 0,
+            "tp_dp_vs_label_change": 0,
+            "fp_dp_vs_label_t1": 0,
+            "label_change_px": 0
+          },
+          "glacier_fp": {
+            "glacier_pred_px": 0,
+            "total_pred_px": 225,
+            "glacier_fp_frac": 0.0,
+            "glacier_fp_frac_of_roi_pred": 0.0,
+            "roi_pred_water_frac": 0.0656
+          },
+          "gate_passed": false
+        }
+      },
+      "label_provenance": {
+        "t0": "/home/e0kt/Documents/01_projects/2026/hackathons/hack_26/project/data/processed/imja_gold_label_20240715.tif",
+        "t1": "/home/e0kt/Documents/01_projects/2026/hackathons/hack_26/project/data/processed/imja_gold_label_20240730.tif"
+      },
+      "in_operational_scope": true,
+      "scope_note": "in scope"
+    },
+    {
+      "pair": "monsoon_2024_desc9",
+      "t0": "20240903",
+      "t1": "20240915",
+      "season": "unfrozen",
+      "thresholds": {
+        "0.3": {
+          "extent": {
+            "iou": 0.78,
+            "precision": 0.9286,
+            "recall": 0.883,
+            "pred_px_in_roi": 84,
+            "label_px_in_roi": 94
+          },
+          "change": {
+            "expansion_px": 6,
+            "tp_vs_label_change": 0,
+            "fp_vs_label_t1": 1,
+            "expansion_dp_px": 10,
+            "tp_dp_vs_label_change": 0,
+            "fp_dp_vs_label_t1": 2,
+            "label_change_px": 0
+          },
+          "glacier_fp": {
+            "glacier_pred_px": 0,
+            "total_pred_px": 384,
+            "glacier_fp_frac": 0.0,
+            "glacier_fp_frac_of_roi_pred": 0.0,
+            "roi_pred_water_frac": 0.5753
+          },
+          "gate_passed": true
+        },
+        "0.4": {
+          "extent": {
+            "iou": 0.75,
+            "precision": 0.9259,
+            "recall": 0.8511,
+            "pred_px_in_roi": 81,
+            "label_px_in_roi": 94
+          },
+          "change": {
+            "expansion_px": 7,
+            "tp_vs_label_change": 0,
+            "fp_vs_label_t1": 1,
+            "expansion_dp_px": 10,
+            "tp_dp_vs_label_change": 0,
+            "fp_dp_vs_label_t1": 2,
+            "label_change_px": 0
+          },
+          "glacier_fp": {
+            "glacier_pred_px": 0,
+            "total_pred_px": 356,
+            "glacier_fp_frac": 0.0,
+            "glacier_fp_frac_of_roi_pred": 0.0,
+            "roi_pred_water_frac": 0.5548
+          },
+          "gate_passed": true
+        },
+        "0.5": {
+          "extent": {
+            "iou": 0.697,
+            "precision": 0.9324,
+            "recall": 0.7872,
+            "pred_px_in_roi": 74,
+            "label_px_in_roi": 94
+          },
+          "change": {
+            "expansion_px": 7,
+            "tp_vs_label_change": 0,
+            "fp_vs_label_t1": 2,
+            "expansion_dp_px": 10,
+            "tp_dp_vs_label_change": 0,
+            "fp_dp_vs_label_t1": 2,
+            "label_change_px": 0
+          },
+          "glacier_fp": {
+            "glacier_pred_px": 0,
+            "total_pred_px": 332,
+            "glacier_fp_frac": 0.0,
+            "glacier_fp_frac_of_roi_pred": 0.0,
+            "roi_pred_water_frac": 0.5068
+          },
+          "gate_passed": true
+        },
+        "0.55": {
+          "extent": {
+            "iou": 0.6837,
+            "precision": 0.9437,
+            "recall": 0.766,
+            "pred_px_in_roi": 71,
+            "label_px_in_roi": 94
+          },
+          "change": {
+            "expansion_px": 6,
+            "tp_vs_label_change": 0,
+            "fp_vs_label_t1": 1,
+            "expansion_dp_px": 10,
+            "tp_dp_vs_label_change": 0,
+            "fp_dp_vs_label_t1": 2,
+            "label_change_px": 0
+          },
+          "glacier_fp": {
+            "glacier_pred_px": 0,
+            "total_pred_px": 317,
+            "glacier_fp_frac": 0.0,
+            "glacier_fp_frac_of_roi_pred": 0.0,
+            "roi_pred_water_frac": 0.4863
+          },
+          "gate_passed": true
+        }
+      },
+      "label_provenance": {
+        "t0": "/home/e0kt/Documents/01_projects/2026/hackathons/hack_26/project/data/processed/imja_gold_label_20240908.tif",
+        "t1": "/home/e0kt/Documents/01_projects/2026/hackathons/hack_26/project/data/processed/imja_gold_label_20240913.tif"
+      },
+      "in_operational_scope": true,
+      "scope_note": "in scope"
+    },
+    {
+      "pair": "monsoon_2024_desc10",
+      "t0": "20240915",
+      "t1": "20240927",
+      "season": "unfrozen",
+      "thresholds": {
+        "0.3": {
+          "extent": {
+            "iou": 0.6797,
+            "precision": 0.9369,
+            "recall": 0.7808,
+            "pred_px_in_roi": 111,
+            "label_px_in_roi": 146
+          },
+          "change": {
+            "expansion_px": 5,
+            "tp_vs_label_change": 0,
+            "fp_vs_label_t1": 0,
+            "expansion_dp_px": 11,
+            "tp_dp_vs_label_change": 2,
+            "fp_dp_vs_label_t1": 2,
+            "label_change_px": 5
+          },
+          "glacier_fp": {
+            "glacier_pred_px": 0,
+            "total_pred_px": 446,
+            "glacier_fp_frac": 0.0,
+            "glacier_fp_frac_of_roi_pred": 0.0,
+            "roi_pred_water_frac": 0.4494
+          },
+          "gate_passed": true
+        },
+        "0.4": {
+          "extent": {
+            "iou": 0.6732,
+            "precision": 0.9364,
+            "recall": 0.774,
+            "pred_px_in_roi": 110,
+            "label_px_in_roi": 146
+          },
+          "change": {
+            "expansion_px": 9,
+            "tp_vs_label_change": 1,
+            "fp_vs_label_t1": 0,
+            "expansion_dp_px": 11,
+            "tp_dp_vs_label_change": 2,
+            "fp_dp_vs_label_t1": 2,
+            "label_change_px": 5
+          },
+          "glacier_fp": {
+            "glacier_pred_px": 0,
+            "total_pred_px": 406,
+            "glacier_fp_frac": 0.0,
+            "glacier_fp_frac_of_roi_pred": 0.0,
+            "roi_pred_water_frac": 0.4453
+          },
+          "gate_passed": true
+        },
+        "0.5": {
+          "extent": {
+            "iou": 0.6623,
+            "precision": 0.9524,
+            "recall": 0.7534,
+            "pred_px_in_roi": 105,
+            "label_px_in_roi": 146
+          },
+          "change": {
+            "expansion_px": 9,
+            "tp_vs_label_change": 1,
+            "fp_vs_label_t1": 0,
+            "expansion_dp_px": 11,
+            "tp_dp_vs_label_change": 2,
+            "fp_dp_vs_label_t1": 2,
+            "label_change_px": 5
+          },
+          "glacier_fp": {
+            "glacier_pred_px": 0,
+            "total_pred_px": 361,
+            "glacier_fp_frac": 0.0,
+            "glacier_fp_frac_of_roi_pred": 0.0,
+            "roi_pred_water_frac": 0.4251
+          },
+          "gate_passed": true
+        },
+        "0.55": {
+          "extent": {
+            "iou": 0.6358,
+            "precision": 0.9505,
+            "recall": 0.7192,
+            "pred_px_in_roi": 101,
+            "label_px_in_roi": 146
+          },
+          "change": {
+            "expansion_px": 7,
+            "tp_vs_label_change": 1,
+            "fp_vs_label_t1": 0,
+            "expansion_dp_px": 11,
+            "tp_dp_vs_label_change": 2,
+            "fp_dp_vs_label_t1": 2,
+            "label_change_px": 5
+          },
+          "glacier_fp": {
+            "glacier_pred_px": 0,
+            "total_pred_px": 346,
+            "glacier_fp_frac": 0.0,
+            "glacier_fp_frac_of_roi_pred": 0.0,
+            "roi_pred_water_frac": 0.4089
+          },
+          "gate_passed": true
+        }
+      },
+      "label_provenance": {
+        "t0": "/home/e0kt/Documents/01_projects/2026/hackathons/hack_26/project/data/processed/imja_gold_label_20240913.tif",
+        "t1": "/home/e0kt/Documents/01_projects/2026/hackathons/hack_26/project/data/processed/imja_gold_label_20240923.tif"
+      },
+      "in_operational_scope": true,
+      "scope_note": "in scope"
+    },
+    {
       "pair": "shoulder",
       "t0": "20251109",
       "t1": "20251121",
@@ -1483,10 +2316,15 @@
   ],
   "verdict": {
     "threshold": "0.3",
-    "pairs_evaluated": 12,
-    "in_scope_pairs_evaluated": 9,
-    "in_scope_pairs_passed": 9,
+    "pairs_evaluated": 19,
+    "in_scope_pairs_evaluated": 15,
+    "in_scope_pairs_passed": 14,
     "out_of_scope_pairs": [
+      {
+        "pair": "monsoon_2024_desc",
+        "note": "season=frozen_shoulder",
+        "gate_passed": false
+      },
       {
         "pair": "shoulder",
         "note": "outside monsoon window (Jun-Sep); season=frozen_shoulder",

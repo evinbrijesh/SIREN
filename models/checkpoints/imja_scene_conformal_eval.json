@@ -5,70 +5,70 @@
   "dropout_rate": 0.1,
   "n_samples": 20,
   "confidence_level": 0.9,
-  "conformal_quantile_pooled": 0.755807,
-  "pooled_coverage_on_calibration": 0.9006,
+  "conformal_quantile_pooled": 0.703198,
+  "pooled_coverage_on_calibration": 0.9004,
   "per_scene": [
     {
       "pair": "monsoon_2025_desc",
       "t1": "20250910",
       "n_labelled_px": 243,
-      "q_star_from_other_scenes": 0.756755,
-      "empirical_coverage": 0.9053,
-      "coverage_error": 0.0053
+      "q_star_from_other_scenes": 0.710453,
+      "empirical_coverage": 0.9424,
+      "coverage_error": 0.0424
     },
     {
       "pair": "monsoon_2025_desc2",
       "t1": "20250922",
       "n_labelled_px": 223,
-      "q_star_from_other_scenes": 0.762738,
-      "empirical_coverage": 0.9148,
-      "coverage_error": 0.0148
+      "q_star_from_other_scenes": 0.706184,
+      "empirical_coverage": 0.9238,
+      "coverage_error": 0.0238
     },
     {
       "pair": "unfrozen_desc",
       "t1": "20260912",
       "n_labelled_px": 221,
-      "q_star_from_other_scenes": 0.778854,
-      "empirical_coverage": 0.9548,
-      "coverage_error": 0.0548
+      "q_star_from_other_scenes": 0.711339,
+      "empirical_coverage": 0.9502,
+      "coverage_error": 0.0502
     },
     {
       "pair": "monsoon_2025_desc3",
       "t1": "20250829",
       "n_labelled_px": 239,
-      "q_star_from_other_scenes": 0.720536,
-      "empirical_coverage": 0.8159,
-      "coverage_error": 0.0841
+      "q_star_from_other_scenes": 0.69254,
+      "empirical_coverage": 0.8452,
+      "coverage_error": 0.0548
     },
     {
       "pair": "unfrozen_desc3",
       "t1": "20260819",
       "n_labelled_px": 165,
-      "q_star_from_other_scenes": 0.766273,
-      "empirical_coverage": 0.9455,
-      "coverage_error": 0.0455
+      "q_star_from_other_scenes": 0.706184,
+      "empirical_coverage": 0.9273,
+      "coverage_error": 0.0273
     },
     {
       "pair": "monsoon_2025_desc4",
       "t1": "20250606",
       "n_labelled_px": 210,
-      "q_star_from_other_scenes": 0.751229,
-      "empirical_coverage": 0.8714,
-      "coverage_error": 0.0286
+      "q_star_from_other_scenes": 0.696101,
+      "empirical_coverage": 0.8524,
+      "coverage_error": 0.0476
     },
     {
       "pair": "monsoon_2025_desc5",
       "t1": "20250618",
       "n_labelled_px": 194,
-      "q_star_from_other_scenes": 0.731199,
-      "empirical_coverage": 0.8299,
-      "coverage_error": 0.0701
+      "q_star_from_other_scenes": 0.698557,
+      "empirical_coverage": 0.8608,
+      "coverage_error": 0.0392
     },
     {
       "pair": "monsoon_2025_desc6",
       "t1": "20250630",
       "n_labelled_px": 215,
-      "q_star_from_other_scenes": 0.766273,
+      "q_star_from_other_scenes": 0.708443,
       "empirical_coverage": 0.9349,
       "coverage_error": 0.0349
     },
@@ -76,30 +76,87 @@
       "pair": "monsoon_2025_desc7",
       "t1": "20250712",
       "n_labelled_px": 212,
-      "q_star_from_other_scenes": 0.765297,
-      "empirical_coverage": 0.9245,
-      "coverage_error": 0.0245
+      "q_star_from_other_scenes": 0.706664,
+      "empirical_coverage": 0.9292,
+      "coverage_error": 0.0292
+    },
+    {
+      "pair": "monsoon_2025_desc8",
+      "t1": "20250724",
+      "n_labelled_px": 180,
+      "q_star_from_other_scenes": 0.700894,
+      "empirical_coverage": 0.8944,
+      "coverage_error": 0.0056
+    },
+    {
+      "pair": "monsoon_2025_desc9",
+      "t1": "20250805",
+      "n_labelled_px": 173,
+      "q_star_from_other_scenes": 0.700894,
+      "empirical_coverage": 0.896,
+      "coverage_error": 0.004
     },
     {
       "pair": "monsoon_2025_desc10",
       "t1": "20250817",
       "n_labelled_px": 90,
-      "q_star_from_other_scenes": 0.754365,
-      "empirical_coverage": 0.8889,
-      "coverage_error": 0.0111
+      "q_star_from_other_scenes": 0.699203,
+      "empirical_coverage": 0.8667,
+      "coverage_error": 0.0333
+    },
+    {
+      "pair": "monsoon_2024_desc4",
+      "t1": "20240717",
+      "n_labelled_px": 109,
+      "q_star_from_other_scenes": 0.706759,
+      "empirical_coverage": 0.9541,
+      "coverage_error": 0.0541
+    },
+    {
+      "pair": "monsoon_2024_desc5",
+      "t1": "20240729",
+      "n_labelled_px": 61,
+      "q_star_from_other_scenes": 0.698557,
+      "empirical_coverage": 0.7869,
+      "coverage_error": 0.1131
+    },
+    {
+      "pair": "monsoon_2024_desc8",
+      "t1": "20240903",
+      "n_labelled_px": 244,
+      "q_star_from_other_scenes": 0.703198,
+      "empirical_coverage": 0.8975,
+      "coverage_error": 0.0025
+    },
+    {
+      "pair": "monsoon_2024_desc9",
+      "t1": "20240915",
+      "n_labelled_px": 146,
+      "q_star_from_other_scenes": 0.70534,
+      "empirical_coverage": 0.9247,
+      "coverage_error": 0.0247
+    },
+    {
+      "pair": "monsoon_2024_desc10",
+      "t1": "20240927",
+      "n_labelled_px": 247,
+      "q_star_from_other_scenes": 0.698557,
+      "empirical_coverage": 0.8704,
+      "coverage_error": 0.0296
     }
   ],
-  "n_scenes": 10,
-  "min_scene_coverage": 0.8159,
-  "max_scene_coverage": 0.9548,
+  "n_scenes": 17,
+  "min_scene_coverage": 0.7869,
+  "max_scene_coverage": 0.9541,
   "gate_passed": false,
   "gate_criterion": "per-scene LOSO coverage within \u00b10.05 of nominal 0.9 on \u22653 held-out Imja-area scenes (DL_PRIMARY_ROADMAP Level 2.2)",
   "split": "leave-one-scene-out \u2014 no scene contributes pixels to its own conformal quantile",
   "label_semantics": "gold S2-SCL/analyst water masks sampled to the SAR grid; coverage is vs those labels on labelled pixels only",
   "caveats": [
     "Labelled pixels within a scene are spatially correlated \u2014 effective sample size \u226a pixel count; per-scene coverage is the honest unit.",
-    "10 scenes is still a small calibration set \u2014 coverage dispersion across a larger scene set is unmeasured."
+    "17 scenes is still a small calibration set \u2014 coverage dispersion across a larger scene set is unmeasured."
   ],
   "seed": 42,
-  "elapsed_seconds": 3840.8
+  "device": "cuda",
+  "elapsed_seconds": 451.1
 }

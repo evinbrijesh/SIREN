@@ -128,6 +128,7 @@ def run_scene_conformal(
     confidence_level: float = 0.90,
     seed: int = 42,
     dropout: float = 0.10,
+    device: str = "cpu",
     out_path: Path | None = None,
 ) -> dict:
     """Leave-one-scene-out conformal coverage on in-scope gold scenes."""
@@ -146,7 +147,7 @@ def run_scene_conformal(
         }
 
     engine = ChangeDetectionEngine(
-        weights_path=checkpoint, dropout=dropout
+        weights_path=checkpoint, dropout=dropout, device=device
     )
     if not engine.is_ready:
         raise RuntimeError(f"checkpoint {checkpoint} failed to load")
@@ -255,6 +256,7 @@ def run_scene_conformal(
             "unmeasured.",
         ],
         "seed": seed,
+        "device": device,
         "elapsed_seconds": round(time.time() - t_start, 1),
     }
 
@@ -294,6 +296,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dropout", type=float, default=0.10)
     ap.add_argument("--confidence-level", type=float, default=0.90)
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--device", default="cpu",
+                    help="torch device (cpu|cuda) — recorded in the report; "
+                         "dropout draws are device-dependent")
     ap.add_argument("--out", type=Path, default=REPORT_OUT)
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
@@ -304,6 +309,7 @@ def main(argv: list[str] | None = None) -> int:
         confidence_level=args.confidence_level,
         seed=args.seed,
         dropout=args.dropout,
+        device=args.device,
         out_path=args.out,
     )
     print(json.dumps({
