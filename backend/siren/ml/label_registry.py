@@ -341,7 +341,20 @@ PAIRS: dict[str, dict[str, Any]] = {
             "Late-July 2024 pair. t1 GOLD via S2 2024-07-30 RVL (+1d): "
             "liquid, thin coverage (10.3% ROI — west-end + east-tip "
             "slivers), 2313 water px inside inventory+150m. With the "
-            "07-15 t0 label this pair is gold-complete."
+            "07-15 t0 label this pair is gold-complete. DIAGNOSIS "
+            "2026-09-29 (sole in-scope operational-gate miss, IoU 0.14 "
+            "/ P 0.50 @ tau=0.3 on 61 labelled px): NOT a 2024 domain "
+            "gap — VV −19.1 dB over the inventory polygon is "
+            "in-distribution (darker than passing desc4/desc8), and "
+            "same-year siblings pass. The VV dark band on 07-29 is "
+            "spatially thinner — the lake was still filling after the "
+            "~2-week-late 2024 melt — and the model's mean_p tracks the "
+            "narrower signature proportionally (polygon mean_p 0.37 vs "
+            "desc9's 0.67). Metric-fragile scene: 18 labelled water px "
+            "all on shoreline slivers where p sits near tau; glacier "
+            "FP 0%. Also the conformal under-coverer (0.787 fixed-width) "
+            "— and its mean σ is LOW (0.109), so MC σ does not flag "
+            "confident boundary-placement imprecision; known limitation."
         ),
     },
     "monsoon_2024_desc6": {
