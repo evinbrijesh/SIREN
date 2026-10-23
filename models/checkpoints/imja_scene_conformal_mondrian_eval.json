@@ -1,0 +1,2222 @@
+{
+  "method": "split_conformal_mc_dropout_sigma_mondrian_loso",
+  "mode": "analyze_from_npz",
+  "scores_npz": "imja_scene_conformal_mondrian_scores.npz",
+  "confidence_level": 0.9,
+  "sigma_eps": 0.001,
+  "per_scene": [
+    {
+      "pair": "monsoon_2025_desc",
+      "n_labelled_px": 243,
+      "fixed_width": {
+        "q_star_from_other_scenes": 0.710453,
+        "empirical_coverage": 0.9424
+      },
+      "sigma_normalized": {
+        "q_star_from_other_scenes": 2.835579,
+        "empirical_coverage": 0.9424
+      },
+      "fixed_width_in_band": true,
+      "sigma_normalized_in_band": true,
+      "mondrian_sigma_scene_k2": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.019185
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1596,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.852921,
+        "empirical_coverage": 0.9424
+      },
+      "mondrian_sigma_scene_k2_in_band": true,
+      "mondrian_sigma_scene_k3": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.018906,
+          0.019789
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 983,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 3.097929,
+        "empirical_coverage": 0.9465
+      },
+      "mondrian_sigma_scene_k3_in_band": true,
+      "mondrian_prob_scene_k2": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.015108
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1567,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 3.097933,
+        "empirical_coverage": 0.9465
+      },
+      "mondrian_prob_scene_k2_in_band": true,
+      "mondrian_prob_scene_k3": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.014906,
+          0.01575
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 930,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 3.077502,
+        "empirical_coverage": 0.9465
+      },
+      "mondrian_prob_scene_k3_in_band": true,
+      "mondrian_sigma_predwater_k2": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.312852
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1296,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.666099,
+        "empirical_coverage": 0.9342
+      },
+      "mondrian_sigma_predwater_k2_in_band": true,
+      "mondrian_sigma_predwater_k3": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.31015,
+          0.313432
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 765,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.236069,
+        "empirical_coverage": 0.8889
+      },
+      "mondrian_sigma_predwater_k3_in_band": true,
+      "mondrian_prob_predwater_k2": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.550203
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1145,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.568362,
+        "empirical_coverage": 0.93
+      },
+      "mondrian_prob_predwater_k2_in_band": true,
+      "mondrian_prob_predwater_k3": {
+        "bin_index": 2,
+        "bin_edges": [
+          0.549195,
+          0.550959
+        ],
+        "n_bin_cal_scenes": 6,
+        "n_bin_cal_px": 863,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.583778,
+        "empirical_coverage": 0.93
+      },
+      "mondrian_prob_predwater_k3_in_band": true
+    },
+    {
+      "pair": "monsoon_2025_desc2",
+      "n_labelled_px": 223,
+      "fixed_width": {
+        "q_star_from_other_scenes": 0.706184,
+        "empirical_coverage": 0.9238
+      },
+      "sigma_normalized": {
+        "q_star_from_other_scenes": 2.786411,
+        "empirical_coverage": 0.9238
+      },
+      "fixed_width_in_band": true,
+      "sigma_normalized_in_band": true,
+      "mondrian_sigma_scene_k2": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.019185
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1616,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.767338,
+        "empirical_coverage": 0.9238
+      },
+      "mondrian_sigma_scene_k2_in_band": true,
+      "mondrian_sigma_scene_k3": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.018391,
+          0.019789
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 1011,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 3.489764,
+        "empirical_coverage": 0.9462
+      },
+      "mondrian_sigma_scene_k3_in_band": true,
+      "mondrian_prob_scene_k2": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.014993
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1383,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.751254,
+        "empirical_coverage": 0.9238
+      },
+      "mondrian_prob_scene_k2_in_band": true,
+      "mondrian_prob_scene_k3": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.014813,
+          0.01575
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 1011,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 3.489764,
+        "empirical_coverage": 0.9462
+      },
+      "mondrian_prob_scene_k3_in_band": true,
+      "mondrian_sigma_predwater_k2": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.312661
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1316,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.58992,
+        "empirical_coverage": 0.9103
+      },
+      "mondrian_sigma_predwater_k2_in_band": true,
+      "mondrian_sigma_predwater_k3": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.309916,
+          0.313432
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 788,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 3.219338,
+        "empirical_coverage": 0.9462
+      },
+      "mondrian_sigma_predwater_k3_in_band": true,
+      "mondrian_prob_predwater_k2": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.550755
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1734,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 3.340464,
+        "empirical_coverage": 0.9462
+      },
+      "mondrian_prob_predwater_k2_in_band": true,
+      "mondrian_prob_predwater_k3": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.549495,
+          0.55195
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 1070,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 3.124082,
+        "empirical_coverage": 0.9417
+      },
+      "mondrian_prob_predwater_k3_in_band": true
+    },
+    {
+      "pair": "unfrozen_desc",
+      "n_labelled_px": 221,
+      "fixed_width": {
+        "q_star_from_other_scenes": 0.711339,
+        "empirical_coverage": 0.9502
+      },
+      "sigma_normalized": {
+        "q_star_from_other_scenes": 2.844447,
+        "empirical_coverage": 0.9502
+      },
+      "fixed_width_in_band": false,
+      "sigma_normalized_in_band": false,
+      "mondrian_sigma_scene_k2": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.019027
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1356,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 3.124727,
+        "empirical_coverage": 0.9593
+      },
+      "mondrian_sigma_scene_k2_in_band": false,
+      "mondrian_sigma_scene_k3": {
+        "bin_index": 2,
+        "bin_edges": [
+          0.018391,
+          0.019472
+        ],
+        "n_bin_cal_scenes": 6,
+        "n_bin_cal_px": 932,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 3.084102,
+        "empirical_coverage": 0.9593
+      },
+      "mondrian_sigma_scene_k3_in_band": false,
+      "mondrian_prob_scene_k2": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.014993
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1385,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.814989,
+        "empirical_coverage": 0.9502
+      },
+      "mondrian_prob_scene_k2_in_band": false,
+      "mondrian_prob_scene_k3": {
+        "bin_index": 2,
+        "bin_edges": [
+          0.014813,
+          0.015337
+        ],
+        "n_bin_cal_scenes": 6,
+        "n_bin_cal_px": 961,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.71677,
+        "empirical_coverage": 0.9502
+      },
+      "mondrian_prob_scene_k3_in_band": false,
+      "mondrian_sigma_predwater_k2": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.312852
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1318,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.694018,
+        "empirical_coverage": 0.9502
+      },
+      "mondrian_sigma_predwater_k2_in_band": false,
+      "mondrian_sigma_predwater_k3": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.31015,
+          0.313432
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 787,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.414649,
+        "empirical_coverage": 0.9457
+      },
+      "mondrian_sigma_predwater_k3_in_band": true,
+      "mondrian_prob_predwater_k2": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.550203
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1167,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.611133,
+        "empirical_coverage": 0.9457
+      },
+      "mondrian_prob_predwater_k2_in_band": true,
+      "mondrian_prob_predwater_k3": {
+        "bin_index": 2,
+        "bin_edges": [
+          0.549195,
+          0.550959
+        ],
+        "n_bin_cal_scenes": 6,
+        "n_bin_cal_px": 885,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.644695,
+        "empirical_coverage": 0.9457
+      },
+      "mondrian_prob_predwater_k3_in_band": true
+    },
+    {
+      "pair": "monsoon_2025_desc3",
+      "n_labelled_px": 239,
+      "fixed_width": {
+        "q_star_from_other_scenes": 0.69254,
+        "empirical_coverage": 0.8452
+      },
+      "sigma_normalized": {
+        "q_star_from_other_scenes": 2.710741,
+        "empirical_coverage": 0.8577
+      },
+      "fixed_width_in_band": false,
+      "sigma_normalized_in_band": true,
+      "mondrian_sigma_scene_k2": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.019185
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1600,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.567512,
+        "empirical_coverage": 0.8494
+      },
+      "mondrian_sigma_scene_k2_in_band": false,
+      "mondrian_sigma_scene_k3": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.018906,
+          0.019789
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 987,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.589909,
+        "empirical_coverage": 0.8536
+      },
+      "mondrian_sigma_scene_k3_in_band": true,
+      "mondrian_prob_scene_k2": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.015108
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1571,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.753282,
+        "empirical_coverage": 0.8577
+      },
+      "mondrian_prob_scene_k2_in_band": true,
+      "mondrian_prob_scene_k3": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.014906,
+          0.01575
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 934,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.458091,
+        "empirical_coverage": 0.8452
+      },
+      "mondrian_prob_scene_k3_in_band": false,
+      "mondrian_sigma_predwater_k2": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.312214
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1617,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.846016,
+        "empirical_coverage": 0.8619
+      },
+      "mondrian_sigma_predwater_k2_in_band": true,
+      "mondrian_sigma_predwater_k3": {
+        "bin_index": 2,
+        "bin_edges": [
+          0.309916,
+          0.313324
+        ],
+        "n_bin_cal_scenes": 6,
+        "n_bin_cal_px": 1150,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.969308,
+        "empirical_coverage": 0.8745
+      },
+      "mondrian_sigma_predwater_k3_in_band": true,
+      "mondrian_prob_predwater_k2": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.550755
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1718,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 3.029685,
+        "empirical_coverage": 0.8787
+      },
+      "mondrian_prob_predwater_k2_in_band": true,
+      "mondrian_prob_predwater_k3": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.549495,
+          0.55195
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 1054,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.83557,
+        "empirical_coverage": 0.8619
+      },
+      "mondrian_prob_predwater_k3_in_band": true
+    },
+    {
+      "pair": "unfrozen_desc3",
+      "n_labelled_px": 165,
+      "fixed_width": {
+        "q_star_from_other_scenes": 0.706184,
+        "empirical_coverage": 0.9273
+      },
+      "sigma_normalized": {
+        "q_star_from_other_scenes": 2.787522,
+        "empirical_coverage": 0.9273
+      },
+      "fixed_width_in_band": true,
+      "sigma_normalized_in_band": true,
+      "mondrian_sigma_scene_k2": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.019027
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1412,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.952357,
+        "empirical_coverage": 0.9333
+      },
+      "mondrian_sigma_scene_k2_in_band": true,
+      "mondrian_sigma_scene_k3": {
+        "bin_index": 2,
+        "bin_edges": [
+          0.018391,
+          0.019472
+        ],
+        "n_bin_cal_scenes": 6,
+        "n_bin_cal_px": 988,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.910899,
+        "empirical_coverage": 0.9333
+      },
+      "mondrian_sigma_scene_k3_in_band": true,
+      "mondrian_prob_scene_k2": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.014993
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1441,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.736625,
+        "empirical_coverage": 0.9273
+      },
+      "mondrian_prob_scene_k2_in_band": true,
+      "mondrian_prob_scene_k3": {
+        "bin_index": 2,
+        "bin_edges": [
+          0.014813,
+          0.015337
+        ],
+        "n_bin_cal_scenes": 6,
+        "n_bin_cal_px": 1017,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.638176,
+        "empirical_coverage": 0.9212
+      },
+      "mondrian_prob_scene_k3_in_band": true,
+      "mondrian_sigma_predwater_k2": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.312852
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1374,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.602979,
+        "empirical_coverage": 0.9212
+      },
+      "mondrian_sigma_predwater_k2_in_band": true,
+      "mondrian_sigma_predwater_k3": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.31015,
+          0.313432
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 843,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.2756,
+        "empirical_coverage": 0.9152
+      },
+      "mondrian_sigma_predwater_k3_in_band": true,
+      "mondrian_prob_predwater_k2": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.550203
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1223,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.437558,
+        "empirical_coverage": 0.9152
+      },
+      "mondrian_prob_predwater_k2_in_band": true,
+      "mondrian_prob_predwater_k3": {
+        "bin_index": 2,
+        "bin_edges": [
+          0.549195,
+          0.550959
+        ],
+        "n_bin_cal_scenes": 6,
+        "n_bin_cal_px": 941,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.461467,
+        "empirical_coverage": 0.9152
+      },
+      "mondrian_prob_predwater_k3_in_band": true
+    },
+    {
+      "pair": "monsoon_2025_desc4",
+      "n_labelled_px": 210,
+      "fixed_width": {
+        "q_star_from_other_scenes": 0.696101,
+        "empirical_coverage": 0.8524
+      },
+      "sigma_normalized": {
+        "q_star_from_other_scenes": 2.716203,
+        "empirical_coverage": 0.8667
+      },
+      "fixed_width_in_band": true,
+      "sigma_normalized_in_band": true,
+      "mondrian_sigma_scene_k2": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.019027
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1367,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.768694,
+        "empirical_coverage": 0.8667
+      },
+      "mondrian_sigma_scene_k2_in_band": true,
+      "mondrian_sigma_scene_k3": {
+        "bin_index": 2,
+        "bin_edges": [
+          0.018391,
+          0.019472
+        ],
+        "n_bin_cal_scenes": 6,
+        "n_bin_cal_px": 943,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.662788,
+        "empirical_coverage": 0.8619
+      },
+      "mondrian_sigma_scene_k3_in_band": true,
+      "mondrian_prob_scene_k2": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.014993
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1396,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.580349,
+        "empirical_coverage": 0.8619
+      },
+      "mondrian_prob_scene_k2_in_band": true,
+      "mondrian_prob_scene_k3": {
+        "bin_index": 2,
+        "bin_edges": [
+          0.014813,
+          0.015337
+        ],
+        "n_bin_cal_scenes": 6,
+        "n_bin_cal_px": 972,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.39063,
+        "empirical_coverage": 0.8476
+      },
+      "mondrian_prob_scene_k3_in_band": false,
+      "mondrian_sigma_predwater_k2": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.312214
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1646,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.869476,
+        "empirical_coverage": 0.8714
+      },
+      "mondrian_sigma_predwater_k2_in_band": true,
+      "mondrian_sigma_predwater_k3": {
+        "bin_index": 2,
+        "bin_edges": [
+          0.309916,
+          0.313324
+        ],
+        "n_bin_cal_scenes": 6,
+        "n_bin_cal_px": 1179,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.971153,
+        "empirical_coverage": 0.8762
+      },
+      "mondrian_sigma_predwater_k3_in_band": true,
+      "mondrian_prob_predwater_k2": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.550755
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1747,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 3.030064,
+        "empirical_coverage": 0.8762
+      },
+      "mondrian_prob_predwater_k2_in_band": true,
+      "mondrian_prob_predwater_k3": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.549495,
+          0.55195
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 1083,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.865803,
+        "empirical_coverage": 0.8714
+      },
+      "mondrian_prob_predwater_k3_in_band": true
+    },
+    {
+      "pair": "monsoon_2025_desc5",
+      "n_labelled_px": 194,
+      "fixed_width": {
+        "q_star_from_other_scenes": 0.698557,
+        "empirical_coverage": 0.8608
+      },
+      "sigma_normalized": {
+        "q_star_from_other_scenes": 2.715252,
+        "empirical_coverage": 0.8557
+      },
+      "fixed_width_in_band": true,
+      "sigma_normalized_in_band": true,
+      "mondrian_sigma_scene_k2": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.019027
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1383,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.751254,
+        "empirical_coverage": 0.8557
+      },
+      "mondrian_sigma_scene_k2_in_band": true,
+      "mondrian_sigma_scene_k3": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.018391,
+          0.019789
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 1040,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.935921,
+        "empirical_coverage": 0.866
+      },
+      "mondrian_sigma_scene_k3_in_band": true,
+      "mondrian_prob_scene_k2": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.015108
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1616,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.767338,
+        "empirical_coverage": 0.8557
+      },
+      "mondrian_prob_scene_k2_in_band": true,
+      "mondrian_prob_scene_k3": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.014906,
+          0.01575
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 979,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.548679,
+        "empirical_coverage": 0.8505
+      },
+      "mondrian_prob_scene_k3_in_band": true,
+      "mondrian_sigma_predwater_k2": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.312214
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1662,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.852925,
+        "empirical_coverage": 0.8608
+      },
+      "mondrian_sigma_predwater_k2_in_band": true,
+      "mondrian_sigma_predwater_k3": {
+        "bin_index": 2,
+        "bin_edges": [
+          0.309916,
+          0.313324
+        ],
+        "n_bin_cal_scenes": 6,
+        "n_bin_cal_px": 1195,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.969307,
+        "empirical_coverage": 0.866
+      },
+      "mondrian_sigma_predwater_k3_in_band": true,
+      "mondrian_prob_predwater_k2": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.550755
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1763,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.977158,
+        "empirical_coverage": 0.866
+      },
+      "mondrian_prob_predwater_k2_in_band": true,
+      "mondrian_prob_predwater_k3": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.549495,
+          0.55195
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 1099,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.844443,
+        "empirical_coverage": 0.8608
+      },
+      "mondrian_prob_predwater_k3_in_band": true
+    },
+    {
+      "pair": "monsoon_2025_desc6",
+      "n_labelled_px": 215,
+      "fixed_width": {
+        "q_star_from_other_scenes": 0.708443,
+        "empirical_coverage": 0.9349
+      },
+      "sigma_normalized": {
+        "q_star_from_other_scenes": 2.80046,
+        "empirical_coverage": 0.9302
+      },
+      "fixed_width_in_band": true,
+      "sigma_normalized_in_band": true,
+      "mondrian_sigma_scene_k2": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.019185
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1624,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.775142,
+        "empirical_coverage": 0.9302
+      },
+      "mondrian_sigma_scene_k2_in_band": true,
+      "mondrian_sigma_scene_k3": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.018906,
+          0.019789
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 1011,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.971138,
+        "empirical_coverage": 0.9349
+      },
+      "mondrian_sigma_scene_k3_in_band": true,
+      "mondrian_prob_scene_k2": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.015108
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1595,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 3.026249,
+        "empirical_coverage": 0.9349
+      },
+      "mondrian_prob_scene_k2_in_band": true,
+      "mondrian_prob_scene_k3": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.014906,
+          0.01575
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 958,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.9055,
+        "empirical_coverage": 0.9302
+      },
+      "mondrian_prob_scene_k3_in_band": true,
+      "mondrian_sigma_predwater_k2": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.312214
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1641,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 3.024885,
+        "empirical_coverage": 0.9349
+      },
+      "mondrian_sigma_predwater_k2_in_band": true,
+      "mondrian_sigma_predwater_k3": {
+        "bin_index": 2,
+        "bin_edges": [
+          0.309916,
+          0.313324
+        ],
+        "n_bin_cal_scenes": 6,
+        "n_bin_cal_px": 1174,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 3.281437,
+        "empirical_coverage": 0.9349
+      },
+      "mondrian_sigma_predwater_k3_in_band": true,
+      "mondrian_prob_predwater_k2": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.550755
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1742,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 3.275881,
+        "empirical_coverage": 0.9349
+      },
+      "mondrian_prob_predwater_k2_in_band": true,
+      "mondrian_prob_predwater_k3": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.549495,
+          0.55195
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 1078,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 3.097923,
+        "empirical_coverage": 0.9349
+      },
+      "mondrian_prob_predwater_k3_in_band": true
+    },
+    {
+      "pair": "monsoon_2025_desc7",
+      "n_labelled_px": 212,
+      "fixed_width": {
+        "q_star_from_other_scenes": 0.706664,
+        "empirical_coverage": 0.9292
+      },
+      "sigma_normalized": {
+        "q_star_from_other_scenes": 2.773863,
+        "empirical_coverage": 0.9198
+      },
+      "fixed_width_in_band": true,
+      "sigma_normalized_in_band": true,
+      "mondrian_sigma_scene_k2": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.019027
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1365,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.935903,
+        "empirical_coverage": 0.9198
+      },
+      "mondrian_sigma_scene_k2_in_band": true,
+      "mondrian_sigma_scene_k3": {
+        "bin_index": 2,
+        "bin_edges": [
+          0.018391,
+          0.019472
+        ],
+        "n_bin_cal_scenes": 6,
+        "n_bin_cal_px": 941,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.894055,
+        "empirical_coverage": 0.9198
+      },
+      "mondrian_sigma_scene_k3_in_band": true,
+      "mondrian_prob_scene_k2": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.014993
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1394,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.725142,
+        "empirical_coverage": 0.9151
+      },
+      "mondrian_prob_scene_k2_in_band": true,
+      "mondrian_prob_scene_k3": {
+        "bin_index": 2,
+        "bin_edges": [
+          0.014813,
+          0.015337
+        ],
+        "n_bin_cal_scenes": 6,
+        "n_bin_cal_px": 970,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.605852,
+        "empirical_coverage": 0.9151
+      },
+      "mondrian_prob_scene_k3_in_band": true,
+      "mondrian_sigma_predwater_k2": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.312214
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1644,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 3.008676,
+        "empirical_coverage": 0.9292
+      },
+      "mondrian_sigma_predwater_k2_in_band": true,
+      "mondrian_sigma_predwater_k3": {
+        "bin_index": 2,
+        "bin_edges": [
+          0.309916,
+          0.313324
+        ],
+        "n_bin_cal_scenes": 6,
+        "n_bin_cal_px": 1177,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 3.281211,
+        "empirical_coverage": 0.934
+      },
+      "mondrian_sigma_predwater_k3_in_band": true,
+      "mondrian_prob_predwater_k2": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.550755
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1745,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 3.275879,
+        "empirical_coverage": 0.934
+      },
+      "mondrian_prob_predwater_k2_in_band": true,
+      "mondrian_prob_predwater_k3": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.549495,
+          0.55195
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 1081,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 3.044367,
+        "empirical_coverage": 0.934
+      },
+      "mondrian_prob_predwater_k3_in_band": true
+    },
+    {
+      "pair": "monsoon_2025_desc8",
+      "n_labelled_px": 180,
+      "fixed_width": {
+        "q_star_from_other_scenes": 0.700894,
+        "empirical_coverage": 0.8944
+      },
+      "sigma_normalized": {
+        "q_star_from_other_scenes": 2.720214,
+        "empirical_coverage": 0.8722
+      },
+      "fixed_width_in_band": true,
+      "sigma_normalized_in_band": true,
+      "mondrian_sigma_scene_k2": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.019027
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1397,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.814097,
+        "empirical_coverage": 0.8833
+      },
+      "mondrian_sigma_scene_k2_in_band": true,
+      "mondrian_sigma_scene_k3": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.018391,
+          0.019789
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 1054,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 3.026242,
+        "empirical_coverage": 0.8889
+      },
+      "mondrian_sigma_scene_k3_in_band": true,
+      "mondrian_prob_scene_k2": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.014993
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1426,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.63818,
+        "empirical_coverage": 0.8667
+      },
+      "mondrian_prob_scene_k2_in_band": true,
+      "mondrian_prob_scene_k3": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.014813,
+          0.01575
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 1054,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 3.026242,
+        "empirical_coverage": 0.8889
+      },
+      "mondrian_prob_scene_k3_in_band": true,
+      "mondrian_sigma_predwater_k2": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.312852
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1359,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.436684,
+        "empirical_coverage": 0.8611
+      },
+      "mondrian_sigma_predwater_k2_in_band": true,
+      "mondrian_sigma_predwater_k3": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.31015,
+          0.313432
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 828,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.033013,
+        "empirical_coverage": 0.8222
+      },
+      "mondrian_sigma_predwater_k3_in_band": false,
+      "mondrian_prob_predwater_k2": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.550203
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1208,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.304417,
+        "empirical_coverage": 0.85
+      },
+      "mondrian_prob_predwater_k2_in_band": false,
+      "mondrian_prob_predwater_k3": {
+        "bin_index": 2,
+        "bin_edges": [
+          0.549195,
+          0.550959
+        ],
+        "n_bin_cal_scenes": 6,
+        "n_bin_cal_px": 926,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.277753,
+        "empirical_coverage": 0.85
+      },
+      "mondrian_prob_predwater_k3_in_band": false
+    },
+    {
+      "pair": "monsoon_2025_desc9",
+      "n_labelled_px": 173,
+      "fixed_width": {
+        "q_star_from_other_scenes": 0.700894,
+        "empirical_coverage": 0.896
+      },
+      "sigma_normalized": {
+        "q_star_from_other_scenes": 2.722061,
+        "empirical_coverage": 0.8786
+      },
+      "fixed_width_in_band": true,
+      "sigma_normalized_in_band": true,
+      "mondrian_sigma_scene_k2": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.019185
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1666,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.646979,
+        "empirical_coverage": 0.8728
+      },
+      "mondrian_sigma_scene_k2_in_band": true,
+      "mondrian_sigma_scene_k3": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.018906,
+          0.019789
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 1053,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.694986,
+        "empirical_coverage": 0.8728
+      },
+      "mondrian_sigma_scene_k3_in_band": true,
+      "mondrian_prob_scene_k2": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.015108
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1637,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.83635,
+        "empirical_coverage": 0.8786
+      },
+      "mondrian_prob_scene_k2_in_band": true,
+      "mondrian_prob_scene_k3": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.014906,
+          0.01575
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 1000,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.65491,
+        "empirical_coverage": 0.8728
+      },
+      "mondrian_prob_scene_k3_in_band": true,
+      "mondrian_sigma_predwater_k2": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.312214
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1683,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.893569,
+        "empirical_coverage": 0.8786
+      },
+      "mondrian_sigma_predwater_k2_in_band": true,
+      "mondrian_sigma_predwater_k3": {
+        "bin_index": 2,
+        "bin_edges": [
+          0.309916,
+          0.313324
+        ],
+        "n_bin_cal_scenes": 6,
+        "n_bin_cal_px": 1216,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 3.008668,
+        "empirical_coverage": 0.8786
+      },
+      "mondrian_sigma_predwater_k3_in_band": true,
+      "mondrian_prob_predwater_k2": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.550304
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1215,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.353514,
+        "empirical_coverage": 0.8728
+      },
+      "mondrian_prob_predwater_k2_in_band": true,
+      "mondrian_prob_predwater_k3": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.549195,
+          0.55195
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 905,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.767335,
+        "empirical_coverage": 0.8786
+      },
+      "mondrian_prob_predwater_k3_in_band": true
+    },
+    {
+      "pair": "monsoon_2025_desc10",
+      "n_labelled_px": 90,
+      "fixed_width": {
+        "q_star_from_other_scenes": 0.699203,
+        "empirical_coverage": 0.8667
+      },
+      "sigma_normalized": {
+        "q_star_from_other_scenes": 2.751172,
+        "empirical_coverage": 0.8889
+      },
+      "fixed_width_in_band": true,
+      "sigma_normalized_in_band": true,
+      "mondrian_sigma_scene_k2": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.019027
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1487,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.894055,
+        "empirical_coverage": 0.9
+      },
+      "mondrian_sigma_scene_k2_in_band": true,
+      "mondrian_sigma_scene_k3": {
+        "bin_index": 2,
+        "bin_edges": [
+          0.018391,
+          0.019472
+        ],
+        "n_bin_cal_scenes": 6,
+        "n_bin_cal_px": 1063,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.754666,
+        "empirical_coverage": 0.9
+      },
+      "mondrian_sigma_scene_k3_in_band": true,
+      "mondrian_prob_scene_k2": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.014993
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1516,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.703908,
+        "empirical_coverage": 0.8778
+      },
+      "mondrian_prob_scene_k2_in_band": true,
+      "mondrian_prob_scene_k3": {
+        "bin_index": 2,
+        "bin_edges": [
+          0.014813,
+          0.015337
+        ],
+        "n_bin_cal_scenes": 6,
+        "n_bin_cal_px": 1092,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.495937,
+        "empirical_coverage": 0.8667
+      },
+      "mondrian_prob_scene_k3_in_band": true,
+      "mondrian_sigma_predwater_k2": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.312852
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1449,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.495937,
+        "empirical_coverage": 0.8667
+      },
+      "mondrian_sigma_predwater_k2_in_band": true,
+      "mondrian_sigma_predwater_k3": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.31015,
+          0.313432
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 918,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.234986,
+        "empirical_coverage": 0.8556
+      },
+      "mondrian_sigma_predwater_k3_in_band": true,
+      "mondrian_prob_predwater_k2": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.550203
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1298,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.403261,
+        "empirical_coverage": 0.8667
+      },
+      "mondrian_prob_predwater_k2_in_band": true,
+      "mondrian_prob_predwater_k3": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.549195,
+          0.55195
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 988,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.936486,
+        "empirical_coverage": 0.9
+      },
+      "mondrian_prob_predwater_k3_in_band": true
+    },
+    {
+      "pair": "monsoon_2024_desc4",
+      "n_labelled_px": 109,
+      "fixed_width": {
+        "q_star_from_other_scenes": 0.706759,
+        "empirical_coverage": 0.9541
+      },
+      "sigma_normalized": {
+        "q_star_from_other_scenes": 2.800462,
+        "empirical_coverage": 0.9633
+      },
+      "fixed_width_in_band": false,
+      "sigma_normalized_in_band": false,
+      "mondrian_sigma_scene_k2": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.019185
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1730,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.775149,
+        "empirical_coverage": 0.9633
+      },
+      "mondrian_sigma_scene_k2_in_band": false,
+      "mondrian_sigma_scene_k3": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.018906,
+          0.019789
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 1117,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.971121,
+        "empirical_coverage": 0.9633
+      },
+      "mondrian_sigma_scene_k3_in_band": false,
+      "mondrian_prob_scene_k2": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.015108
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1701,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 3.00868,
+        "empirical_coverage": 0.9633
+      },
+      "mondrian_prob_scene_k2_in_band": false,
+      "mondrian_prob_scene_k3": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.014906,
+          0.01575
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 1064,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.900573,
+        "empirical_coverage": 0.9633
+      },
+      "mondrian_prob_scene_k3_in_band": false,
+      "mondrian_sigma_predwater_k2": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.312852
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1430,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.638184,
+        "empirical_coverage": 0.9633
+      },
+      "mondrian_sigma_predwater_k2_in_band": false,
+      "mondrian_sigma_predwater_k3": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.31015,
+          0.313432
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 899,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.325914,
+        "empirical_coverage": 0.945
+      },
+      "mondrian_sigma_predwater_k3_in_band": true,
+      "mondrian_prob_predwater_k2": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.550203
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1279,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.481288,
+        "empirical_coverage": 0.9541
+      },
+      "mondrian_prob_predwater_k2_in_band": false,
+      "mondrian_prob_predwater_k3": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.549195,
+          0.55195
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 969,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 3.153932,
+        "empirical_coverage": 0.9725
+      },
+      "mondrian_prob_predwater_k3_in_band": false
+    },
+    {
+      "pair": "monsoon_2024_desc5",
+      "n_labelled_px": 61,
+      "fixed_width": {
+        "q_star_from_other_scenes": 0.698557,
+        "empirical_coverage": 0.7869
+      },
+      "sigma_normalized": {
+        "q_star_from_other_scenes": 2.725149,
+        "empirical_coverage": 0.8525
+      },
+      "fixed_width_in_band": false,
+      "sigma_normalized_in_band": true,
+      "mondrian_sigma_scene_k2": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.019027
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1516,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.814101,
+        "empirical_coverage": 0.8525
+      },
+      "mondrian_sigma_scene_k2_in_band": true,
+      "mondrian_sigma_scene_k3": {
+        "bin_index": 2,
+        "bin_edges": [
+          0.018391,
+          0.019472
+        ],
+        "n_bin_cal_scenes": 6,
+        "n_bin_cal_px": 1092,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.716771,
+        "empirical_coverage": 0.8525
+      },
+      "mondrian_sigma_scene_k3_in_band": true,
+      "mondrian_prob_scene_k2": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.014993
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1545,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.64808,
+        "empirical_coverage": 0.8197
+      },
+      "mondrian_prob_scene_k2_in_band": false,
+      "mondrian_prob_scene_k3": {
+        "bin_index": 2,
+        "bin_edges": [
+          0.014813,
+          0.015337
+        ],
+        "n_bin_cal_scenes": 6,
+        "n_bin_cal_px": 1121,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.478142,
+        "empirical_coverage": 0.7869
+      },
+      "mondrian_prob_scene_k3_in_band": false,
+      "mondrian_sigma_predwater_k2": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.312852
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1478,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.453449,
+        "empirical_coverage": 0.7869
+      },
+      "mondrian_sigma_predwater_k2_in_band": false,
+      "mondrian_sigma_predwater_k3": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.309916,
+          0.313432
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 950,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.869474,
+        "empirical_coverage": 0.8525
+      },
+      "mondrian_sigma_predwater_k3_in_band": true,
+      "mondrian_prob_predwater_k2": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.550203
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1327,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.341857,
+        "empirical_coverage": 0.7869
+      },
+      "mondrian_prob_predwater_k2_in_band": false,
+      "mondrian_prob_predwater_k3": {
+        "bin_index": 2,
+        "bin_edges": [
+          0.549195,
+          0.550959
+        ],
+        "n_bin_cal_scenes": 6,
+        "n_bin_cal_px": 1045,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.342035,
+        "empirical_coverage": 0.7869
+      },
+      "mondrian_prob_predwater_k3_in_band": false
+    },
+    {
+      "pair": "monsoon_2024_desc8",
+      "n_labelled_px": 244,
+      "fixed_width": {
+        "q_star_from_other_scenes": 0.703198,
+        "empirical_coverage": 0.8975
+      },
+      "sigma_normalized": {
+        "q_star_from_other_scenes": 2.725146,
+        "empirical_coverage": 0.8852
+      },
+      "fixed_width_in_band": true,
+      "sigma_normalized_in_band": true,
+      "mondrian_sigma_scene_k2": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.019184
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1595,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.655873,
+        "empirical_coverage": 0.8852
+      },
+      "mondrian_sigma_scene_k2_in_band": true,
+      "mondrian_sigma_scene_k3": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.018391,
+          0.019789
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 990,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 3.175184,
+        "empirical_coverage": 0.9057
+      },
+      "mondrian_sigma_scene_k3_in_band": true,
+      "mondrian_prob_scene_k2": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.015031
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1362,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.666102,
+        "empirical_coverage": 0.8852
+      },
+      "mondrian_prob_scene_k2_in_band": true,
+      "mondrian_prob_scene_k3": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.014813,
+          0.01575
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 990,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 3.175184,
+        "empirical_coverage": 0.9057
+      },
+      "mondrian_prob_scene_k3_in_band": true,
+      "mondrian_sigma_predwater_k2": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.312214
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1612,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.950699,
+        "empirical_coverage": 0.9016
+      },
+      "mondrian_sigma_predwater_k2_in_band": true,
+      "mondrian_sigma_predwater_k3": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.309916,
+          0.313432
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 767,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.950696,
+        "empirical_coverage": 0.9016
+      },
+      "mondrian_sigma_predwater_k3_in_band": true,
+      "mondrian_prob_predwater_k2": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.550755
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1713,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 3.14287,
+        "empirical_coverage": 0.9057
+      },
+      "mondrian_prob_predwater_k2_in_band": true,
+      "mondrian_prob_predwater_k3": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.549195,
+          0.55195
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 834,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.790573,
+        "empirical_coverage": 0.8893
+      },
+      "mondrian_prob_predwater_k3_in_band": true
+    },
+    {
+      "pair": "monsoon_2024_desc9",
+      "n_labelled_px": 146,
+      "fixed_width": {
+        "q_star_from_other_scenes": 0.70534,
+        "empirical_coverage": 0.9247
+      },
+      "sigma_normalized": {
+        "q_star_from_other_scenes": 2.773861,
+        "empirical_coverage": 0.9247
+      },
+      "fixed_width_in_band": true,
+      "sigma_normalized_in_band": true,
+      "mondrian_sigma_scene_k2": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.019185
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1693,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.725541,
+        "empirical_coverage": 0.9178
+      },
+      "mondrian_sigma_scene_k2_in_band": true,
+      "mondrian_sigma_scene_k3": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.018391,
+          0.019789
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 1088,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 3.35354,
+        "empirical_coverage": 0.9452
+      },
+      "mondrian_sigma_scene_k3_in_band": true,
+      "mondrian_prob_scene_k2": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.015108
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1664,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.957448,
+        "empirical_coverage": 0.9247
+      },
+      "mondrian_prob_scene_k2_in_band": true,
+      "mondrian_prob_scene_k3": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.014813,
+          0.01575
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 1088,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 3.35354,
+        "empirical_coverage": 0.9452
+      },
+      "mondrian_prob_scene_k3_in_band": true,
+      "mondrian_sigma_predwater_k2": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.312214
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1710,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.971154,
+        "empirical_coverage": 0.9315
+      },
+      "mondrian_sigma_predwater_k2_in_band": true,
+      "mondrian_sigma_predwater_k3": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.309916,
+          0.313432
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 865,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 3.04626,
+        "empirical_coverage": 0.9384
+      },
+      "mondrian_sigma_predwater_k3_in_band": true,
+      "mondrian_prob_predwater_k2": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.550203
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1242,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.426478,
+        "empirical_coverage": 0.9041
+      },
+      "mondrian_prob_predwater_k2_in_band": true,
+      "mondrian_prob_predwater_k3": {
+        "bin_index": 2,
+        "bin_edges": [
+          0.549195,
+          0.550959
+        ],
+        "n_bin_cal_scenes": 6,
+        "n_bin_cal_px": 960,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.43378,
+        "empirical_coverage": 0.9041
+      },
+      "mondrian_prob_predwater_k3_in_band": true
+    },
+    {
+      "pair": "monsoon_2024_desc10",
+      "n_labelled_px": 247,
+      "fixed_width": {
+        "q_star_from_other_scenes": 0.698557,
+        "empirical_coverage": 0.8704
+      },
+      "sigma_normalized": {
+        "q_star_from_other_scenes": 2.710741,
+        "empirical_coverage": 0.8583
+      },
+      "fixed_width_in_band": true,
+      "sigma_normalized_in_band": true,
+      "mondrian_sigma_scene_k2": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.019185
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1592,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.566475,
+        "empirical_coverage": 0.8502
+      },
+      "mondrian_sigma_scene_k2_in_band": true,
+      "mondrian_sigma_scene_k3": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.018906,
+          0.019789
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 979,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.548679,
+        "empirical_coverage": 0.8502
+      },
+      "mondrian_sigma_scene_k3_in_band": true,
+      "mondrian_prob_scene_k2": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.015108
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1563,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.754038,
+        "empirical_coverage": 0.8583
+      },
+      "mondrian_prob_scene_k2_in_band": true,
+      "mondrian_prob_scene_k3": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.014813,
+          0.01575
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 987,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.918748,
+        "empirical_coverage": 0.8664
+      },
+      "mondrian_prob_scene_k3_in_band": true,
+      "mondrian_sigma_predwater_k2": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.312852
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1292,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.403265,
+        "empirical_coverage": 0.8502
+      },
+      "mondrian_sigma_predwater_k2_in_band": true,
+      "mondrian_sigma_predwater_k3": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.309916,
+          0.313432
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 764,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.752718,
+        "empirical_coverage": 0.8583
+      },
+      "mondrian_sigma_predwater_k3_in_band": true,
+      "mondrian_prob_predwater_k2": {
+        "bin_index": 0,
+        "bin_edges": [
+          0.550755
+        ],
+        "n_bin_cal_scenes": 8,
+        "n_bin_cal_px": 1710,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.971154,
+        "empirical_coverage": 0.8704
+      },
+      "mondrian_prob_predwater_k2_in_band": true,
+      "mondrian_prob_predwater_k3": {
+        "bin_index": 1,
+        "bin_edges": [
+          0.549195,
+          0.55195
+        ],
+        "n_bin_cal_scenes": 5,
+        "n_bin_cal_px": 831,
+        "quantile_source": "bin",
+        "q_star_from_other_scenes": 2.609178,
+        "empirical_coverage": 0.8502
+      },
+      "mondrian_prob_predwater_k3_in_band": true
+    }
+  ],
+  "n_scenes": 17,
+  "fixed_width": {
+    "pooled_q": 0.703198,
+    "pooled_coverage": 0.9004,
+    "scenes_in_band": 13
+  },
+  "sigma_normalized": {
+    "pooled_q": 2.752719,
+    "pooled_coverage": 0.9004,
+    "scenes_in_band": 15
+  },
+  "mondrian_variants": {
+    "sigma_scene_k2": {
+      "statistic": "sigma_scene",
+      "bin_count": 2,
+      "scenes_in_band": 14,
+      "min_coverage": 0.8494,
+      "max_coverage": 0.9633,
+      "pooled_fallback_frac": 0.0,
+      "gate_passed": false,
+      "gate_passed_one_sided": false,
+      "deployment_config": {
+        "bin_edges": [
+          0.019029
+        ],
+        "bin_quantiles_sigma": [
+          2.655873,
+          2.894056
+        ],
+        "bin_pooled_coverage": [
+          0.9009,
+          0.9011
+        ],
+        "bin_scene_counts": [
+          8,
+          9
+        ]
+      }
+    },
+    "sigma_scene_k3": {
+      "statistic": "sigma_scene",
+      "bin_count": 3,
+      "scenes_in_band": 15,
+      "min_coverage": 0.8502,
+      "max_coverage": 0.9633,
+      "pooled_fallback_frac": 0.0,
+      "gate_passed": false,
+      "gate_passed_one_sided": true,
+      "deployment_config": {
+        "bin_edges": [
+          0.018563,
+          0.019683
+        ],
+        "bin_quantiles_sigma": [
+          2.776933,
+          2.918748,
+          2.583812
+        ],
+        "bin_pooled_coverage": [
+          0.9013,
+          0.9017,
+          0.9009
+        ],
+        "bin_scene_counts": [
+          6,
+          5,
+          6
+        ]
+      }
+    },
+    "prob_scene_k2": {
+      "statistic": "prob_scene",
+      "bin_count": 2,
+      "scenes_in_band": 14,
+      "min_coverage": 0.8197,
+      "max_coverage": 0.9633,
+      "pooled_fallback_frac": 0.0,
+      "gate_passed": false,
+      "gate_passed_one_sided": false,
+      "deployment_config": {
+        "bin_edges": [
+          0.015069
+        ],
+        "bin_quantiles_sigma": [
+          2.884186,
+          2.715125
+        ],
+        "bin_pooled_coverage": [
+          0.901,
+          0.901
+        ],
+        "bin_scene_counts": [
+          8,
+          9
+        ]
+      }
+    },
+    "prob_scene_k3": {
+      "statistic": "prob_scene",
+      "bin_count": 3,
+      "scenes_in_band": 12,
+      "min_coverage": 0.7869,
+      "max_coverage": 0.9633,
+      "pooled_fallback_frac": 0.0,
+      "gate_passed": false,
+      "gate_passed_one_sided": false,
+      "deployment_config": {
+        "bin_edges": [
+          0.014844,
+          0.015613
+        ],
+        "bin_quantiles_sigma": [
+          2.731297,
+          2.935921,
+          2.583812
+        ],
+        "bin_pooled_coverage": [
+          0.9011,
+          0.901,
+          0.9009
+        ],
+        "bin_scene_counts": [
+          6,
+          5,
+          6
+        ]
+      }
+    },
+    "sigma_predwater_k2": {
+      "statistic": "sigma_predwater",
+      "bin_count": 2,
+      "scenes_in_band": 14,
+      "min_coverage": 0.7869,
+      "max_coverage": 0.9633,
+      "pooled_fallback_frac": 0.0,
+      "gate_passed": false,
+      "gate_passed_one_sided": false,
+      "deployment_config": {
+        "bin_edges": [
+          0.312405
+        ],
+        "bin_quantiles_sigma": [
+          2.58992,
+          2.950699
+        ],
+        "bin_pooled_coverage": [
+          0.9012,
+          0.9009
+        ],
+        "bin_scene_counts": [
+          8,
+          9
+        ]
+      }
+    },
+    "sigma_predwater_k3": {
+      "statistic": "sigma_predwater",
+      "bin_count": 3,
+      "scenes_in_band": 16,
+      "min_coverage": 0.8222,
+      "max_coverage": 0.9462,
+      "pooled_fallback_frac": 0.0,
+      "gate_passed": false,
+      "gate_passed_one_sided": false,
+      "deployment_config": {
+        "bin_edges": [
+          0.309994,
+          0.313396
+        ],
+        "bin_quantiles_sigma": [
+          2.264619,
+          2.950336,
+          3.232188
+        ],
+        "bin_pooled_coverage": [
+          0.9018,
+          0.9012,
+          0.901
+        ],
+        "bin_scene_counts": [
+          6,
+          5,
+          6
+        ]
+      }
+    },
+    "prob_predwater_k2": {
+      "statistic": "prob_predwater",
+      "bin_count": 2,
+      "scenes_in_band": 14,
+      "min_coverage": 0.7869,
+      "max_coverage": 0.9541,
+      "pooled_fallback_frac": 0.0,
+      "gate_passed": false,
+      "gate_passed_one_sided": false,
+      "deployment_config": {
+        "bin_edges": [
+          0.550654
+        ],
+        "bin_quantiles_sigma": [
+          3.039046,
+          2.426476
+        ],
+        "bin_pooled_coverage": [
+          0.9008,
+          0.9013
+        ],
+        "bin_scene_counts": [
+          8,
+          9
+        ]
+      }
+    },
+    "prob_predwater_k3": {
+      "statistic": "prob_predwater",
+      "bin_count": 3,
+      "scenes_in_band": 14,
+      "min_coverage": 0.7869,
+      "max_coverage": 0.9725,
+      "pooled_fallback_frac": 0.0,
+      "gate_passed": false,
+      "gate_passed_one_sided": false,
+      "deployment_config": {
+        "bin_edges": [
+          0.549295,
+          0.55162
+        ],
+        "bin_quantiles_sigma": [
+          2.950698,
+          3.153895,
+          2.411605
+        ],
+        "bin_pooled_coverage": [
+          0.901,
+          0.9015,
+          0.9016
+        ],
+        "bin_scene_counts": [
+          6,
+          5,
+          6
+        ]
+      }
+    }
+  },
+  "diagnostics": {
+    "statistic_coverage_correlations": {
+      "sigma_scene": {
+        "runtime_computable": true,
+        "pearson_r_vs_sigma_coverage": -0.183
+      },
+      "prob_scene": {
+        "runtime_computable": true,
+        "pearson_r_vs_sigma_coverage": 0.125
+      },
+      "sigma_predwater": {
+        "runtime_computable": true,
+        "pearson_r_vs_sigma_coverage": -0.54
+      },
+      "prob_predwater": {
+        "runtime_computable": true,
+        "pearson_r_vs_sigma_coverage": 0.511
+      },
+      "mean_score_labelled": {
+        "runtime_computable": false,
+        "pearson_r_vs_sigma_coverage": -0.713
+      },
+      "p90_score_labelled": {
+        "runtime_computable": false,
+        "pearson_r_vs_sigma_coverage": -0.825
+      }
+    },
+    "finding": "Runtime-computable scene statistics correlate weakly with per-scene \u03c3-normalized coverage; the strongest correlates (the scene's own score mean/p90) are label-derived and unavailable at inference. The high-\u03c3 scenes split into 'high \u03c3 but accurate' (monsoon_2024_desc4, over-covers) and 'high \u03c3 and inaccurate' (monsoon_2024_desc9, in band) with nearly identical scene marginals \u2014 no scene-level conditioning can separate them."
+  },
+  "gate_criterion": "per-scene LOSO coverage within \u00b10.05 of nominal 0.9 on all 17 scenes"
+}
