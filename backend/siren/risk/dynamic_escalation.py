@@ -45,6 +45,7 @@ from siren.detect.thermal_state import (
     LAPSE_RATE_C_PER_KM,
     SERIES_PATH,
 )
+from siren.risk.breach_likelihood import odds_update
 
 # NOTE: ml constants are imported inside functions — pandas/xgboost are not
 # core runtime deps (they live under [ml]/[production] extras), so risk/
@@ -183,21 +184,15 @@ class DynamicEscalationScorer:
     def combine_with_static(
         self, p_dynamic: float, p_static: float | None,
     ) -> dict[str, float | None]:
-        """Odds-update the static prior by the dynamic likelihood ratio."""
+        """Odds-update the static prior by the dynamic likelihood ratio.
+
+        Delegates to the shared pure function
+        ``siren.risk.breach_likelihood.odds_update`` (SIREN v2.0 spec §3.2)
+        so the batch runner and the runtime share one implementation.
+        """
         if p_static is None:
             return {"p_posterior": None}
-        eps = 1e-4  # isotonic calibration saturates to 0/1 — clip into the open interval
-        p_dyn = float(np.clip(p_dynamic, eps, 1 - eps))
-        p_sta = float(np.clip(p_static, eps, 1 - eps))
-        base = float(np.clip(self._base_rate, eps, 1 - eps))
-
-        lr = (p_dyn / (1 - p_dyn)) / (base / (1 - base))
-        post_odds = (p_sta / (1 - p_sta)) * lr
-        return {
-            "p_posterior": round(post_odds / (1 + post_odds), 4),
-            "likelihood_ratio": round(lr, 3),
-            "base_rate": base,
-        }
+        return odds_update(p_static, p_dynamic, self._base_rate)
 
     def _feature_contributions(self, x: np.ndarray) -> dict[str, float]:
         try:
