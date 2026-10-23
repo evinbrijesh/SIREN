@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Version** | 5.1 — **DL-primary architecture declaration.** The neural pipeline (§9.7) is the intended load-bearing analytical spine; deterministic modules are demoted to labeled fallback, independent cross-check, and regression harness. Adds the promotion pathway (§9.8) — the concrete plan for moving each neural component from shadow to primary. Supersedes v4.7 shadow-mode architecture and the deterministic-first posture of ADR-002 for the operational path, not only the research path. |
+| **Version** | 6.0 — **Breach-likelihood product (v2.0).** Adds the composed `breach_likelihood` score (§9.5.1): the two calibrated judgment models (static susceptibility × dynamic escalation) odds-updated into one explainable per-lake score, screened across the ICIMOD inventory and validated once by an OOF hindcast over the 230-event corpus (`V2_BREACH_LIKELIHOOD_SPEC.md`). DL ladder Levels 3–7 are data-blocked and moved to `FUTURE_RESEARCH.md` with their verdicts and unblocking conditions. Builds on v5.1's DL-primary architecture declaration: the neural pipeline (§9.7) remains the intended load-bearing analytical spine; deterministic modules are demoted to labeled fallback, independent cross-check, and regression harness. |
 | **Target track** | Originally Track 7 — *Living with Uncertainties, Building with Resilience* (>.hack();'26); now an ongoing personal research project |
 | **Track areas** | Area ii: Communication Systems During Disasters for Effective Response · Area iii: Curbing Diseases That Arise During Disasters |
 | **Geography** | Existing Dudh Koshi / Imja demo; one research pilot basin and hazard type to be confirmed after forecasting-data feasibility review. South Lhonak is a candidate retrospective case, not proof of generalization. |
@@ -54,6 +54,8 @@ Known/assumed upstream event + terrain → inundation / arrival estimates
 ```
 
 SIREN does not predict the exact time of a glacial-lake outburst or issue autonomous evacuation orders. A future onset forecast estimates risk over a declared horizon using only information available at its issue time. A downstream arrival estimate is conditional on an observed or specified upstream event; it is not a prediction of breach onset. Neither an observed water mask nor a static corridor is a forecast. Outputs must expose uncertainty, missing evidence, and data age rather than imply guaranteed warning or escape.
+
+**v2.0 addition — one question, one score.** The platform now composes its two calibrated judgment models into a single per-lake answer to "will this lake breach and cause a flood?": static susceptibility (which lakes are dangerous) odds-updated by dynamic escalation (is the weather pushing it now), with SAR expansion entering as evidence and reasons — never as an uncalibrated probability (§9.5.1). The composed score is screened across the full ICIMOD inventory into a ranked watchlist and validated by an out-of-fold hindcast over the 230-event corpus; it ranks and explains, and only a recorded human `confirm` dispatches.
 
 ---
 
@@ -314,6 +316,26 @@ D_risk = Inundated Water Points × Population Density × Temperature Index
 
 Initial deployment uses explainable weighted scoring. Historical event labels alone do not qualify a susceptibility model: real feature measurements, an appropriate population at risk, non-event follow-up, spatial/temporal separation, and held-out calibration are required. HMAGLOFDB is an event inventory, not a complete supervised feature/control table. Unmatched inventory lakes cannot automatically be labeled stable. Every score displayed to a coordinator is accompanied by reasons, never a bare number.
 
+#### 9.5.1 Breach-likelihood composition (v2.0)
+
+**Implemented** in `backend/siren/risk/breach_likelihood.py` (`compose`), specified in `V2_BREACH_LIKELIHOOD_SPEC.md` §3. Division of labor: **probability** comes from the two calibrated judgment models; **perception (SAR expansion) is evidence, not probability** — there is no calibrated P(breach | expansion%) model and none is manufactured.
+
+```text
+p_static    — Tier A: susceptibility (XGBoost + isotonic, spatial-block CV)
+p_dynamic   — Tier B: dynamic escalation (XGBoost + Platt, weather window)
+lr          = (p_dynamic / (1 − p_dynamic)) / (base_rate / (1 − base_rate))
+post_odds   = (p_static / (1 − p_static)) × lr
+p_posterior = post_odds / (1 + post_odds)
+evidence_bonus = w_e · 1[CI90 excludes zero, in scope] · min(expansion_pct / 40, 1)
+breach_likelihood = clip(p_posterior + evidence_bonus, 0, 1)
+```
+
+- `w_e = 0.0` in v1 (frozen for the hindcast); the §7.3 ablation may promote a bounded bonus only on measured recall improvement at 10% FAR with Brier degradation ≤ +0.01. The hindcast (2026-10-23) could not evaluate it — no historical window carries SAR evidence — so **w_e stays 0.0 and Tier C remains reasons-only**.
+- **Fail-closed degradation:** a missing input yields `breach_likelihood = null` + `missing_inputs` — never a fabricated number, never an imputed prior. `SIREN_ML_DEMOTE` drops a demoted component's input to null (visible degradation, not silent fallback).
+- **Severity stays deterministic-authoritative** (`classify_severity` unchanged — the severity-mapping gate failed and is not retried in v2.0).
+- **Hindcast evidence (2026-10-23, `breach_likelihood_hindcast.json`):** composed AUC 0.814 vs B-only 0.805 / A-only 0.778 on identical OOF windows — composition adds ranking value; composed Brier 0.154 (vs B-only 0.147) — the product's claim is ranking, not calibrated probability. Declared operating point: threshold 0.7899 (95th pct of negative OOF scores) → recall 0.335 @ FAR 0.050 full-corpus, 0.073 @ 0.028 post-2015 (era-sensitivity flagged for the product owner).
+- **Screening:** `ml/screen_inventory.py` scores the full ICIMOD inventory (Tier A) and the top-N lakes (Tier B, NASA POWER) into the committed ranked watchlist (`data/assets/breach_watchlist.json` + GeoJSON); `GET /breach-likelihood/{lake_id}` serves it read-only.
+
 ### 9.6 Explanation layer
 
 Deterministic templates generate evidence summaries for safety-critical output. An optional LLM may rephrase structured evidence but must be schema-constrained: it receives only the validated risk object and may not invent measurements, locations, or confidence values.
@@ -418,6 +440,8 @@ Under the DL-primary declaration, "shadow" is a qualification stage, not a perma
 | MC Dropout + conformal (E1) | Coverage within ±5% of nominal 90% | Implemented; calibration evaluated on Kuro Siwo chips | Needs conformal calibration on deployment-domain held-out scenes |
 
 **Promotion order (dependency-respecting):** segmentation adapter → uncertainty calibration → bathymetry (data-limited) → FNO latent (GeoClaw-limited) → fusion (data-limited) → learned risk fusion (last — it consumes all upstream outputs).
+
+**Ladder status (2026-10-23):** Levels 1–2 are promoted/deployed within certified scope (segmentation operational-primary; σ-conformal uncertainty advisory under the ratified floor — the symmetric calibrated-bound bar is data-blocked, both named fix families exhausted). Levels 3–7 are **data-blocked** — verdicts and unblocking conditions moved to `FUTURE_RESEARCH.md`; do not re-attempt them without the data in hand. The v2.0 breach-likelihood product (§9.5.1) composes the promoted components instead.
 
 **What never gets promoted away:** the human confirmation gate, ≥3-reason explainability, ≤250-byte payload, SHA-256 audit lineage, deterministic quality/thermal gates, and the deterministic cross-check itself. These are invariants of the architecture, not stages of it.
 

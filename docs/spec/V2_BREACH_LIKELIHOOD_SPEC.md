@@ -338,3 +338,43 @@ threshold at the **95th percentile of the stable-lake (negative) OOF composed
 scores** → ~5% watchlist rate by construction. The hindcast report states the
 resulting (recall, FAR) at this threshold and may recommend a different one;
 the default stands unless the report justifies a change.
+
+---
+
+## Appendix A — Hindcast result (2026-10-23, `breach_likelihood_hindcast.json`)
+
+**Ablation on identical OOF windows (n=887, all windows carry both OOF scores):**
+
+| Variant | ROC-AUC | PR-AUC | Brier |
+|---|---:|---:|---:|
+| A-only (static susceptibility OOF) | 0.778 | 0.480 | 0.161 |
+| B-only (dynamic escalation OOF + Platt) | 0.805 | 0.604 | **0.147** |
+| **A×B (composed, odds-update)** | **0.814** | 0.600 | 0.154 |
+| A×B+SAR bonus (w_e=0.10 candidate) | — | — | — |
+
+- **Composition adds ranking value** (AUC 0.814 > 0.805 > 0.778) but **degrades
+  calibration**: Brier 0.154 vs B-only 0.147 — the odds-update pushes scores to
+  the extremes (isotonic-saturated p_static OOF), trading Brier for AUC. The
+  composed score does NOT meet the <0.15 Brier gate its components pass
+  individually; the product's claim is ranking, not calibrated probability.
+- **SAR-bonus ablation is vacuous**: no historical window carries SAR expansion
+  evidence (coverage 0) — the §5.3 promotion rule cannot be evaluated, so
+  **w_e stays 0.0 and Tier C remains reasons-only** (recorded in the report's
+  `evidence_bonus_decision`).
+- **Declared operating point (default stands):** threshold **0.7899** (95th pct
+  of the 657 negative OOF composed scores) → **recall 0.335, FAR 0.050** on the
+  full corpus (77 tp / 33 fp / 153 fn / 624 tn). The report does NOT recommend a
+  different dial; it flags era-sensitivity instead:
+- **Post-2015 temporal view (n=286, the forecasting-honest subset):** A×B AUC
+  0.763, and recall at the fixed threshold drops to **0.073** (FAR 0.028) — the
+  threshold calibrated over all eras barely fires in the modern era. Any
+  operational dial must be re-derived on the modern era by the product owner.
+- **Misses (153 events below threshold):** drivers — 105 Unknown (HMAGLOFDB
+  driver fields are sparse), 13 intense rainfall, 10 high temperatures,
+  8 ice avalanche, 1 landslide, rest singletons. Landslide/ice-avalanche
+  triggers (South Lhonak-type) are expected misses under the weather contract.
+- **OOF protocol:** p_static — susceptibility grouped-CV re-run with OOF
+  capture (corpus windows scored by the fold holding out their spatial block;
+  cross-fitted isotonic; block refit asserted identical to the training
+  assignment); p_dynamic — `_oof_probs` + deployed Platt sidecar (booster
+  OOF, calibrator in-sample — recorded caveat).

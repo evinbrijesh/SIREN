@@ -6,6 +6,7 @@ against an isolated temp SQLite file so runs are deterministic and independent.
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pytest
@@ -199,3 +200,54 @@ def test_sar_priority_run_not_found(client: TestClient) -> None:
     resp = client.get("/runs/run-nonexistent/sar-priority")
     assert resp.status_code == 404
     assert resp.json()["error"] == "not_found"
+
+
+# --------------------------------------------------------------------- #
+# GET /breach-likelihood/{lake_id} — SIREN v2.0 spec §6
+# --------------------------------------------------------------------- #
+def test_breach_likelihood_known_lake(client: TestClient) -> None:
+    """A screened lake returns its composed record (read-only artifact)."""
+    from siren.api.app import _project_root
+
+    watchlist = _project_root() / "data" / "assets" / "breach_watchlist.json"
+    if not watchlist.exists():
+        pytest.skip("breach watchlist artifact not generated yet")
+    artifact = json.loads(watchlist.read_text())
+    lake_id = artifact["records"][0]["lake_id"]
+
+    resp = client.get(f"/breach-likelihood/{lake_id}")
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["lake_id"] == lake_id
+    assert body["method"] == "breach_likelihood_v1"
+    # Degraded records carry null score + explicit missing inputs —
+    # never a fabricated number.
+    if body["degraded"]:
+        assert body["breach_likelihood"] is None
+        assert len(body["missing_inputs"]) > 0
+    else:
+        assert 0.0 <= body["breach_likelihood"] <= 1.0
+    assert len(body["reasons"]) >= 1
+
+
+def test_breach_likelihood_unknown_lake(client: TestClient) -> None:
+    resp = client.get("/breach-likelihood/GL_00.0000_00.0000")
+    assert resp.status_code == 404
+    assert resp.json()["error"] == "not_found"
+
+
+def test_breach_likelihood_missing_artifact(
+    client, monkeypatch: pytest.MonkeyPatch, tmp_path: Path,
+) -> None:
+    """No watchlist artifact → 404 with the regeneration hint."""
+    import sys
+
+    # siren.api.__init__ re-exports the FastAPI instance as `app`,
+    # shadowing the submodule — patch via sys.modules.
+    app_module = sys.modules["siren.api.app"]
+    monkeypatch.setattr(app_module, "_project_root", lambda: tmp_path)
+    resp = client.get("/breach-likelihood/GL_29.2181_95.71048")
+    assert resp.status_code == 404
+    body = resp.json()
+    assert body["error"] == "not_found"
+    assert "screen_inventory" in body["detail"]

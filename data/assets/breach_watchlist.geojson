@@ -1,0 +1,3105 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          86.869431,
+          27.771064
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_27.77106_86.86943",
+        "p_static": 1.0,
+        "p_dynamic": 0.6748,
+        "p_posterior": 1.0,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 1.0,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.778 to log-odds",
+          "rain_anom_30d_mm: +1.154 to log-odds",
+          "likelihood_ratio=5.93 vs base_rate=0.259 \u2192 p_posterior=1.000",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9726,
+        "p_static_percentile": 100.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.333038,
+          28.557698
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_28.5577_85.33304",
+        "p_static": 1.0,
+        "p_dynamic": 0.6659,
+        "p_posterior": 1.0,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 1.0,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.795 to log-odds",
+          "rain_anom_30d_mm: +1.138 to log-odds",
+          "likelihood_ratio=5.69 vs base_rate=0.259 \u2192 p_posterior=1.000",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9721,
+        "p_static_percentile": 100.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.229655,
+          33.945089
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_33.94509_76.22965",
+        "p_static": 1.0,
+        "p_dynamic": 0.7117,
+        "p_posterior": 1.0,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 1.0,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.799 to log-odds",
+          "rain_anom_30d_mm: +1.114 to log-odds",
+          "likelihood_ratio=7.05 vs base_rate=0.259 \u2192 p_posterior=1.000",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9699,
+        "p_static_percentile": 100.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.847204,
+          28.210541
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_28.21054_85.8472",
+        "p_static": 1.0,
+        "p_dynamic": 0.4411,
+        "p_posterior": 1.0,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 1.0,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.757 to log-odds",
+          "log_lake_area_km2: +0.625 to log-odds",
+          "likelihood_ratio=2.25 vs base_rate=0.259 \u2192 p_posterior=1.000",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9685,
+        "p_static_percentile": 100.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          86.958924,
+          27.754839
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_27.75484_86.95892",
+        "p_static": 1.0,
+        "p_dynamic": 0.6867,
+        "p_posterior": 1.0,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 1.0,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.655 to log-odds",
+          "rain_anom_30d_mm: +1.132 to log-odds",
+          "likelihood_ratio=6.26 vs base_rate=0.259 \u2192 p_posterior=1.000",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9683,
+        "p_static_percentile": 100.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          86.609693,
+          27.778903
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_27.7789_86.60969",
+        "p_static": 1.0,
+        "p_dynamic": 0.6578,
+        "p_posterior": 1.0,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 1.0,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.711 to log-odds",
+          "rain_anom_30d_mm: +1.131 to log-odds",
+          "likelihood_ratio=5.49 vs base_rate=0.259 \u2192 p_posterior=1.000",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9673,
+        "p_static_percentile": 100.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          91.079723,
+          28.35046
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_28.35046_91.07972",
+        "p_static": 1.0,
+        "p_dynamic": 0.5426,
+        "p_posterior": 1.0,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 1.0,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.628 to log-odds",
+          "precip_30d_mm: +0.563 to log-odds",
+          "likelihood_ratio=3.39 vs base_rate=0.259 \u2192 p_posterior=1.000",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9668,
+        "p_static_percentile": 100.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          86.681268,
+          27.97529
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_27.97529_86.68127",
+        "p_static": 1.0,
+        "p_dynamic": 0.6682,
+        "p_posterior": 1.0,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 1.0,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.735 to log-odds",
+          "rain_anom_30d_mm: +1.114 to log-odds",
+          "likelihood_ratio=5.75 vs base_rate=0.259 \u2192 p_posterior=1.000",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.966,
+        "p_static_percentile": 100.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.352923,
+          29.822762
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_29.82276_96.35292",
+        "p_static": 1.0,
+        "p_dynamic": 0.57,
+        "p_posterior": 1.0,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 1.0,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.582 to log-odds",
+          "precip_30d_mm: +0.667 to log-odds",
+          "likelihood_ratio=3.79 vs base_rate=0.259 \u2192 p_posterior=1.000",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9658,
+        "p_static_percentile": 100.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          92.650938,
+          27.980439
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_27.98044_92.65094",
+        "p_static": 1.0,
+        "p_dynamic": 0.6072,
+        "p_posterior": 1.0,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 1.0,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.791 to log-odds",
+          "log_lake_area_km2: +0.666 to log-odds",
+          "likelihood_ratio=4.42 vs base_rate=0.259 \u2192 p_posterior=1.000",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9658,
+        "p_static_percentile": 100.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          86.448561,
+          27.947784
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_27.94778_86.44856",
+        "p_static": 1.0,
+        "p_dynamic": 0.5955,
+        "p_posterior": 1.0,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 1.0,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.845 to log-odds",
+          "rain_anom_30d_mm: +1.318 to log-odds",
+          "likelihood_ratio=4.21 vs base_rate=0.259 \u2192 p_posterior=1.000",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9658,
+        "p_static_percentile": 100.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.154962,
+          29.086739
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_29.08674_97.15496",
+        "p_static": 1.0,
+        "p_dynamic": 0.4416,
+        "p_posterior": 1.0,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 1.0,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.589 to log-odds",
+          "precip_30d_mm: +0.566 to log-odds",
+          "likelihood_ratio=2.26 vs base_rate=0.259 \u2192 p_posterior=1.000",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9657,
+        "p_static_percentile": 100.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          87.772338,
+          27.925719
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_27.92572_87.77234",
+        "p_static": 1.0,
+        "p_dynamic": 0.6982,
+        "p_posterior": 1.0,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 1.0,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.637 to log-odds",
+          "rain_anom_30d_mm: +1.024 to log-odds",
+          "likelihood_ratio=6.61 vs base_rate=0.259 \u2192 p_posterior=1.000",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9653,
+        "p_static_percentile": 100.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.710728,
+          28.022854
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_28.02285_90.71073",
+        "p_static": 1.0,
+        "p_dynamic": 0.4314,
+        "p_posterior": 1.0,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 1.0,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.639 to log-odds",
+          "log_lake_area_km2: +0.750 to log-odds",
+          "likelihood_ratio=2.17 vs base_rate=0.259 \u2192 p_posterior=1.000",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9646,
+        "p_static_percentile": 100.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          95.583733,
+          30.221385
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_30.22138_95.58373",
+        "p_static": 1.0,
+        "p_dynamic": 0.5138,
+        "p_posterior": 1.0,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 1.0,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.624 to log-odds",
+          "precip_30d_mm: +0.615 to log-odds",
+          "likelihood_ratio=3.02 vs base_rate=0.259 \u2192 p_posterior=1.000",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9644,
+        "p_static_percentile": 100.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          86.958244,
+          27.783239
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_27.78324_86.95824",
+        "p_static": 1.0,
+        "p_dynamic": 0.6671,
+        "p_posterior": 1.0,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 1.0,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.658 to log-odds",
+          "rain_anom_30d_mm: +1.164 to log-odds",
+          "likelihood_ratio=5.72 vs base_rate=0.259 \u2192 p_posterior=1.000",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.964,
+        "p_static_percentile": 100.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.566387,
+          28.123457
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_28.12346_90.56639",
+        "p_static": 1.0,
+        "p_dynamic": 0.5584,
+        "p_posterior": 1.0,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 1.0,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.676 to log-odds",
+          "precip_30d_mm: +0.648 to log-odds",
+          "likelihood_ratio=3.61 vs base_rate=0.259 \u2192 p_posterior=1.000",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9635,
+        "p_static_percentile": 100.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          86.928182,
+          27.898286
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_27.89829_86.92818",
+        "p_static": 1.0,
+        "p_dynamic": 0.6515,
+        "p_posterior": 1.0,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 1.0,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.820 to log-odds",
+          "rain_anom_30d_mm: +1.019 to log-odds",
+          "likelihood_ratio=5.34 vs base_rate=0.259 \u2192 p_posterior=1.000",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.963,
+        "p_static_percentile": 100.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          94.604614,
+          31.842834
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_31.84283_94.60461",
+        "p_static": 1.0,
+        "p_dynamic": 0.4712,
+        "p_posterior": 1.0,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 1.0,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.499 to log-odds",
+          "log_lake_area_km2: +0.554 to log-odds",
+          "likelihood_ratio=2.54 vs base_rate=0.259 \u2192 p_posterior=1.000",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9628,
+        "p_static_percentile": 100.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          86.514361,
+          28.044404
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_28.0444_86.51436",
+        "p_static": 1.0,
+        "p_dynamic": 0.6472,
+        "p_posterior": 1.0,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 1.0,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.670 to log-odds",
+          "rain_anom_30d_mm: +1.315 to log-odds",
+          "likelihood_ratio=5.24 vs base_rate=0.259 \u2192 p_posterior=1.000",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9627,
+        "p_static_percentile": 100.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.084108,
+          29.338324
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_29.33832_96.08411",
+        "p_static": 1.0,
+        "p_dynamic": 0.4832,
+        "p_posterior": 1.0,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 1.0,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.448 to log-odds",
+          "precip_30d_mm: +0.607 to log-odds",
+          "likelihood_ratio=2.67 vs base_rate=0.259 \u2192 p_posterior=1.000",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9626,
+        "p_static_percentile": 100.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.329936,
+          28.78733
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_28.78733_83.32994",
+        "p_static": 1.0,
+        "p_dynamic": 0.5327,
+        "p_posterior": 1.0,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 1.0,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.611 to log-odds",
+          "log_lake_area_km2: +0.646 to log-odds",
+          "likelihood_ratio=3.26 vs base_rate=0.259 \u2192 p_posterior=1.000",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9624,
+        "p_static_percentile": 100.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.999022,
+          35.97602
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_35.97602_90.99902",
+        "p_static": 1.0,
+        "p_dynamic": 0.2205,
+        "p_posterior": 0.9999,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9999,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.876 to log-odds",
+          "mdd_30: -1.427 to log-odds",
+          "likelihood_ratio=0.81 vs base_rate=0.259 \u2192 p_posterior=1.000",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9772,
+        "p_static_percentile": 100.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          87.866344,
+          27.869319
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_27.86932_87.86634",
+        "p_static": 1.0,
+        "p_dynamic": 0.3803,
+        "p_posterior": 0.9999,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9999,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.696 to log-odds",
+          "log_dist_glacier_m: -0.638 to log-odds",
+          "likelihood_ratio=1.75 vs base_rate=0.259 \u2192 p_posterior=1.000",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9699,
+        "p_static_percentile": 100.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.381042,
+          37.106674
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_37.10667_73.38104",
+        "p_static": 1.0,
+        "p_dynamic": 0.327,
+        "p_posterior": 0.9999,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9999,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.794 to log-odds",
+          "log_lake_area_km2: +0.606 to log-odds",
+          "likelihood_ratio=1.39 vs base_rate=0.259 \u2192 p_posterior=1.000",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9687,
+        "p_static_percentile": 100.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          95.9892,
+          29.386174
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_29.38617_95.9892",
+        "p_static": 1.0,
+        "p_dynamic": 0.4028,
+        "p_posterior": 0.9999,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9999,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.743 to log-odds",
+          "log_lake_area_km2: +0.503 to log-odds",
+          "likelihood_ratio=1.93 vs base_rate=0.259 \u2192 p_posterior=1.000",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9685,
+        "p_static_percentile": 100.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          82.126779,
+          30.067337
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_30.06734_82.12678",
+        "p_static": 1.0,
+        "p_dynamic": 0.2949,
+        "p_posterior": 0.9999,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9999,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.714 to log-odds",
+          "mdd_30: -0.740 to log-odds",
+          "likelihood_ratio=1.20 vs base_rate=0.259 \u2192 p_posterior=1.000",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9677,
+        "p_static_percentile": 100.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.179708,
+          30.56489
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_30.56489_80.17971",
+        "p_static": 1.0,
+        "p_dynamic": 0.2592,
+        "p_posterior": 0.9999,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9999,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.606 to log-odds",
+          "max_daily_precip_mm: -0.542 to log-odds",
+          "likelihood_ratio=1.00 vs base_rate=0.259 \u2192 p_posterior=1.000",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9662,
+        "p_static_percentile": 100.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83.851861,
+          28.691196
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_28.6912_83.85186",
+        "p_static": 1.0,
+        "p_dynamic": 0.2695,
+        "p_posterior": 0.9999,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9999,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.752 to log-odds",
+          "mdd_30: -1.102 to log-odds",
+          "likelihood_ratio=1.05 vs base_rate=0.259 \u2192 p_posterior=1.000",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9656,
+        "p_static_percentile": 100.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          82.268624,
+          30.102876
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_30.10288_82.26862",
+        "p_static": 1.0,
+        "p_dynamic": 0.2004,
+        "p_posterior": 0.9999,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9999,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.814 to log-odds",
+          "mdd_30: -1.115 to log-odds",
+          "likelihood_ratio=0.72 vs base_rate=0.259 \u2192 p_posterior=1.000",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9648,
+        "p_static_percentile": 100.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.840225,
+          28.022828
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_28.02283_90.84023",
+        "p_static": 1.0,
+        "p_dynamic": 0.4108,
+        "p_posterior": 0.9999,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9999,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.530 to log-odds",
+          "ft_cycles_14: -0.311 to log-odds",
+          "likelihood_ratio=1.99 vs base_rate=0.259 \u2192 p_posterior=1.000",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9642,
+        "p_static_percentile": 100.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          93.79585,
+          30.198617
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_30.19862_93.79585",
+        "p_static": 1.0,
+        "p_dynamic": 0.3662,
+        "p_posterior": 0.9999,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9999,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.776 to log-odds",
+          "log_lake_area_km2: +0.528 to log-odds",
+          "likelihood_ratio=1.65 vs base_rate=0.259 \u2192 p_posterior=1.000",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9629,
+        "p_static_percentile": 100.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.114223,
+          39.333614
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_39.33361_72.11422",
+        "p_static": 1.0,
+        "p_dynamic": 0.1754,
+        "p_posterior": 0.9998,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9998,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.605 to log-odds",
+          "mdd_30: -1.168 to log-odds",
+          "likelihood_ratio=0.61 vs base_rate=0.259 \u2192 p_posterior=1.000",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9649,
+        "p_static_percentile": 100.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.563462,
+          28.426007
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_28.42601_85.56346",
+        "p_static": 0.9961,
+        "p_dynamic": 0.6399,
+        "p_posterior": 0.9992,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9992,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.433 to log-odds",
+          "rain_anom_30d_mm: +1.058 to log-odds",
+          "likelihood_ratio=5.08 vs base_rate=0.259 \u2192 p_posterior=0.999",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9623,
+        "p_static_percentile": 66.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          94.735747,
+          31.867612
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_31.86761_94.73575",
+        "p_static": 0.9977,
+        "p_dynamic": 0.479,
+        "p_posterior": 0.9991,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9991,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.801 to log-odds",
+          "log_lake_area_km2: +0.479 to log-odds",
+          "likelihood_ratio=2.63 vs base_rate=0.259 \u2192 p_posterior=0.999",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9623,
+        "p_static_percentile": 67.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.36408,
+          28.037641
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_28.03764_90.36408",
+        "p_static": 0.9466,
+        "p_dynamic": 0.6111,
+        "p_posterior": 0.9876,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9876,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.623 to log-odds",
+          "log_glacier_area_10km: +0.706 to log-odds",
+          "likelihood_ratio=4.49 vs base_rate=0.259 \u2192 p_posterior=0.988",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9615,
+        "p_static_percentile": 60.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          93.506941,
+          30.348537
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_30.34854_93.50694",
+        "p_static": 0.9563,
+        "p_dynamic": 0.5592,
+        "p_posterior": 0.9875,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9875,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.603 to log-odds",
+          "log_lake_area_km2: +0.596 to log-odds",
+          "likelihood_ratio=3.62 vs base_rate=0.259 \u2192 p_posterior=0.988",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9617,
+        "p_static_percentile": 64.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          93.514713,
+          30.530756
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_30.53076_93.51471",
+        "p_static": 0.954,
+        "p_dynamic": 0.5428,
+        "p_posterior": 0.986,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.986,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.485 to log-odds",
+          "log_lake_area_km2: +0.662 to log-odds",
+          "likelihood_ratio=3.39 vs base_rate=0.259 \u2192 p_posterior=0.986",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9616,
+        "p_static_percentile": 63.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.814355,
+          29.221111
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_29.22111_96.81436",
+        "p_static": 0.9517,
+        "p_dynamic": 0.5458,
+        "p_posterior": 0.9854,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9854,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.842 to log-odds",
+          "log_glacier_area_10km: +0.480 to log-odds",
+          "likelihood_ratio=3.43 vs base_rate=0.259 \u2192 p_posterior=0.985",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9616,
+        "p_static_percentile": 62.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          86.532499,
+          28.133997
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_28.134_86.5325",
+        "p_static": 0.9166,
+        "p_dynamic": 0.6635,
+        "p_posterior": 0.9841,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9841,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.709 to log-odds",
+          "rain_anom_30d_mm: +1.219 to log-odds",
+          "likelihood_ratio=5.63 vs base_rate=0.259 \u2192 p_posterior=0.984",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.961,
+        "p_static_percentile": 57.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.354871,
+          28.046657
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_28.04666_90.35487",
+        "p_static": 0.9515,
+        "p_dynamic": 0.4639,
+        "p_posterior": 0.9798,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9798,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.754 to log-odds",
+          "log_glacier_area_10km: +0.572 to log-odds",
+          "likelihood_ratio=2.47 vs base_rate=0.259 \u2192 p_posterior=0.980",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9616,
+        "p_static_percentile": 61.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          87.908588,
+          27.951713
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_27.95171_87.90859",
+        "p_static": 0.8816,
+        "p_dynamic": 0.676,
+        "p_posterior": 0.978,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.978,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.682 to log-odds",
+          "rain_anom_30d_mm: +1.121 to log-odds",
+          "likelihood_ratio=5.96 vs base_rate=0.259 \u2192 p_posterior=0.978",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9605,
+        "p_static_percentile": 56.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.24656,
+          38.147928
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_38.14793_96.24656",
+        "p_static": 0.9779,
+        "p_dynamic": 0.209,
+        "p_posterior": 0.9709,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9709,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.454 to log-odds",
+          "mdd_30: -1.627 to log-odds",
+          "likelihood_ratio=0.76 vs base_rate=0.259 \u2192 p_posterior=0.971",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.962,
+        "p_static_percentile": 65.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.121127,
+          33.867655
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_33.86766_76.12113",
+        "p_static": 0.8482,
+        "p_dynamic": 0.6648,
+        "p_posterior": 0.9694,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9694,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.845 to log-odds",
+          "rain_anom_30d_mm: +1.104 to log-odds",
+          "likelihood_ratio=5.67 vs base_rate=0.259 \u2192 p_posterior=0.969",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.96,
+        "p_static_percentile": 53.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          95.604154,
+          30.250658
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_30.25066_95.60415",
+        "p_static": 0.8385,
+        "p_dynamic": 0.6667,
+        "p_posterior": 0.9674,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9674,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.529 to log-odds",
+          "rain_anom_30d_mm: +1.008 to log-odds",
+          "likelihood_ratio=5.71 vs base_rate=0.259 \u2192 p_posterior=0.967",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9598,
+        "p_static_percentile": 51.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.738153,
+          28.09656
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_28.09656_90.73815",
+        "p_static": 0.9249,
+        "p_dynamic": 0.4442,
+        "p_posterior": 0.9657,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9657,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.826 to log-odds",
+          "log_lake_area_km2: +0.552 to log-odds",
+          "likelihood_ratio=2.28 vs base_rate=0.259 \u2192 p_posterior=0.966",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9612,
+        "p_static_percentile": 58.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          87.930815,
+          27.949807
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_27.94981_87.93081",
+        "p_static": 0.8183,
+        "p_dynamic": 0.674,
+        "p_posterior": 0.9638,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9638,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.625 to log-odds",
+          "rain_anom_30d_mm: +1.078 to log-odds",
+          "likelihood_ratio=5.91 vs base_rate=0.259 \u2192 p_posterior=0.964",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9595,
+        "p_static_percentile": 49.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          86.41973,
+          27.925584
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_27.92558_86.41973",
+        "p_static": 0.8673,
+        "p_dynamic": 0.5591,
+        "p_posterior": 0.9595,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9595,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.611 to log-odds",
+          "rain_anom_30d_mm: +1.247 to log-odds",
+          "likelihood_ratio=3.62 vs base_rate=0.259 \u2192 p_posterior=0.960",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9603,
+        "p_static_percentile": 55.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.247374,
+          28.107211
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_28.10721_90.24737",
+        "p_static": 0.7959,
+        "p_dynamic": 0.6775,
+        "p_posterior": 0.959,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.959,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.540 to log-odds",
+          "rain_anom_30d_mm: +0.961 to log-odds",
+          "likelihood_ratio=6.00 vs base_rate=0.259 \u2192 p_posterior=0.959",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9591,
+        "p_static_percentile": 45.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          87.081549,
+          27.843888
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_27.84389_87.08155",
+        "p_static": 0.771,
+        "p_dynamic": 0.6897,
+        "p_posterior": 0.9553,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9553,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.403 to log-odds",
+          "rain_anom_30d_mm: +0.965 to log-odds",
+          "likelihood_ratio=6.35 vs base_rate=0.259 \u2192 p_posterior=0.955",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9588,
+        "p_static_percentile": 43.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          95.180399,
+          30.603945
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_30.60394_95.1804",
+        "p_static": 0.848,
+        "p_dynamic": 0.54,
+        "p_posterior": 0.9493,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9493,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.655 to log-odds",
+          "log_glacier_area_10km: +0.614 to log-odds",
+          "likelihood_ratio=3.35 vs base_rate=0.259 \u2192 p_posterior=0.949",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.96,
+        "p_static_percentile": 52.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.489816,
+          28.64211
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_28.64211_85.48982",
+        "p_static": 0.7574,
+        "p_dynamic": 0.6518,
+        "p_posterior": 0.9435,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9435,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.831 to log-odds",
+          "rain_anom_30d_mm: +1.166 to log-odds",
+          "likelihood_ratio=5.35 vs base_rate=0.259 \u2192 p_posterior=0.944",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9585,
+        "p_static_percentile": 42.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          95.032586,
+          30.481564
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_30.48156_95.03259",
+        "p_static": 0.8605,
+        "p_dynamic": 0.4452,
+        "p_posterior": 0.9339,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9339,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.496 to log-odds",
+          "max_daily_precip_mm: -0.480 to log-odds",
+          "likelihood_ratio=2.29 vs base_rate=0.259 \u2192 p_posterior=0.934",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9602,
+        "p_static_percentile": 54.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          93.631467,
+          30.354902
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_30.3549_93.63147",
+        "p_static": 0.7992,
+        "p_dynamic": 0.5508,
+        "p_posterior": 0.9331,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9331,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.445 to log-odds",
+          "log_glacier_area_10km: +0.618 to log-odds",
+          "likelihood_ratio=3.50 vs base_rate=0.259 \u2192 p_posterior=0.933",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9592,
+        "p_static_percentile": 46.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.109192,
+          38.247484
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_38.24748_96.10919",
+        "p_static": 0.9408,
+        "p_dynamic": 0.2178,
+        "p_posterior": 0.9267,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9267,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.476 to log-odds",
+          "mdd_30: -1.256 to log-odds",
+          "likelihood_ratio=0.80 vs base_rate=0.259 \u2192 p_posterior=0.927",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9614,
+        "p_static_percentile": 59.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.600683,
+          28.059078
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_28.05908_90.60068",
+        "p_static": 0.8259,
+        "p_dynamic": 0.4807,
+        "p_posterior": 0.9262,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9262,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.873 to log-odds",
+          "log_lake_area_km2: +0.638 to log-odds",
+          "likelihood_ratio=2.64 vs base_rate=0.259 \u2192 p_posterior=0.926",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9596,
+        "p_static_percentile": 50.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.983617,
+          33.158254
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_33.15825_76.98362",
+        "p_static": 0.6358,
+        "p_dynamic": 0.7089,
+        "p_posterior": 0.9239,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9239,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.688 to log-odds",
+          "rain_anom_30d_mm: +1.170 to log-odds",
+          "likelihood_ratio=6.96 vs base_rate=0.259 \u2192 p_posterior=0.924",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9566,
+        "p_static_percentile": 31.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          95.251738,
+          30.57135
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_30.57135_95.25174",
+        "p_static": 0.8071,
+        "p_dynamic": 0.4879,
+        "p_posterior": 0.9193,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9193,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.483 to log-odds",
+          "log_lake_area_km2: +0.532 to log-odds",
+          "likelihood_ratio=2.72 vs base_rate=0.259 \u2192 p_posterior=0.919",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9593,
+        "p_static_percentile": 47.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.456932,
+          28.56805
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_28.56805_85.45693",
+        "p_static": 0.6486,
+        "p_dynamic": 0.6607,
+        "p_posterior": 0.9112,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9112,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.421 to log-odds",
+          "rain_anom_30d_mm: +1.020 to log-odds",
+          "likelihood_ratio=5.56 vs base_rate=0.259 \u2192 p_posterior=0.911",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9568,
+        "p_static_percentile": 33.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          89.898648,
+          28.105958
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_28.10596_89.89865",
+        "p_static": 0.695,
+        "p_dynamic": 0.6112,
+        "p_posterior": 0.911,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.911,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.425 to log-odds",
+          "rain_anom_30d_mm: +1.000 to log-odds",
+          "likelihood_ratio=4.49 vs base_rate=0.259 \u2192 p_posterior=0.911",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9576,
+        "p_static_percentile": 41.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.30252,
+          28.092925
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_28.09292_90.30252",
+        "p_static": 0.6,
+        "p_dynamic": 0.705,
+        "p_posterior": 0.911,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.911,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.507 to log-odds",
+          "rain_anom_30d_mm: +0.871 to log-odds",
+          "likelihood_ratio=6.83 vs base_rate=0.259 \u2192 p_posterior=0.911",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9519,
+        "p_static_percentile": 28.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.027672,
+          28.112958
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_28.11296_90.02767",
+        "p_static": 0.6,
+        "p_dynamic": 0.7035,
+        "p_posterior": 0.9104,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9104,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.347 to log-odds",
+          "rain_anom_30d_mm: +1.021 to log-odds",
+          "likelihood_ratio=6.78 vs base_rate=0.259 \u2192 p_posterior=0.910",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9547,
+        "p_static_percentile": 28.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.804916,
+          29.229387
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_29.22939_96.80492",
+        "p_static": 0.6849,
+        "p_dynamic": 0.6122,
+        "p_posterior": 0.9074,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9074,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.600 to log-odds",
+          "log_glacier_area_10km: +0.750 to log-odds",
+          "likelihood_ratio=4.51 vs base_rate=0.259 \u2192 p_posterior=0.907",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9574,
+        "p_static_percentile": 39.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          89.745099,
+          28.210743
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_28.21074_89.7451",
+        "p_static": 0.6,
+        "p_dynamic": 0.6866,
+        "p_posterior": 0.9037,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9037,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.689 to log-odds",
+          "rain_anom_30d_mm: +1.106 to log-odds",
+          "likelihood_ratio=6.26 vs base_rate=0.259 \u2192 p_posterior=0.904",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9553,
+        "p_static_percentile": 28.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          87.090113,
+          27.797883
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_27.79788_87.09011",
+        "p_static": 0.6,
+        "p_dynamic": 0.6855,
+        "p_posterior": 0.9033,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9033,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.697 to log-odds",
+          "rain_anom_30d_mm: +1.148 to log-odds",
+          "likelihood_ratio=6.23 vs base_rate=0.259 \u2192 p_posterior=0.903",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.952,
+        "p_static_percentile": 28.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          89.887683,
+          28.230162
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_28.23016_89.88768",
+        "p_static": 0.6,
+        "p_dynamic": 0.6802,
+        "p_posterior": 0.9011,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9011,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.643 to log-odds",
+          "rain_anom_30d_mm: +1.108 to log-odds",
+          "likelihood_ratio=6.08 vs base_rate=0.259 \u2192 p_posterior=0.901",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9536,
+        "p_static_percentile": 28.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          95.605529,
+          30.269511
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_30.26951_95.60553",
+        "p_static": 0.6,
+        "p_dynamic": 0.6796,
+        "p_posterior": 0.9009,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.9009,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.454 to log-odds",
+          "rain_anom_30d_mm: +1.034 to log-odds",
+          "likelihood_ratio=6.06 vs base_rate=0.259 \u2192 p_posterior=0.901",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.956,
+        "p_static_percentile": 28.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.842556,
+          34.038854
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_34.03885_75.84256",
+        "p_static": 0.6,
+        "p_dynamic": 0.6695,
+        "p_posterior": 0.8967,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.8967,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.842 to log-odds",
+          "rain_anom_30d_mm: +1.198 to log-odds",
+          "likelihood_ratio=5.79 vs base_rate=0.259 \u2192 p_posterior=0.897",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9555,
+        "p_static_percentile": 28.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.103915,
+          28.236202
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_28.2362_90.10392",
+        "p_static": 0.6,
+        "p_dynamic": 0.6626,
+        "p_posterior": 0.8938,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.8938,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.743 to log-odds",
+          "rain_anom_30d_mm: +1.115 to log-odds",
+          "likelihood_ratio=5.61 vs base_rate=0.259 \u2192 p_posterior=0.894",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9552,
+        "p_static_percentile": 28.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.221222,
+          32.524326
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_32.52433_77.22122",
+        "p_static": 0.6,
+        "p_dynamic": 0.6562,
+        "p_posterior": 0.891,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.891,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.707 to log-odds",
+          "rain_anom_30d_mm: +1.182 to log-odds",
+          "likelihood_ratio=5.45 vs base_rate=0.259 \u2192 p_posterior=0.891",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.955,
+        "p_static_percentile": 28.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.589823,
+          29.732081
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_29.73208_96.58982",
+        "p_static": 0.6544,
+        "p_dynamic": 0.5963,
+        "p_posterior": 0.8888,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.8888,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.675 to log-odds",
+          "log_lake_area_km2: +0.711 to log-odds",
+          "likelihood_ratio=4.22 vs base_rate=0.259 \u2192 p_posterior=0.889",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9569,
+        "p_static_percentile": 35.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          86.433845,
+          27.92925
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_27.92925_86.43385",
+        "p_static": 0.6467,
+        "p_dynamic": 0.5995,
+        "p_posterior": 0.8867,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.8867,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.523 to log-odds",
+          "rain_anom_30d_mm: +1.291 to log-odds",
+          "likelihood_ratio=4.28 vs base_rate=0.259 \u2192 p_posterior=0.887",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9568,
+        "p_static_percentile": 32.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          86.935631,
+          27.836849
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_27.83685_86.93563",
+        "p_static": 0.6,
+        "p_dynamic": 0.6437,
+        "p_posterior": 0.8856,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.8856,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.490 to log-odds",
+          "rain_anom_30d_mm: +1.095 to log-odds",
+          "likelihood_ratio=5.16 vs base_rate=0.259 \u2192 p_posterior=0.886",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.956,
+        "p_static_percentile": 28.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.655894,
+          28.072297
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_28.0723_90.65589",
+        "p_static": 0.6634,
+        "p_dynamic": 0.5516,
+        "p_posterior": 0.8738,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.8738,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.513 to log-odds",
+          "log_lake_area_km2: +0.761 to log-odds",
+          "likelihood_ratio=3.51 vs base_rate=0.259 \u2192 p_posterior=0.874",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9571,
+        "p_static_percentile": 37.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          84.471674,
+          28.663
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_28.663_84.47167",
+        "p_static": 0.8072,
+        "p_dynamic": 0.3663,
+        "p_posterior": 0.8736,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.8736,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.588 to log-odds",
+          "max_daily_precip_mm: -0.504 to log-odds",
+          "likelihood_ratio=1.65 vs base_rate=0.259 \u2192 p_posterior=0.874",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9593,
+        "p_static_percentile": 48.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.865577,
+          29.171621
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_29.17162_96.86558",
+        "p_static": 0.6016,
+        "p_dynamic": 0.5871,
+        "p_posterior": 0.8598,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.8598,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.505 to log-odds",
+          "log_glacier_area_10km: +0.579 to log-odds",
+          "likelihood_ratio=4.06 vs base_rate=0.259 \u2192 p_posterior=0.860",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9561,
+        "p_static_percentile": 29.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          93.456334,
+          30.267432
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_30.26743_93.45633",
+        "p_static": 0.6,
+        "p_dynamic": 0.5636,
+        "p_posterior": 0.8469,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.8469,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.599 to log-odds",
+          "log_lake_area_km2: +0.507 to log-odds",
+          "likelihood_ratio=3.69 vs base_rate=0.259 \u2192 p_posterior=0.847",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9535,
+        "p_static_percentile": 28.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.230875,
+          28.103687
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_28.10369_90.23087",
+        "p_static": 0.6,
+        "p_dynamic": 0.5517,
+        "p_posterior": 0.8406,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.8406,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.812 to log-odds",
+          "log_lake_area_km2: +0.477 to log-odds",
+          "likelihood_ratio=3.52 vs base_rate=0.259 \u2192 p_posterior=0.841",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.956,
+        "p_static_percentile": 28.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          95.593088,
+          30.22968
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_30.22968_95.59309",
+        "p_static": 0.6,
+        "p_dynamic": 0.5164,
+        "p_posterior": 0.8206,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.8206,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.451 to log-odds",
+          "log_lake_area_km2: +0.720 to log-odds",
+          "likelihood_ratio=3.05 vs base_rate=0.259 \u2192 p_posterior=0.821",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9556,
+        "p_static_percentile": 28.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          93.637594,
+          30.24219
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_30.24219_93.63759",
+        "p_static": 0.55,
+        "p_dynamic": 0.5582,
+        "p_posterior": 0.8152,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.8152,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.564 to log-odds",
+          "log_glacier_area_10km: +0.782 to log-odds",
+          "likelihood_ratio=3.61 vs base_rate=0.259 \u2192 p_posterior=0.815",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9505,
+        "p_static_percentile": 3.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.694504,
+          39.196154
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_39.19615_73.6945",
+        "p_static": 0.6,
+        "p_dynamic": 0.499,
+        "p_posterior": 0.8102,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.8102,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.510 to log-odds",
+          "precip_30d_mm: +0.691 to log-odds",
+          "likelihood_ratio=2.85 vs base_rate=0.259 \u2192 p_posterior=0.810",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9532,
+        "p_static_percentile": 28.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          94.725851,
+          31.73629
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_31.73629_94.72585",
+        "p_static": 0.6,
+        "p_dynamic": 0.4923,
+        "p_posterior": 0.806,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.806,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.569 to log-odds",
+          "precip_30d_mm: +0.586 to log-odds",
+          "likelihood_ratio=2.77 vs base_rate=0.259 \u2192 p_posterior=0.806",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9556,
+        "p_static_percentile": 28.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          94.443459,
+          30.625281
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_30.62528_94.44346",
+        "p_static": 0.6616,
+        "p_dynamic": 0.4248,
+        "p_posterior": 0.8049,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.8049,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.663 to log-odds",
+          "log_lake_area_km2: +0.493 to log-odds",
+          "likelihood_ratio=2.11 vs base_rate=0.259 \u2192 p_posterior=0.805",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.957,
+        "p_static_percentile": 36.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.597178,
+          28.049295
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_28.0493_90.59718",
+        "p_static": 0.6,
+        "p_dynamic": 0.4904,
+        "p_posterior": 0.8048,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.8048,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.528 to log-odds",
+          "precip_30d_mm: +0.564 to log-odds",
+          "likelihood_ratio=2.75 vs base_rate=0.259 \u2192 p_posterior=0.805",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9557,
+        "p_static_percentile": 28.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          94.687574,
+          31.885457
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_31.88546_94.68757",
+        "p_static": 0.5595,
+        "p_dynamic": 0.5296,
+        "p_posterior": 0.8033,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.8033,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.578 to log-odds",
+          "precip_30d_mm: +0.564 to log-odds",
+          "likelihood_ratio=3.22 vs base_rate=0.259 \u2192 p_posterior=0.803",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9514,
+        "p_static_percentile": 4.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          94.759256,
+          31.856005
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_31.856_94.75926",
+        "p_static": 0.6,
+        "p_dynamic": 0.4735,
+        "p_posterior": 0.794,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.794,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.698 to log-odds",
+          "max_daily_precip_mm: -0.470 to log-odds",
+          "likelihood_ratio=2.57 vs base_rate=0.259 \u2192 p_posterior=0.794",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.952,
+        "p_static_percentile": 28.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          94.960039,
+          30.643787
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_30.64379_94.96004",
+        "p_static": 0.6,
+        "p_dynamic": 0.4678,
+        "p_posterior": 0.7902,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.7902,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.774 to log-odds",
+          "max_daily_precip_mm: -0.473 to log-odds",
+          "likelihood_ratio=2.51 vs base_rate=0.259 \u2192 p_posterior=0.790",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9546,
+        "p_static_percentile": 28.0,
+        "watchlist": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          95.250957,
+          30.667836
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_30.66784_95.25096",
+        "p_static": 0.6,
+        "p_dynamic": 0.4416,
+        "p_posterior": 0.7721,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.7721,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.486 to log-odds",
+          "precip_30d_mm: +0.543 to log-odds",
+          "likelihood_ratio=2.26 vs base_rate=0.259 \u2192 p_posterior=0.772",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9536,
+        "p_static_percentile": 28.0,
+        "watchlist": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.277602,
+          38.209604
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_38.2096_96.2776",
+        "p_static": 0.6908,
+        "p_dynamic": 0.3382,
+        "p_posterior": 0.7653,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.7653,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.436 to log-odds",
+          "mdd_30: -0.627 to log-odds",
+          "likelihood_ratio=1.46 vs base_rate=0.259 \u2192 p_posterior=0.765",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9575,
+        "p_static_percentile": 40.0,
+        "watchlist": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          94.699372,
+          30.673208
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_30.67321_94.69937",
+        "p_static": 0.6,
+        "p_dynamic": 0.4128,
+        "p_posterior": 0.7508,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.7508,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.788 to log-odds",
+          "precip_30d_mm: +0.483 to log-odds",
+          "likelihood_ratio=2.01 vs base_rate=0.259 \u2192 p_posterior=0.751",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9522,
+        "p_static_percentile": 28.0,
+        "watchlist": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          93.534834,
+          30.474818
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_30.47482_93.53483",
+        "p_static": 0.55,
+        "p_dynamic": 0.4053,
+        "p_posterior": 0.7041,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.7041,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.652 to log-odds",
+          "max_daily_precip_mm: -0.483 to log-odds",
+          "likelihood_ratio=1.95 vs base_rate=0.259 \u2192 p_posterior=0.704",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.951,
+        "p_static_percentile": 3.0,
+        "watchlist": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.502745,
+          29.462451
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_29.46245_96.50274",
+        "p_static": 0.6189,
+        "p_dynamic": 0.3325,
+        "p_posterior": 0.698,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.698,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.644 to log-odds",
+          "log_lake_area_km2: +0.491 to log-odds",
+          "likelihood_ratio=1.42 vs base_rate=0.259 \u2192 p_posterior=0.698",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9564,
+        "p_static_percentile": 30.0,
+        "watchlist": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.426577,
+          38.139281
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_38.13928_96.42658",
+        "p_static": 0.7935,
+        "p_dynamic": 0.1725,
+        "p_posterior": 0.6959,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.6959,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.489 to log-odds",
+          "mdd_30: -1.331 to log-odds",
+          "likelihood_ratio=0.59 vs base_rate=0.259 \u2192 p_posterior=0.696",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9591,
+        "p_static_percentile": 44.0,
+        "watchlist": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          86.84477,
+          27.742655
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_27.74266_86.84477",
+        "p_static": 0.6,
+        "p_dynamic": 0.3343,
+        "p_posterior": 0.6827,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.6827,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.430 to log-odds",
+          "precip_30d_mm: +0.599 to log-odds",
+          "likelihood_ratio=1.43 vs base_rate=0.259 \u2192 p_posterior=0.683",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9547,
+        "p_static_percentile": 28.0,
+        "watchlist": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.513049,
+          37.89977
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_37.89977_72.51305",
+        "p_static": 0.6733,
+        "p_dynamic": 0.2407,
+        "p_posterior": 0.6511,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.6511,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.774 to log-odds",
+          "mdd_30: -1.078 to log-odds",
+          "likelihood_ratio=0.91 vs base_rate=0.259 \u2192 p_posterior=0.651",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9572,
+        "p_static_percentile": 38.0,
+        "watchlist": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.224372,
+          38.227544
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_38.22754_96.22437",
+        "p_static": 0.6492,
+        "p_dynamic": 0.1969,
+        "p_posterior": 0.5645,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.5645,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.483 to log-odds",
+          "mdd_30: -1.157 to log-odds",
+          "likelihood_ratio=0.70 vs base_rate=0.259 \u2192 p_posterior=0.565",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9568,
+        "p_static_percentile": 34.0,
+        "watchlist": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.527515,
+          37.054169
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_37.05417_74.52752",
+        "p_static": 0.6,
+        "p_dynamic": 0.1602,
+        "p_posterior": 0.4498,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.4498,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.654 to log-odds",
+          "mdd_30: -1.805 to log-odds",
+          "likelihood_ratio=0.55 vs base_rate=0.259 \u2192 p_posterior=0.450",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9554,
+        "p_static_percentile": 28.0,
+        "watchlist": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.368297,
+          38.72413
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_38.72413_72.3683",
+        "p_static": 0.55,
+        "p_dynamic": 0.1763,
+        "p_posterior": 0.4277,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.4277,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.758 to log-odds",
+          "mdd_30: -1.517 to log-odds",
+          "likelihood_ratio=0.61 vs base_rate=0.259 \u2192 p_posterior=0.428",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9511,
+        "p_static_percentile": 3.0,
+        "watchlist": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          82.70099,
+          29.909791
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_29.90979_82.70099",
+        "p_static": 0.6,
+        "p_dynamic": 0.1383,
+        "p_posterior": 0.4075,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.4075,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.579 to log-odds",
+          "mdd_30: -1.601 to log-odds",
+          "likelihood_ratio=0.46 vs base_rate=0.259 \u2192 p_posterior=0.407",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9519,
+        "p_static_percentile": 28.0,
+        "watchlist": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.399769,
+          30.552015
+        ]
+      },
+      "properties": {
+        "lake_id": "GL_30.55201_80.39977",
+        "p_static": 0.6,
+        "p_dynamic": 0.1359,
+        "p_posterior": 0.4026,
+        "evidence_bonus": 0.0,
+        "breach_likelihood": 0.4026,
+        "degraded": false,
+        "missing_inputs": [],
+        "scope": "no_sar_coverage",
+        "reasons": [
+          "log_lake_area_km2: +1.659 to log-odds",
+          "mdd_30: -1.556 to log-odds",
+          "likelihood_ratio=0.45 vs base_rate=0.259 \u2192 p_posterior=0.403",
+          "SAR out of certified scope (no_sar_coverage) \u2014 scored from A\u00d7B alone"
+        ],
+        "method": "breach_likelihood_v1",
+        "p_static_raw": 0.9555,
+        "p_static_percentile": 28.0,
+        "watchlist": false
+      }
+    }
+  ]
+}

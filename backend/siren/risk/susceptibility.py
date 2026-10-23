@@ -498,6 +498,34 @@ class SusceptibilityScorer:
                 contributions[name] = float(sv[i])
         return contributions
 
+    def predict_proba_batch(
+        self, X: np.ndarray, return_raw: bool = False,
+    ) -> np.ndarray | tuple[np.ndarray, np.ndarray]:
+        """Calibrated breach probabilities for many lakes at once.
+
+        Batch path for the v2.0 inventory screen
+        (``ml/screen_inventory.py``): same calibration chain as
+        :meth:`predict` (isotonic sidecar / conformal calibrator) but
+        without per-lake SHAP + reasons — those are computed via
+        :meth:`predict` for the top-ranked watchlist lakes only.
+
+        ``return_raw=True`` also returns the pre-calibration booster
+        probabilities — the isotonic mapping saturates the top of the
+        score distribution to exactly 1.0, and the screen breaks those
+        ties by raw score (deterministic ranking, Hard Rule 6).
+
+        Raises:
+            RuntimeError: if the model has not been trained/loaded.
+        """
+        if not self._is_trained or self._model is None:
+            raise RuntimeError("SusceptibilityScorer has not been trained")
+        X = np.asarray(X, dtype=np.float32)
+        if X.ndim == 1:
+            X = X.reshape(1, -1)
+        p_raw = self._model.predict_proba(X)[:, 1]
+        p_cal = self._predict_proba_calibrated(X)
+        return (p_cal, p_raw) if return_raw else p_cal
+
     def _build_reasons(
         self,
         features: np.ndarray,
