@@ -9,7 +9,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class QualityVerdict(BaseModel):
@@ -193,6 +193,32 @@ class SarPriorityList(BaseModel):
 class ErrorResponse(BaseModel):
     error: str
     detail: str
+
+
+class BreachLikelihoodRecord(BaseModel):
+    """Composed breach-likelihood product (SIREN v2.0 spec §6).
+
+    Read-only view over the committed watchlist artifact
+    (``data/assets/breach_watchlist.json``). ``breach_likelihood`` is
+    null when an input tier is unavailable — never a fabricated number.
+    """
+
+    lake_id: str
+    p_static: float | None = None
+    p_dynamic: float | None = None
+    p_posterior: float | None = None
+    evidence_bonus: float = 0.0
+    breach_likelihood: float | None = None
+    degraded: bool = False
+    missing_inputs: list[str] = Field(default_factory=list)
+    scope: str = "no_sar_coverage"
+    reasons: list[str] = Field(default_factory=list)
+    method: str = "breach_likelihood_v1"
+    lat: float | None = None
+    lon: float | None = None
+    p_static_percentile: float | None = None
+    p_static_raw: float | None = None
+    watchlist: bool | None = None
 
 
 class MlComponentStatus(BaseModel):

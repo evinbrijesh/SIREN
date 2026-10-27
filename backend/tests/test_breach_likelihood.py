@@ -131,6 +131,22 @@ class TestComposeDegraded:
         assert res.degraded
         assert len(res.missing_inputs) == 2
 
+    def test_nan_inputs_count_as_missing(self):
+        """A NaN from upstream batch scoring is not a number — degrade."""
+        res = compose(float("nan"), 0.3, NO_SAR, DEFAULT_BASE_RATE)
+        assert res.breach_likelihood is None
+        assert res.degraded
+        assert res.missing_inputs == [
+            "p_static: susceptibility prior unavailable"
+        ]
+        res = compose(0.5, float("nan"), NO_SAR, DEFAULT_BASE_RATE)
+        assert res.breach_likelihood is None
+        assert res.missing_inputs == ["p_dynamic: no POWER weather coverage"]
+
+    def test_non_finite_base_rate_raises(self):
+        with pytest.raises(ValueError, match="base_rate must be finite"):
+            compose(0.5, 0.3, NO_SAR, float("nan"))
+
     def test_degraded_never_fabricates_a_score(self):
         # even with extreme SAR evidence present, a missing input → None
         sar = SarEvidence(expansion_pct=100.0, ci90_low=10.0, ci90_high=90.0,
@@ -208,21 +224,28 @@ class TestEvidenceBonus:
 
 class TestDemotion:
     def test_demote_susceptibility_drops_static(self):
-        p_static, p_dynamic = apply_demotion(0.5, 0.6, {"susceptibility"})
+        p_static, p_dynamic, dropped = apply_demotion(
+            0.5, 0.6, {"susceptibility"}
+        )
         assert p_static is None
         assert p_dynamic == 0.6
+        assert dropped == ["p_static"]
 
     def test_demote_dynamic_escalation_drops_dynamic(self):
-        p_static, p_dynamic = apply_demotion(0.5, 0.6, {"dynamic_escalation"})
+        p_static, p_dynamic, dropped = apply_demotion(
+            0.5, 0.6, {"dynamic_escalation"}
+        )
         assert p_static == 0.5
         assert p_dynamic is None
+        assert dropped == ["p_dynamic"]
 
     def test_demote_all_drops_both(self):
-        p_static, p_dynamic = apply_demotion(0.5, 0.6, {"all"})
+        p_static, p_dynamic, dropped = apply_demotion(0.5, 0.6, {"all"})
         assert p_static is None and p_dynamic is None
+        assert dropped == ["p_static", "p_dynamic"]
 
     def test_no_demotion_is_identity(self):
-        assert apply_demotion(0.5, 0.6, set()) == (0.5, 0.6)
+        assert apply_demotion(0.5, 0.6, set()) == (0.5, 0.6, [])
 
     def test_siren_ml_demote_env_propagates_to_degraded_score(
         self, monkeypatch,
@@ -230,24 +253,43 @@ class TestDemotion:
         from siren.ml.promotion import demoted_components
 
         monkeypatch.setenv("SIREN_ML_DEMOTE", "dynamic_escalation")
-        p_static, p_dynamic = apply_demotion(
+        p_static, p_dynamic, dropped = apply_demotion(
             0.5, 0.6, demoted_components()
         )
-        res = compose(p_static, p_dynamic, NO_SAR, DEFAULT_BASE_RATE)
+        res = compose(
+            p_static, p_dynamic, NO_SAR, DEFAULT_BASE_RATE,
+            p_dynamic_missing_cause=(
+                "dynamic_escalation demoted via SIREN_ML_DEMOTE"
+                if "p_dynamic" in dropped else "no POWER weather coverage"
+            ),
+        )
         assert res.breach_likelihood is None
         assert res.degraded
-        assert res.missing_inputs == ["p_dynamic: no POWER weather coverage"]
+        assert res.missing_inputs == [
+            "p_dynamic: dynamic_escalation demoted via SIREN_ML_DEMOTE"
+        ]
 
     def test_siren_ml_demote_all_propagates(self, monkeypatch):
         from siren.ml.promotion import demoted_components
 
         monkeypatch.setenv("SIREN_ML_DEMOTE", "all")
-        p_static, p_dynamic = apply_demotion(
+        p_static, p_dynamic, dropped = apply_demotion(
             0.5, 0.6, demoted_components()
         )
-        res = compose(p_static, p_dynamic, NO_SAR, DEFAULT_BASE_RATE)
+        res = compose(
+            p_static, p_dynamic, NO_SAR, DEFAULT_BASE_RATE,
+            p_static_missing_cause=(
+                "susceptibility demoted via SIREN_ML_DEMOTE"
+                if "p_static" in dropped else "susceptibility prior unavailable"
+            ),
+            p_dynamic_missing_cause=(
+                "dynamic_escalation demoted via SIREN_ML_DEMOTE"
+                if "p_dynamic" in dropped else "no POWER weather coverage"
+            ),
+        )
         assert res.breach_likelihood is None
         assert len(res.missing_inputs) == 2
+        assert all("SIREN_ML_DEMOTE" in m for m in res.missing_inputs)
 
 
 class TestDeterminism:

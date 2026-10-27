@@ -168,20 +168,27 @@ def apply_demotion(
     p_static: float | None,
     p_dynamic: float | None,
     demoted: set[str],
-) -> tuple[float | None, float | None]:
+) -> tuple[float | None, float | None, list[str]]:
     """Drop inputs whose components are runtime-demoted (SIREN_ML_DEMOTE).
 
     Pure mapping — the caller reads the demotion set via
     ``siren.ml.promotion.demoted_components()`` so this module stays free
     of environment reads. A demoted component behaves exactly as if its
     input were unavailable: the score degrades visibly rather than
-    silently falling back to a weaker mix (spec §3.2).
+    silently falling back to a weaker mix (spec §3.2). Returns the
+    dropped inputs plus the names of the inputs that were dropped, so
+    the caller can pass an honest missing-cause to :func:`compose`
+    (a demoted component is not the same event as absent weather
+    coverage — the provenance must say which).
     """
+    dropped: list[str] = []
     if "all" in demoted or "susceptibility" in demoted:
         p_static = None
+        dropped.append("p_static")
     if "all" in demoted or "dynamic_escalation" in demoted:
         p_dynamic = None
-    return p_static, p_dynamic
+        dropped.append("p_dynamic")
+    return p_static, p_dynamic, dropped
 
 
 def _sar_reason(sar: SarEvidence) -> str:
@@ -207,24 +214,33 @@ def compose(
     susceptibility_reasons: list[str] | None = None,
     escalation_reasons: list[str] | None = None,
     evidence_weight: float | None = None,
+    p_static_missing_cause: str = "susceptibility prior unavailable",
+    p_dynamic_missing_cause: str = "no POWER weather coverage",
 ) -> BreachLikelihood:
     """Compose Tier A + Tier B (+ Tier C evidence) into a BreachLikelihood.
 
     Pure: no I/O, no model loading, no environment reads. Missing inputs
     degrade fail-closed (``breach_likelihood=None`` + ``missing_inputs``)
-    — never fabricated, never imputed (spec §3.2).
+    — never fabricated, never imputed (spec §3.2). Non-finite floats
+    (NaN from upstream batch scoring) count as missing — a NaN score is
+    not a number and must not reach the composed output.
 
     ``susceptibility_reasons`` / ``escalation_reasons`` are the component
     scorers' reason arrays (SHAP top contributions); when provided their
     leading entries open the reasons array per spec §3.3's fixed order.
+    The ``*_missing_cause`` strings let a demoting caller record WHY an
+    input is absent (demotion ≠ absent coverage — provenance honesty).
     """
     w_e = DEFAULT_EVIDENCE_WEIGHT if evidence_weight is None else float(evidence_weight)
 
+    if base_rate is None or not np.isfinite(base_rate):
+        raise ValueError(f"base_rate must be finite, got {base_rate!r}")
+
     missing: list[str] = []
-    if p_static is None:
-        missing.append("p_static: susceptibility prior unavailable")
-    if p_dynamic is None:
-        missing.append("p_dynamic: no POWER weather coverage")
+    if p_static is None or not np.isfinite(p_static):
+        missing.append(f"p_static: {p_static_missing_cause}")
+    if p_dynamic is None or not np.isfinite(p_dynamic):
+        missing.append(f"p_dynamic: {p_dynamic_missing_cause}")
 
     p_posterior: float | None = None
     likelihood_ratio: float | None = None

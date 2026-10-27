@@ -124,6 +124,46 @@ def create_app(db_path: str | Path | None = None) -> FastAPI:
         summary = report.pop("_summary")
         return {"components": report, "summary": summary}
 
+    # GET /breach-likelihood/{lake_id} — SIREN v2.0 spec §6.
+    # Read-only view over the committed watchlist artifact; no dispatch
+    # path changes. 404 = lake unknown to the screen; 200 with
+    # breach_likelihood=null + missing_inputs = known but degraded
+    # (never a fabricated number).
+    @app.get(
+        "/breach-likelihood/{lake_id}",
+        response_model=models.BreachLikelihoodRecord,
+    )
+    def get_breach_likelihood(lake_id: str) -> Any:
+        watchlist_path = _project_root() / "data" / "assets" / (
+            "breach_watchlist.json"
+        )
+        if not watchlist_path.exists():
+            raise HTTPException(
+                status_code=404,
+                detail={
+                    "error": "not_found",
+                    "detail": (
+                        "breach watchlist not generated yet — run "
+                        "python -m siren.ml.screen_inventory"
+                    ),
+                },
+            )
+        artifact = json.loads(watchlist_path.read_text())
+        for rec in artifact.get("records", []):
+            if rec.get("lake_id") == lake_id:
+                return rec
+        raise HTTPException(
+            status_code=404,
+            detail={
+                "error": "not_found",
+                "detail": (
+                    f"lake {lake_id} is not in the screened watchlist "
+                    f"(top {len(artifact.get('records', []))} lakes as of "
+                    f"{artifact.get('as_of', 'unknown')})"
+                ),
+            },
+        )
+
     # GET /observations
     @app.get("/observations", response_model=models.ObservationList)
     def list_observations() -> Any:
